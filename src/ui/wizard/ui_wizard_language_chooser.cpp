@@ -37,16 +37,15 @@ static const char* kWelcomeTranslations[] = {
     "Willkommen!",       // de
     "Bienvenue!",        // fr
     "¡Bienvenido!",      // es
-    "Добро пожаловать!", // ru
     "Bem-vindo!",        // pt
     "Benvenuto!",        // it
     "欢迎！",            // zh
     "ようこそ！",        // ja
 };
-static constexpr int kWelcomeCount = 9;
+static constexpr int kWelcomeCount = 8;
 
 // Language codes for saving to config (matches button order in XML)
-static const char* kLanguageCodes[] = {"en", "de", "fr", "es", "ru", "pt", "it", "zh", "ja"};
+static const char* kLanguageCodes[] = {"en", "de", "fr", "es", "pt", "it", "zh", "ja"};
 
 // Timer period for cycling welcome text
 static constexpr uint32_t kWelcomeCycleMs = 2500;
@@ -208,7 +207,7 @@ static void on_language_selected(lv_event_t* e) {
     }
 
     int index = std::atoi(user_data_str);
-    if (index < 0 || index >= 9) { // 9 languages total
+    if (index < 0 || index >= 8) { // 8 languages total
         spdlog::warn("[Wizard Language Chooser] Invalid language index: {}", index);
         return;
     }
