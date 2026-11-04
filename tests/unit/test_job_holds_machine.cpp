@@ -672,6 +672,7 @@ constexpr const char* kNoMachineControlFiles[] = {
     "ui_xml/wizard_printer_identify.xml",
     "ui_xml/wizard_summary.xml",
     "ui_xml/wizard_telemetry.xml",
+    "ui_xml/wizard_tool_offset.xml",
     "ui_xml/wizard_touch_calibration.xml",
     "ui_xml/wizard_vendor_row.xml",
     "ui_xml/wizard_wifi_setup.xml",
