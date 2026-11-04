@@ -182,7 +182,10 @@ void SystemSettingsManager::set_language(const std::string& lang) {
     spdlog::info("[SystemSettingsManager] set_language({}) -> index {}", lang, index);
     crash_handler::breadcrumb::note("lang", lang.c_str(), static_cast<long>(index));
 
-    // 1. Update subject (UI reacts)
+    // 1. Update subject (UI reacts). A code with no menu entry ("ru" is still
+    // translated but not offered) shares English's index, so an unchanged
+    // index is re-notified below once the new language is in place.
+    const bool index_unchanged = lv_subject_get_int(&language_subject_) == index;
     lv_subject_set_int(&language_subject_, index);
 
     // 2. Ensure the target locale's translation pack is loaded. Startup loads
@@ -204,6 +207,10 @@ void SystemSettingsManager::set_language(const std::string& lang) {
 
     // 3. Update locale formatting tables
     helix::ui::locale_set_language(lang);
+
+    if (index_unchanged) {
+        lv_subject_notify(&language_subject_);
+    }
 
     // 4. Persist to config
     Config* config = Config::get_instance();
