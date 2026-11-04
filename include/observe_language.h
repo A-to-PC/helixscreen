@@ -33,14 +33,17 @@ ObserverGuard observe_language_change(Panel* panel, OnChange&& on_change) {
     auto& settings = SystemSettingsManager::instance();
     lv_subject_t* language = settings.subject_language();
     // Held by pointer so the non-mutable handler can update it.
-    auto shown = std::make_shared<int>(lv_subject_get_int(language));
+    // Keyed on the code, not the menu index: a language with no menu entry
+    // shares English's index and is still a switch.
+    auto shown = std::make_shared<std::string>(settings.active_language_code());
     return observe<int>(
         language, panel,
-        [shown, on_change = std::forward<OnChange>(on_change)](Panel* p, int index) {
-            if (index == *shown) {
+        [shown, on_change = std::forward<OnChange>(on_change)](Panel* p, int /*index*/) {
+            const std::string& code = SystemSettingsManager::instance().active_language_code();
+            if (code == *shown) {
                 return;
             }
-            *shown = index;
+            *shown = code;
             on_change(p);
         },
         settings.get_subjects_lifetime());

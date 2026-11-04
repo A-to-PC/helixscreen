@@ -52,6 +52,16 @@ class SystemSettingsManager {
     std::string get_language() const;
 
     /**
+     * @brief The language translations are rendered in
+     *
+     * Differs from get_language() for a code with no menu entry ("ru"), which
+     * keeps its translations but shares English's menu index.
+     */
+    const std::string& active_language_code() const {
+        return active_language_code_;
+    }
+
+    /**
      * @brief Set language and apply translations
      *
      * Updates subject, calls lv_translation_set_language() for hot-reload,
@@ -215,6 +225,7 @@ class SystemSettingsManager {
 
     lv_subject_t language_subject_{};
     lv_subject_t log_level_subject_{};
+    std::string active_language_code_ = "en";
 
     bool subjects_initialized_ = false;
 };
