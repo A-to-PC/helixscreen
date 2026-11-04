@@ -463,6 +463,7 @@
   <translation tag="Bed warming timed out" ru="Нагрев стола — время ожидания истекло"/>
   <translation tag="Bed {:.0f} / {:.0f}°C" ru="Стол {:.0f} / {:.0f}°C"/>
   <translation tag="Bed {:.0f}°C" ru="Стол {:.0f}°C"/>
+  <translation tag="Before calibrating" ru="Перед калибровкой"/>
   <translation tag="Before starting" ru="Перед началом"/>
   <translation tag="Below target" ru="Ниже цели"/>
   <translation tag="Belt Tension" ru="Натяжение ремня"/>
@@ -578,6 +579,7 @@
   <translation tag="Calibrated" ru="Откалиброван"/>
   <translation tag="Calibrating Probe..." ru="Калибровка зонда..."/>
   <translation tag="Calibrating bed mesh..." ru="Калибровка сетки стола..."/>
+  <translation tag="Calibrating tool offsets... {}s" ru="Калибровка смещений инструментов... {}s"/>
   <translation tag="Calibrating {} axis..." ru="Калибровка оси {}..."/>
   <translation tag="Calibrating..." ru="Калибровка..."/>
   <translation tag="Calibrating... (about 1 minute)" ru="Калибровка... (около 1 минуты)"/>
@@ -2200,6 +2202,7 @@
   <translation tag="Maximum toolhead speed (mm/s)" ru="Максимальная скорость печатающей головки (мм/с)"/>
   <translation tag="Measure" ru="Измерить"/>
   <translation tag="Measure (~{} min)" ru="Измерить (~{} мин)"/>
+  <translation tag="Measure each tool&apos;s nozzle position so all tools print in the same place" ru="Измерить положение сопла каждого инструмента, чтобы все они печатали в одном месте"/>
   <translation tag="Measure each toolhead&apos;s X, Y and Z offset (about 20 minutes)" ru="Измерить смещение X, Y и Z каждой головки (около 20 минут)"/>
   <translation tag="Measure every tool&apos;s XYZ offset automatically" ru="Автоматически измеряет смещение XYZ каждого инструмента"/>
   <translation tag="Measure pressure advance automatically" ru="Автоматически измеряет Pressure Advance"/>
@@ -2849,6 +2852,7 @@
   <translation tag="Printer Setup: Language" ru="Настройка принтера: Язык"/>
   <translation tag="Printer Setup: Network" ru="Настройка принтера: Сеть"/>
   <translation tag="Printer Setup: Review" ru="Настройка принтера: Обзор"/>
+  <translation tag="Printer Setup: Tool Offsets" ru="Настройка принтера: смещения инструментов"/>
   <translation tag="Printer Setup: Touch Calibration" ru="Настройка принтера: Калибровка сенсора"/>
   <translation tag="Printer Shutdown" ru="Остановка принтера"/>
   <translation tag="Printer Type" ru="Тип принтера"/>
@@ -3062,6 +3066,7 @@
   <translation tag="Remove plugin from printer" ru="Удалить плагин с принтера"/>
   <translation tag="Remove the PEI Sheet" ru="Снимите лист PEI"/>
   <translation tag="Remove the PEI sheet from the bed, then start again: probing through the sheet gives wrong results" ru="Снимите лист PEI со стола и начните заново: щуп через лист даёт неверные результаты"/>
+  <translation tag="Remove the build plate before starting. The printer will pick up each tool and measure its nozzle position." ru="Перед началом снимите печатную пластину. Принтер возьмёт каждый инструмент и измерит положение его сопла."/>
   <translation tag="Remove the bypass spool from the toolhead first" ru="Сначала извлеките катушку байпаса из печатающей головки"/>
   <translation tag="Remove the spools" ru="Снимите катушки"/>
   <translation tag="Remove the spools from the bed" ru="Снимите катушки со стола"/>
@@ -3417,6 +3422,7 @@
   <translation tag="Settling belts" ru="Приработка ремней"/>
   <translation tag="Setup" ru="Настройка"/>
   <translation tag="Setup Timelapse" ru="Настроить таймлапс"/>
+  <translation tag="Setup continues once the tool offsets are known." ru="Настройка продолжится, когда смещения инструментов будут известны."/>
   <translation tag="Setup, navigation and gestures" ru="Настройка, навигация и жесты"/>
   <translation tag="Several printers match - choose yours" ru="Подходят несколько принтеров - выберите свой"/>
   <translation tag="Shadow Intensity" ru="Интенсивность тени"/>
@@ -3819,6 +3825,7 @@
   <translation tag="The nozzle is clear of the print" ru="Сопло не касается печати"/>
   <translation tag="The nozzle is hot. Brush it clean with the wire brush that came with the printer and keep the docking position clean, then tap Next." ru="Сопло горячее. Очистите его металлической щёткой из комплекта, держите место парковки чистым и нажмите «Далее»."/>
   <translation tag="The nozzle is lifted clear of the print and X and Y are homed. Resuming lowers it back to the height it stopped at." ru="Сопло поднято над печатью, X и Y запаркованы. При продолжении оно опустится на высоту, где остановилось."/>
+  <translation tag="The offsets are saved when setup finishes. Recalibrate anytime from Calibration &gt; Tool Offsets." ru="Смещения сохраняются по завершении настройки. Перекалибровать можно в любой момент в разделе Калибровка &gt; Смещения инструментов."/>
   <translation tag="The part on the bed is too tall to clear. Remove it, then tap Cleared." ru="Деталь на столе слишком высокая, над ней не пройти. Уберите её, затем нажмите «Очищено»."/>
   <translation tag="The peak of {0} left the zone. Check that only {1}&apos;s tensioner was turned. Not sure which is which? Tap the pencil to identify the belts." ru="Пик ({0}) вышел из зоны. Проверьте, что крутили только натяжитель: {1}. Не знаете, где какой? Коснитесь значка карандаша, чтобы определить ремни."/>
   <translation tag="The peak of {} moved out of the zone. Widening it." ru="Пик ({}) вышел из зоны. Расширяем её."/>
@@ -4050,6 +4057,7 @@
   <translation tag="Tool offsets (mm)" ru="Смещения инструментов (мм)"/>
   <translation tag="Tool offsets saved" ru="Смещения инструментов сохранены"/>
   <translation tag="Tool swap" ru="Смена инструмента"/>
+  <translation tag="ToolOffset" ru="ToolOffset"/>
   <translation tag="Toolchange purge" ru="Продувка при смене инструмента"/>
   <translation tag="Toolhead" ru="Печатающая головка"/>
   <translation tag="Toolhead Calibration Running" ru="Идёт калибровка головок"/>

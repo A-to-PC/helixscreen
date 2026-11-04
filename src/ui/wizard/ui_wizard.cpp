@@ -44,12 +44,14 @@
 #include "subject_managed_panel.h"
 #include "system/crash_handler.h"
 #include "theme_manager.h"
+#include "tool_state.h"
 #include "ui/ui_widget_helpers.h"
 #include "wizard_config_paths.h"
 #include "wizard_step.h"
 #include "wizard_step_logic.h"
 #include "wizard_step_registry.h"
 #include "xml_registration.h"
+#include "z_offset_utils.h"
 
 #include <spdlog/spdlog.h>
 
@@ -531,6 +533,7 @@ void ui_wizard_container_register_responsive_constants() {
         "wizard_ams_identify",
         "wizard_led_select",
         "wizard_filament_sensor_select",
+        "wizard_tool_offset",
         "wizard_input_shaper",
         "wizard_language_chooser",
         "wizard_preferences",
@@ -1107,6 +1110,14 @@ void ui_wizard_complete() {
     // 2-5. Shared container teardown (cleanup screen, hide keyboard, delete
     // container, clear active flag).
     dismiss_wizard_container();
+
+    // 5b. Tool offsets the Tool Offsets step measured are staged in Klipper,
+    // not persisted. When the Input Shaper step's SAVE_CONFIG already committed
+    // them, the restart re-reads them as saved and nothing is dirty here.
+    if (!helix::ToolState::instance().dirty_tool_indices().empty()) {
+        spdlog::info("[Wizard] Persisting the tool offsets measured during setup");
+        helix::zoffset::save_dirty_offsets_shared();
+    }
 
     // 6. Schedule deferred runout check - modal may need to show after wizard
     g_completion_timers.arm_runout_check(); // 500ms delay for UI to stabilize

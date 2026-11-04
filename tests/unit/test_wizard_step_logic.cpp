@@ -15,7 +15,7 @@ using helix::wizard::StepId;
 
 // ----------------------------------------------------------------------------
 // Id-based skip-vector helpers. The wizard navigates a StepId registry; these
-// build the full 14-entry vector and flip named steps off.
+// build the full STEP_COUNT-entry vector and flip named steps off.
 // ----------------------------------------------------------------------------
 static std::vector<helix::StepSkip> full_vec() {
     std::vector<helix::StepSkip> v;
@@ -34,7 +34,7 @@ static void skip_step(std::vector<helix::StepSkip>& v, StepId s) {
 // Default vector (no skips) — baseline behavior
 // ============================================================================
 
-TEST_CASE("Default: all 14 steps shown", "[wizard][step_logic]") {
+TEST_CASE("Default: all steps shown", "[wizard][step_logic]") {
     REQUIRE(helix::wizard_visible_count(full_vec()) == helix::wizard::STEP_COUNT);
 }
 
@@ -74,6 +74,7 @@ TEST_CASE("Preset mode: skip hardware steps", "[wizard][step_logic][preset]") {
     skip_step(v, StepId::AmsIdentify);
     skip_step(v, StepId::LedSelect);
     skip_step(v, StepId::FilamentSensor);
+    skip_step(v, StepId::ToolOffset);
     skip_step(v, StepId::InputShaper);
     skip_step(v, StepId::Summary);
     // telemetry NOT skipped (shown in preset mode)
@@ -96,6 +97,7 @@ TEST_CASE("Preset mode: next skips hardware", "[wizard][step_logic][preset]") {
     skip_step(v, StepId::AmsIdentify);
     skip_step(v, StepId::LedSelect);
     skip_step(v, StepId::FilamentSensor);
+    skip_step(v, StepId::ToolOffset);
     skip_step(v, StepId::InputShaper);
     skip_step(v, StepId::Summary);
 
@@ -124,6 +126,7 @@ TEST_CASE("Preset mode: prev works", "[wizard][step_logic][preset]") {
     skip_step(v, StepId::AmsIdentify);
     skip_step(v, StepId::LedSelect);
     skip_step(v, StepId::FilamentSensor);
+    skip_step(v, StepId::ToolOffset);
     skip_step(v, StepId::InputShaper);
     skip_step(v, StepId::Summary);
 
@@ -144,6 +147,7 @@ TEST_CASE("Preset mode: connection also skipped", "[wizard][step_logic][preset]"
     skip_step(v, StepId::AmsIdentify);
     skip_step(v, StepId::LedSelect);
     skip_step(v, StepId::FilamentSensor);
+    skip_step(v, StepId::ToolOffset);
     skip_step(v, StepId::InputShaper);
     skip_step(v, StepId::Summary);
     // telemetry NOT skipped
@@ -222,6 +226,7 @@ TEST_CASE(
         skip_step(v, StepId::AmsIdentify);
         skip_step(v, StepId::LedSelect);
         skip_step(v, StepId::FilamentSensor);
+        skip_step(v, StepId::ToolOffset);
         skip_step(v, StepId::InputShaper);
     }
     // not first-run: summary shown, telemetry skipped
@@ -257,12 +262,12 @@ TEST_CASE("id-nav: non-contiguous skips are honored", "[wizard][step_logic][idna
     auto v = all_visible();
     for (auto& s : v)
         if (s.id == StepId::HeaterSelect || s.id == StepId::AmsIdentify ||
-            s.id == StepId::InputShaper)
+            s.id == StepId::ToolOffset || s.id == StepId::InputShaper)
             s.skipped = true;
     REQUIRE(helix::wizard_next(StepId::PrinterIdentify, v) == StepId::FanSelect);
     REQUIRE(helix::wizard_next(StepId::FanSelect, v) == StepId::LedSelect);
     REQUIRE(helix::wizard_next(StepId::FilamentSensor, v) == StepId::Preferences);
-    REQUIRE(helix::wizard_visible_count(v) == helix::wizard::STEP_COUNT - 3);
+    REQUIRE(helix::wizard_visible_count(v) == helix::wizard::STEP_COUNT - 4);
 }
 
 TEST_CASE("id-nav: last visible step reports done", "[wizard][step_logic][idnav]") {

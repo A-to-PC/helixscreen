@@ -424,6 +424,7 @@
   <translation tag="Bed warming timed out" en="Bed warming timed out"/>
   <translation tag="Bed {:.0f} / {:.0f}°C" en="Bed {:.0f} / {:.0f}°C"/>
   <translation tag="Bed {:.0f}°C" en="Bed {:.0f}°C"/>
+  <translation tag="Before calibrating" en="Before calibrating"/>
   <translation tag="Before starting" en="Before starting"/>
   <translation tag="Below target" en="Below target"/>
   <translation tag="Belt Tension" en="Belt Tension"/>
@@ -539,6 +540,7 @@
   <translation tag="Calibrated" en="Calibrated"/>
   <translation tag="Calibrating Probe..." en="Calibrating Probe..."/>
   <translation tag="Calibrating bed mesh..." en="Calibrating bed mesh..."/>
+  <translation tag="Calibrating tool offsets... {}s" en="Calibrating tool offsets... {}s"/>
   <translation tag="Calibrating {} axis..." en="Calibrating {} axis..."/>
   <translation tag="Calibrating..." en="Calibrating..."/>
   <translation tag="Calibrating... (about 1 minute)" en="Calibrating... (about 1 minute)"/>
@@ -2155,6 +2157,7 @@
   <translation tag="Maximum toolhead speed (mm/s)" en="Maximum toolhead speed (mm/s)"/>
   <translation tag="Measure" en="Measure"/>
   <translation tag="Measure (~{} min)" en="Measure (~{} min)"/>
+  <translation tag="Measure each tool&apos;s nozzle position so all tools print in the same place" en="Measure each tool&apos;s nozzle position so all tools print in the same place"/>
   <translation tag="Measure each toolhead&apos;s X, Y and Z offset (about 20 minutes)" en="Measure each toolhead&apos;s X, Y and Z offset (about 20 minutes)"/>
   <translation tag="Measure every tool&apos;s XYZ offset automatically" en="Measure every tool&apos;s XYZ offset automatically"/>
   <translation tag="Measure pressure advance automatically" en="Measure pressure advance automatically"/>
@@ -2798,6 +2801,7 @@
   <translation tag="Printer Setup: Language" en="Printer Setup: Language"/>
   <translation tag="Printer Setup: Network" en="Printer Setup: Network"/>
   <translation tag="Printer Setup: Review" en="Printer Setup: Review"/>
+  <translation tag="Printer Setup: Tool Offsets" en="Printer Setup: Tool Offsets"/>
   <translation tag="Printer Setup: Touch Calibration" en="Printer Setup: Touch Calibration"/>
   <translation tag="Printer Shutdown" en="Printer Shutdown"/>
   <translation tag="Printer Type" en="Printer Type"/>
@@ -3008,6 +3012,7 @@
   <translation tag="Remove plugin from printer" en="Remove plugin from printer"/>
   <translation tag="Remove the PEI Sheet" en="Remove the PEI Sheet"/>
   <translation tag="Remove the PEI sheet from the bed, then start again: probing through the sheet gives wrong results" en="Remove the PEI sheet from the bed, then start again: probing through the sheet gives wrong results"/>
+  <translation tag="Remove the build plate before starting. The printer will pick up each tool and measure its nozzle position." en="Remove the build plate before starting. The printer will pick up each tool and measure its nozzle position."/>
   <translation tag="Remove the bypass spool from the toolhead first" en="Remove the bypass spool from the toolhead first"/>
   <translation tag="Remove the spools" en="Remove the spools"/>
   <translation tag="Remove the spools from the bed" en="Remove the spools from the bed"/>
@@ -3363,6 +3368,7 @@
   <translation tag="Settling belts" en="Settling belts"/>
   <translation tag="Setup" en="Setup"/>
   <translation tag="Setup Timelapse" en="Setup Timelapse"/>
+  <translation tag="Setup continues once the tool offsets are known." en="Setup continues once the tool offsets are known."/>
   <translation tag="Setup, navigation and gestures" en="Setup, navigation and gestures"/>
   <translation tag="Several printers match - choose yours" en="Several printers match - choose yours"/>
   <translation tag="Shadow Intensity" en="Shadow Intensity"/>
@@ -3759,6 +3765,7 @@
   <translation tag="The nozzle is clear of the print" en="The nozzle is clear of the print"/>
   <translation tag="The nozzle is hot. Brush it clean with the wire brush that came with the printer and keep the docking position clean, then tap Next." en="The nozzle is hot. Brush it clean with the wire brush that came with the printer and keep the docking position clean, then tap Next."/>
   <translation tag="The nozzle is lifted clear of the print and X and Y are homed. Resuming lowers it back to the height it stopped at." en="The nozzle is lifted clear of the print and X and Y are homed. Resuming lowers it back to the height it stopped at."/>
+  <translation tag="The offsets are saved when setup finishes. Recalibrate anytime from Calibration &gt; Tool Offsets." en="The offsets are saved when setup finishes. Recalibrate anytime from Calibration &gt; Tool Offsets."/>
   <translation tag="The part on the bed is too tall to clear. Remove it, then tap Cleared." en="The part on the bed is too tall to clear. Remove it, then tap Cleared."/>
   <translation tag="The peak of {0} left the zone. Check that only {1}&apos;s tensioner was turned. Not sure which is which? Tap the pencil to identify the belts." en="The peak of {0} left the zone. Check that only {1}&apos;s tensioner was turned. Not sure which is which? Tap the pencil to identify the belts."/>
   <translation tag="The peak of {} moved out of the zone. Widening it." en="The peak of {} moved out of the zone. Widening it."/>
@@ -3990,6 +3997,7 @@
   <translation tag="Tool offsets (mm)" en="Tool offsets (mm)"/>
   <translation tag="Tool offsets saved" en="Tool offsets saved"/>
   <translation tag="Tool swap" en="Tool swap"/>
+  <translation tag="ToolOffset" en="ToolOffset"/>
   <translation tag="Toolchange purge" en="Toolchange purge"/>
   <translation tag="Toolhead" en="Toolhead"/>
   <translation tag="Toolhead Calibration Running" en="Toolhead Calibration Running"/>

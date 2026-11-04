@@ -424,6 +424,7 @@
   <translation tag="Bed warming timed out" pt="Aquecimento da mesa — tempo esgotado"/>
   <translation tag="Bed {:.0f} / {:.0f}°C" pt="Mesa {:.0f} / {:.0f}°C"/>
   <translation tag="Bed {:.0f}°C" pt="Mesa {:.0f}°C"/>
+  <translation tag="Before calibrating" pt="Antes de calibrar"/>
   <translation tag="Before starting" pt="Antes de começar"/>
   <translation tag="Below target" pt="Abaixo do alvo"/>
   <translation tag="Belt Tension" pt="Tensão da correia"/>
@@ -539,6 +540,7 @@
   <translation tag="Calibrated" pt="Calibrado"/>
   <translation tag="Calibrating Probe..." pt="Calibrando a Sonda..."/>
   <translation tag="Calibrating bed mesh..." pt="Calibrando malha da mesa..."/>
+  <translation tag="Calibrating tool offsets... {}s" pt="Calibrando offsets de ferramenta... {}s"/>
   <translation tag="Calibrating {} axis..." pt="Calibrando o eixo {}..."/>
   <translation tag="Calibrating..." pt="Calibrando..."/>
   <translation tag="Calibrating... (about 1 minute)" pt="Calibrando... (cerca de 1 minuto)"/>
@@ -2155,6 +2157,7 @@
   <translation tag="Maximum toolhead speed (mm/s)" pt="Velocidade máxima do cabeçote (mm/s)"/>
   <translation tag="Measure" pt="Medir"/>
   <translation tag="Measure (~{} min)" pt="Medir (~{} min)"/>
+  <translation tag="Measure each tool&apos;s nozzle position so all tools print in the same place" pt="Medir a posição do bico de cada ferramenta para que todas imprimam no mesmo lugar"/>
   <translation tag="Measure each toolhead&apos;s X, Y and Z offset (about 20 minutes)" pt="Mede o offset X, Y e Z de cada cabeçote (cerca de 20 minutos)"/>
   <translation tag="Measure every tool&apos;s XYZ offset automatically" pt="Mede o offset XYZ de cada ferramenta automaticamente"/>
   <translation tag="Measure pressure advance automatically" pt="Mede o Pressure Advance automaticamente"/>
@@ -2798,6 +2801,7 @@
   <translation tag="Printer Setup: Language" pt="Config. Impressora: Idioma"/>
   <translation tag="Printer Setup: Network" pt="Config. Impressora: Rede"/>
   <translation tag="Printer Setup: Review" pt="Config. Impressora: Revisão"/>
+  <translation tag="Printer Setup: Tool Offsets" pt="Configuração da impressora: offsets de ferramenta"/>
   <translation tag="Printer Setup: Touch Calibration" pt="Config. Impressora: Calibração Touch"/>
   <translation tag="Printer Shutdown" pt="Desligamento da Impressora"/>
   <translation tag="Printer Type" pt="Tipo de Impressora"/>
@@ -3008,6 +3012,7 @@
   <translation tag="Remove plugin from printer" pt="Remover plugin da impressora"/>
   <translation tag="Remove the PEI Sheet" pt="Retirar a folha PEI"/>
   <translation tag="Remove the PEI sheet from the bed, then start again: probing through the sheet gives wrong results" pt="Remova a folha PEI da mesa e comece de novo: sondar através da folha dá resultados errados"/>
+  <translation tag="Remove the build plate before starting. The printer will pick up each tool and measure its nozzle position." pt="Remova a placa de impressão antes de começar. A impressora pegará cada ferramenta e medirá a posição do bico."/>
   <translation tag="Remove the bypass spool from the toolhead first" pt="Remova primeiro o carretel de bypass do cabeçote"/>
   <translation tag="Remove the spools" pt="Retire os carretéis"/>
   <translation tag="Remove the spools from the bed" pt="Retire os carretéis da mesa"/>
@@ -3363,6 +3368,7 @@
   <translation tag="Settling belts" pt="Assentando correias"/>
   <translation tag="Setup" pt="Configuração"/>
   <translation tag="Setup Timelapse" pt="Configurar Timelapse"/>
+  <translation tag="Setup continues once the tool offsets are known." pt="A configuração continua assim que os offsets de ferramenta forem conhecidos."/>
   <translation tag="Setup, navigation and gestures" pt="Configuração, navegação e gestos"/>
   <translation tag="Several printers match - choose yours" pt="Várias impressoras correspondem - escolha a sua"/>
   <translation tag="Shadow Intensity" pt="Intensidade da Sombra"/>
@@ -3759,6 +3765,7 @@
   <translation tag="The nozzle is clear of the print" pt="O bico não está tocando a impressão"/>
   <translation tag="The nozzle is hot. Brush it clean with the wire brush that came with the printer and keep the docking position clean, then tap Next." pt="O bico está quente. Limpe-o com a escova de arame que acompanha a impressora, mantenha limpa a posição de encaixe e toque em Próximo."/>
   <translation tag="The nozzle is lifted clear of the print and X and Y are homed. Resuming lowers it back to the height it stopped at." pt="O bico está afastado da impressão e X e Y estão posicionados. Ao retomar, ele desce de novo até a altura em que parou."/>
+  <translation tag="The offsets are saved when setup finishes. Recalibrate anytime from Calibration &gt; Tool Offsets." pt="Os offsets são salvos ao concluir a configuração. Você pode recalibrar a qualquer momento em Calibração &gt; Offsets de ferramenta."/>
   <translation tag="The part on the bed is too tall to clear. Remove it, then tap Cleared." pt="A peça na mesa é alta demais para passar por cima. Remova-a e toque em &quot;Liberado&quot;."/>
   <translation tag="The peak of {0} left the zone. Check that only {1}&apos;s tensioner was turned. Not sure which is which? Tap the pencil to identify the belts." pt="O pico de {0} saiu da zona. Confira se girou apenas o tensor de {1}. Não sabe qual é qual? Toque no lápis para identificar as correias."/>
   <translation tag="The peak of {} moved out of the zone. Widening it." pt="O pico de {} saiu da zona. Ampliando."/>
@@ -3990,6 +3997,7 @@
   <translation tag="Tool offsets (mm)" pt="Offsets de ferramenta (mm)"/>
   <translation tag="Tool offsets saved" pt="Offsets de ferramenta salvos"/>
   <translation tag="Tool swap" pt="Troca de ferramenta"/>
+  <translation tag="ToolOffset" pt="ToolOffset"/>
   <translation tag="Toolchange purge" pt="Purga de troca de ferramenta"/>
   <translation tag="Toolhead" pt="Cabeçote"/>
   <translation tag="Toolhead Calibration Running" pt="Calibração dos cabeçotes em andamento"/>

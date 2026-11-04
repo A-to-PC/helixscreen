@@ -9,7 +9,7 @@
 # app_srcs.txt.
 #
 # Format: <listed file> -> <excluded file>  <qualified name, no arguments>
-max-edges: 46
+max-edges: 47
 src/api/wifi_manager.cpp -> src/api/wifi_backend_wpa_supplicant.cpp  WifiBackendWpaSupplicant::WifiBackendWpaSupplicant
 src/rendering/gcode_file_modifier.cpp -> src/rendering/gcode_streaming_config.cpp  helix::should_use_gcode_streaming
 src/system/sound_manager.cpp -> src/system/pwm_sound_backend.cpp  PWMSoundBackend::initialize
@@ -54,5 +54,6 @@ src/ui/wizard/wizard_step_registry.cpp -> src/ui/wizard/ui_wizard_led_select.cpp
 src/ui/wizard/wizard_step_registry.cpp -> src/ui/wizard/ui_wizard_printer_identify.cpp  get_wizard_printer_identify_step
 src/ui/wizard/wizard_step_registry.cpp -> src/ui/wizard/ui_wizard_summary.cpp  get_wizard_summary_step
 src/ui/wizard/wizard_step_registry.cpp -> src/ui/wizard/ui_wizard_telemetry.cpp  get_wizard_telemetry_step
+src/ui/wizard/wizard_step_registry.cpp -> src/ui/wizard/ui_wizard_tool_offset.cpp  get_wizard_tool_offset_step
 src/ui/wizard/wizard_step_registry.cpp -> src/ui/wizard/ui_wizard_touch_calibration.cpp  get_wizard_touch_calibration_step
 src/ui/wizard/wizard_step_registry.cpp -> src/ui/wizard/ui_wizard_wifi.cpp  get_wizard_wifi_step

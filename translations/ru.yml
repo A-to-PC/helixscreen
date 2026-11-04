@@ -501,6 +501,7 @@ translations:
   Bed warming timed out: Нагрев стола — время ожидания истекло
   Bed {:.0f} / {:.0f}°C: Стол {:.0f} / {:.0f}°C
   Bed {:.0f}°C: Стол {:.0f}°C
+  Before calibrating: 'Перед калибровкой'
   Before starting: 'Перед началом'
   Below target: Ниже цели
   Belt Tension: Натяжение ремня
@@ -624,6 +625,7 @@ translations:
   Calibrated: Откалиброван
   Calibrating Probe...: Калибровка зонда...
   Calibrating bed mesh...: Калибровка сетки стола...
+  Calibrating tool offsets... {}s: 'Калибровка смещений инструментов... {}s'
   Calibrating {} axis...: 'Калибровка оси {}...'
   Calibrating...: Калибровка...
   Calibrating... (about 1 minute): 'Калибровка... (около 1 минуты)'
@@ -1023,6 +1025,7 @@ translations:
   Print hours between nozzle changes. Off hides this meter.: 'Часы печати между заменами сопла. «Выкл» скрывает этот счётчик.'
   Print hours between rail cleaning and lubrication. Off hides this meter.: 'Часы печати между чисткой и смазкой направляющих. «Выкл» скрывает этот счётчик.'
   Print hours this week and lifetime totals: 'Часы печати за неделю и общие итоги'
+  Setup continues once the tool offsets are known.: 'Настройка продолжится, когда смещения инструментов будут известны.'
   "Setup, navigation and gestures": "Настройка, навигация и жесты"
   Unload stopped: 'Выгрузка остановлена'
   "User Guide": "Руководство пользователя"
@@ -2406,6 +2409,7 @@ translations:
   Maximum toolhead speed (mm/s): Максимальная скорость печатающей головки (мм/с)
   Measure: 'Измерить'
   Measure (~{} min): "Измерить (~{} мин)"
+  Measure each tool's nozzle position so all tools print in the same place: 'Измерить положение сопла каждого инструмента, чтобы все они печатали в одном месте'
   Measure each toolhead's X, Y and Z offset (about 20 minutes): Измерить смещение X, Y и Z каждой головки (около 20 минут)
   Measure every tool's XYZ offset automatically: Автоматически измеряет смещение XYZ каждого инструмента
   Measure pressure advance automatically: 'Автоматически измеряет Pressure Advance'
@@ -3092,6 +3096,7 @@ translations:
   'Printer Setup: Language': 'Настройка принтера: Язык'
   'Printer Setup: Network': 'Настройка принтера: Сеть'
   'Printer Setup: Review': 'Настройка принтера: Обзор'
+  'Printer Setup: Tool Offsets': 'Настройка принтера: смещения инструментов'
   'Printer Setup: Touch Calibration': 'Настройка принтера: Калибровка сенсора'
   Printer Shutdown: Остановка принтера
   Printer Type: Тип принтера
@@ -3322,6 +3327,7 @@ translations:
   Remove plugin from printer: Удалить плагин с принтера
   Remove the PEI Sheet: Снимите лист PEI
   'Remove the PEI sheet from the bed, then start again: probing through the sheet gives wrong results': 'Снимите лист PEI со стола и начните заново: щуп через лист даёт неверные результаты'
+  Remove the build plate before starting. The printer will pick up each tool and measure its nozzle position.: 'Перед началом снимите печатную пластину. Принтер возьмёт каждый инструмент и измерит положение его сопла.'
   Remove the bypass spool from the toolhead first: 'Сначала извлеките катушку байпаса из печатающей головки'
   Remove the spools: Снимите катушки
 
@@ -4167,6 +4173,7 @@ translations:
   ? The nozzle is hot. Brush it clean with the wire brush that came with the printer and keep the docking position clean, then tap Next.
   : Сопло горячее. Очистите его металлической щёткой из комплекта, держите место парковки чистым и нажмите «Далее».
   The nozzle is lifted clear of the print and X and Y are homed. Resuming lowers it back to the height it stopped at.: "Сопло поднято над печатью, X и Y запаркованы. При продолжении оно опустится на высоту, где остановилось."
+  The offsets are saved when setup finishes. Recalibrate anytime from Calibration > Tool Offsets.: 'Смещения сохраняются по завершении настройки. Перекалибровать можно в любой момент в разделе Калибровка > Смещения инструментов.'
   The part on the bed is too tall to clear. Remove it, then tap Cleared.: 'Деталь на столе слишком высокая, над ней не пройти. Уберите её, затем нажмите «Очищено».'
   ? The peak of {0} left the zone. Check that only {1}'s tensioner was turned. Not sure which is which? Tap the pencil to identify the belts.
   : "Пик ({0}) вышел из зоны. Проверьте, что крутили только натяжитель: {1}. Не знаете, где какой? Коснитесь значка карандаша, чтобы определить ремни."
@@ -4449,6 +4456,7 @@ translations:
   Tool offsets (mm): Смещения инструментов (мм)
   Tool offsets saved: Смещения инструментов сохранены
   Tool swap: Смена инструмента
+  ToolOffset: 'ToolOffset'
   Toolchange purge: 'Продувка при смене инструмента'
   Toolhead: 'Печатающая головка'
   Toolhead Calibration Running: 'Идёт калибровка головок'

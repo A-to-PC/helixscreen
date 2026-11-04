@@ -430,6 +430,7 @@ translations:
   Bed warming timed out: ベッド加熱がタイムアウトしました
   Bed {:.0f} / {:.0f}°C: ベッド {:.0f} / {:.0f}°C
   Bed {:.0f}°C: ベッド {:.0f}°C
+  Before calibrating: 'キャリブレーションの前に'
   Before starting: '開始前に'
   Below target: 目標より低い
   Belt Tension: ベルトテンション
@@ -548,6 +549,7 @@ translations:
   Calibrated: キャリブレーション済み
   Calibrating Probe...: プローブをキャリブレーション中...
   Calibrating bed mesh...: ベッドメッシュをキャリブレーション中...
+  Calibrating tool offsets... {}s: 'ツールオフセットをキャリブレーション中... {}s'
   Calibrating {} axis...: '{} 軸をキャリブレーション中...'
   Calibrating...: キャリブレーション中...
   Calibrating... (about 1 minute): キャリブレーション中...（約1分）
@@ -912,6 +914,7 @@ translations:
   Print hours between nozzle changes. Off hides this meter.: 'ノズル交換までの印刷時間。オフにするとこのメーターを非表示にします。'
   Print hours between rail cleaning and lubrication. Off hides this meter.: 'レールの清掃と給油までの印刷時間。オフにするとこのメーターを非表示にします。'
   Print hours this week and lifetime totals: '今週の印刷時間と累計'
+  Setup continues once the tool offsets are known.: 'ツールオフセットが判明するとセットアップが続行されます。'
   "Setup, navigation and gestures": "セットアップ、操作、ジェスチャー"
   Unload stopped: 'アンロードを停止しました'
   "User Guide": "ユーザーガイド"
@@ -2241,6 +2244,7 @@ translations:
   Maximum toolhead speed (mm/s): ツールヘッドの最大速度 (mm/s)
   Measure: '測定'
   Measure (~{} min): "測定 (約{}分)"
+  Measure each tool's nozzle position so all tools print in the same place: '各ツールのノズル位置を測定し、すべてのツールが同じ位置に印刷できるようにします'
   Measure each toolhead's X, Y and Z offset (about 20 minutes): 各ツールヘッドのX・Y・Zオフセットを計測します（約20分）
   Measure every tool's XYZ offset automatically: 各ツールの XYZ オフセットを自動で測定します
   Measure pressure advance automatically: 'Pressure Advance を自動で測定します'
@@ -2903,6 +2907,7 @@ translations:
   'Printer Setup: Language': 'プリンター設定: 言語'
   'Printer Setup: Network': 'プリンター設定: ネットワーク'
   'Printer Setup: Review': 'プリンター設定: 確認'
+  'Printer Setup: Tool Offsets': 'プリンター設定: ツールオフセット'
   'Printer Setup: Touch Calibration': 'プリンター設定: タッチキャリブレーション'
   Printer Shutdown: プリンターシャットダウン
   Printer Type: プリンタータイプ
@@ -3117,6 +3122,7 @@ translations:
   Remove plugin from printer: プリンターからプラグインを削除
   Remove the PEI Sheet: PEIシートを外す
   'Remove the PEI sheet from the bed, then start again: probing through the sheet gives wrong results': 'PEIシートをベッドから取り外してから再開してください：シート越しの計測は誤った結果になります'
+  Remove the build plate before starting. The printer will pick up each tool and measure its nozzle position.: '開始前にビルドプレートを取り外してください。プリンターが各ツールを装着し、そのノズル位置を測定します。'
   Remove the bypass spool from the toolhead first: '先にバイパススプールをツールヘッドから取り外してください'
   Remove the spools: スプールを取り出す
 
@@ -3909,6 +3915,7 @@ translations:
   ? The nozzle is hot. Brush it clean with the wire brush that came with the printer and keep the docking position clean, then tap Next.
   : ノズルは高温です。付属のワイヤーブラシで清掃し、ドッキング位置もきれいに保ってから「次へ」をタップしてください。
   The nozzle is lifted clear of the print and X and Y are homed. Resuming lowers it back to the height it stopped at.: "ノズルは印刷物から持ち上げられ、XとYはホーミング済みです。再開すると、停止した高さまで再び下がります。"
+  The offsets are saved when setup finishes. Recalibrate anytime from Calibration > Tool Offsets.: 'オフセットはセットアップの完了時に保存されます。キャリブレーション > ツールオフセット からいつでも再キャリブレーションできます。'
   The part on the bed is too tall to clear. Remove it, then tap Cleared.: 'ベッド上の造形物が高すぎて越えられません。取り除いてから「クリア済み」をタップしてください。'
   ? The peak of {0} left the zone. Check that only {1}'s tensioner was turned. Not sure which is which? Tap the pencil to identify the belts.
   : "{0}のピークがゾーンから外れました。{1}のテンショナーだけを回したか確認してください。どれがどれか分からない場合は、ペンのアイコンをタップしてベルトを識別してください。"
@@ -4171,6 +4178,7 @@ translations:
   Tool offsets (mm): ツールオフセット (mm)
   Tool offsets saved: ツールオフセットを保存しました
   Tool swap: ツール交換
+  ToolOffset: 'ToolOffset'
   Toolchange purge: 'ツール交換パージ'
   Toolhead: 'ツールヘッド'
   Toolhead Calibration Running: 'ツールヘッドのキャリブレーション実行中'

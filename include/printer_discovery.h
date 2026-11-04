@@ -287,6 +287,12 @@ class PrinterDiscovery {
         return has_spoollink_;
     }
 
+    /// `[input_shaper]` in the printer config carries a frequency on some
+    /// axis: a resonance calibration was saved before, by any software.
+    [[nodiscard]] bool has_input_shaper_config() const {
+        return has_input_shaper_config_;
+    }
+
     [[nodiscard]] const std::string& pin_watch_object_name() const {
         return pin_watch_object_name_;
     }
@@ -1167,6 +1173,7 @@ class PrinterDiscovery {
     bool has_indx_ = false;
     bool has_save_variables_ = false;
     bool has_spoollink_ = false;
+    bool has_input_shaper_config_ = false;
     bool has_chamber_heater_ = false;
     bool has_chamber_sensor_ = false;
     std::string chamber_sensor_name_;

@@ -443,6 +443,7 @@ translations:
   Bed warming timed out: Bed warming timed out
   Bed {:.0f} / {:.0f}°C: Bed {:.0f} / {:.0f}°C
   Bed {:.0f}°C: Bed {:.0f}°C
+  Before calibrating: Before calibrating
   Before starting: Before starting
   Below target: Below target
   Belt Tension: Belt Tension
@@ -567,6 +568,7 @@ translations:
   Calibrated: Calibrated
   'Calibrating Probe...': 'Calibrating Probe...'
   'Calibrating bed mesh...': 'Calibrating bed mesh...'
+  Calibrating tool offsets... {}s: Calibrating tool offsets... {}s
   Calibrating {} axis...: Calibrating {} axis...
   Calibrating...: Calibrating...
   Calibrating... (about 1 minute): Calibrating... (about 1 minute)
@@ -952,6 +954,7 @@ translations:
   Print hours between nozzle changes. Off hides this meter.: Print hours between nozzle changes. Off hides this meter.
   Print hours between rail cleaning and lubrication. Off hides this meter.: Print hours between rail cleaning and lubrication. Off hides this meter.
   Print hours this week and lifetime totals: Print hours this week and lifetime totals
+  Setup continues once the tool offsets are known.: Setup continues once the tool offsets are known.
   "Setup, navigation and gestures": "Setup, navigation and gestures"
   Unload stopped: Unload stopped
   "User Guide": "User Guide"
@@ -2304,6 +2307,7 @@ translations:
   Maximum toolhead speed (mm/s): Maximum toolhead speed (mm/s)
   Measure: Measure
   Measure (~{} min): Measure (~{} min)
+  Measure each tool's nozzle position so all tools print in the same place: Measure each tool's nozzle position so all tools print in the same place
   Measure each toolhead's X, Y and Z offset (about 20 minutes): Measure each toolhead's X, Y and Z offset (about 20 minutes)
   Measure every tool's XYZ offset automatically: Measure every tool's XYZ offset automatically
   Measure pressure advance automatically: Measure pressure advance automatically
@@ -2981,6 +2985,7 @@ translations:
   'Printer Setup: Language': 'Printer Setup: Language'
   'Printer Setup: Network': 'Printer Setup: Network'
   'Printer Setup: Review': 'Printer Setup: Review'
+  'Printer Setup: Tool Offsets': 'Printer Setup: Tool Offsets'
   'Printer Setup: Touch Calibration': 'Printer Setup: Touch Calibration'
   Printer Shutdown: Printer Shutdown
   Printer Type: Printer Type
@@ -3206,6 +3211,7 @@ translations:
   Remove plugin from printer: Remove plugin from printer
   Remove the PEI Sheet: Remove the PEI Sheet
   'Remove the PEI sheet from the bed, then start again: probing through the sheet gives wrong results': 'Remove the PEI sheet from the bed, then start again: probing through the sheet gives wrong results'
+  Remove the build plate before starting. The printer will pick up each tool and measure its nozzle position.: Remove the build plate before starting. The printer will pick up each tool and measure its nozzle position.
   Remove the bypass spool from the toolhead first: Remove the bypass spool from the toolhead first
   Remove the spools: Remove the spools
   Remove the spools from the bed: Remove the spools from the bed
@@ -4029,6 +4035,7 @@ translations:
   ? The nozzle is hot. Brush it clean with the wire brush that came with the printer and keep the docking position clean, then tap Next.
   : The nozzle is hot. Brush it clean with the wire brush that came with the printer and keep the docking position clean, then tap Next.
   The nozzle is lifted clear of the print and X and Y are homed. Resuming lowers it back to the height it stopped at.: The nozzle is lifted clear of the print and X and Y are homed. Resuming lowers it back to the height it stopped at.
+  The offsets are saved when setup finishes. Recalibrate anytime from Calibration > Tool Offsets.: The offsets are saved when setup finishes. Recalibrate anytime from Calibration > Tool Offsets.
   The part on the bed is too tall to clear. Remove it, then tap Cleared.: The part on the bed is too tall to clear. Remove it, then tap Cleared.
   ? The peak of {0} left the zone. Check that only {1}'s tensioner was turned. Not sure which is which? Tap the pencil to identify the belts.
   : The peak of {0} left the zone. Check that only {1}'s tensioner was turned. Not sure which is which? Tap the pencil to identify the belts.
@@ -4309,6 +4316,7 @@ translations:
   Tool offsets (mm): Tool offsets (mm)
   Tool offsets saved: Tool offsets saved
   Tool swap: Tool swap
+  ToolOffset: ToolOffset
   Toolchange purge: Toolchange purge
   Toolhead: Toolhead
   Toolhead Calibration Running: Toolhead Calibration Running

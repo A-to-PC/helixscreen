@@ -424,6 +424,7 @@
   <translation tag="Bed warming timed out" ja="ベッド加熱がタイムアウトしました"/>
   <translation tag="Bed {:.0f} / {:.0f}°C" ja="ベッド {:.0f} / {:.0f}°C"/>
   <translation tag="Bed {:.0f}°C" ja="ベッド {:.0f}°C"/>
+  <translation tag="Before calibrating" ja="キャリブレーションの前に"/>
   <translation tag="Before starting" ja="開始前に"/>
   <translation tag="Below target" ja="目標より低い"/>
   <translation tag="Belt Tension" ja="ベルトテンション"/>
@@ -539,6 +540,7 @@
   <translation tag="Calibrated" ja="キャリブレーション済み"/>
   <translation tag="Calibrating Probe..." ja="プローブをキャリブレーション中..."/>
   <translation tag="Calibrating bed mesh..." ja="ベッドメッシュをキャリブレーション中..."/>
+  <translation tag="Calibrating tool offsets... {}s" ja="ツールオフセットをキャリブレーション中... {}s"/>
   <translation tag="Calibrating {} axis..." ja="{} 軸をキャリブレーション中..."/>
   <translation tag="Calibrating..." ja="キャリブレーション中..."/>
   <translation tag="Calibrating... (about 1 minute)" ja="キャリブレーション中...（約1分）"/>
@@ -2155,6 +2157,7 @@
   <translation tag="Maximum toolhead speed (mm/s)" ja="ツールヘッドの最大速度 (mm/s)"/>
   <translation tag="Measure" ja="測定"/>
   <translation tag="Measure (~{} min)" ja="測定 (約{}分)"/>
+  <translation tag="Measure each tool&apos;s nozzle position so all tools print in the same place" ja="各ツールのノズル位置を測定し、すべてのツールが同じ位置に印刷できるようにします"/>
   <translation tag="Measure each toolhead&apos;s X, Y and Z offset (about 20 minutes)" ja="各ツールヘッドのX・Y・Zオフセットを計測します（約20分）"/>
   <translation tag="Measure every tool&apos;s XYZ offset automatically" ja="各ツールの XYZ オフセットを自動で測定します"/>
   <translation tag="Measure pressure advance automatically" ja="Pressure Advance を自動で測定します"/>
@@ -2798,6 +2801,7 @@
   <translation tag="Printer Setup: Language" ja="プリンター設定: 言語"/>
   <translation tag="Printer Setup: Network" ja="プリンター設定: ネットワーク"/>
   <translation tag="Printer Setup: Review" ja="プリンター設定: 確認"/>
+  <translation tag="Printer Setup: Tool Offsets" ja="プリンター設定: ツールオフセット"/>
   <translation tag="Printer Setup: Touch Calibration" ja="プリンター設定: タッチキャリブレーション"/>
   <translation tag="Printer Shutdown" ja="プリンターシャットダウン"/>
   <translation tag="Printer Type" ja="プリンタータイプ"/>
@@ -3008,6 +3012,7 @@
   <translation tag="Remove plugin from printer" ja="プリンターからプラグインを削除"/>
   <translation tag="Remove the PEI Sheet" ja="PEIシートを外す"/>
   <translation tag="Remove the PEI sheet from the bed, then start again: probing through the sheet gives wrong results" ja="PEIシートをベッドから取り外してから再開してください：シート越しの計測は誤った結果になります"/>
+  <translation tag="Remove the build plate before starting. The printer will pick up each tool and measure its nozzle position." ja="開始前にビルドプレートを取り外してください。プリンターが各ツールを装着し、そのノズル位置を測定します。"/>
   <translation tag="Remove the bypass spool from the toolhead first" ja="先にバイパススプールをツールヘッドから取り外してください"/>
   <translation tag="Remove the spools" ja="スプールを取り出す"/>
   <translation tag="Remove the spools from the bed" ja="ベッドからスプールを取り出す"/>
@@ -3363,6 +3368,7 @@
   <translation tag="Settling belts" ja="ベルトをなじませ中"/>
   <translation tag="Setup" ja="セットアップ"/>
   <translation tag="Setup Timelapse" ja="タイムラプスを設定"/>
+  <translation tag="Setup continues once the tool offsets are known." ja="ツールオフセットが判明するとセットアップが続行されます。"/>
   <translation tag="Setup, navigation and gestures" ja="セットアップ、操作、ジェスチャー"/>
   <translation tag="Several printers match - choose yours" ja="複数のプリンターが一致します - 選択してください"/>
   <translation tag="Shadow Intensity" ja="影の強度"/>
@@ -3759,6 +3765,7 @@
   <translation tag="The nozzle is clear of the print" ja="ノズルは印刷物から離れている"/>
   <translation tag="The nozzle is hot. Brush it clean with the wire brush that came with the printer and keep the docking position clean, then tap Next." ja="ノズルは高温です。付属のワイヤーブラシで清掃し、ドッキング位置もきれいに保ってから「次へ」をタップしてください。"/>
   <translation tag="The nozzle is lifted clear of the print and X and Y are homed. Resuming lowers it back to the height it stopped at." ja="ノズルは印刷物から持ち上げられ、XとYはホーミング済みです。再開すると、停止した高さまで再び下がります。"/>
+  <translation tag="The offsets are saved when setup finishes. Recalibrate anytime from Calibration &gt; Tool Offsets." ja="オフセットはセットアップの完了時に保存されます。キャリブレーション &gt; ツールオフセット からいつでも再キャリブレーションできます。"/>
   <translation tag="The part on the bed is too tall to clear. Remove it, then tap Cleared." ja="ベッド上の造形物が高すぎて越えられません。取り除いてから「クリア済み」をタップしてください。"/>
   <translation tag="The peak of {0} left the zone. Check that only {1}&apos;s tensioner was turned. Not sure which is which? Tap the pencil to identify the belts." ja="{0}のピークがゾーンから外れました。{1}のテンショナーだけを回したか確認してください。どれがどれか分からない場合は、ペンのアイコンをタップしてベルトを識別してください。"/>
   <translation tag="The peak of {} moved out of the zone. Widening it." ja="{}のピークがゾーン外に出ました。ゾーンを広げます。"/>
@@ -3990,6 +3997,7 @@
   <translation tag="Tool offsets (mm)" ja="ツールオフセット (mm)"/>
   <translation tag="Tool offsets saved" ja="ツールオフセットを保存しました"/>
   <translation tag="Tool swap" ja="ツール交換"/>
+  <translation tag="ToolOffset" ja="ToolOffset"/>
   <translation tag="Toolchange purge" ja="ツール交換パージ"/>
   <translation tag="Toolhead" ja="ツールヘッド"/>
   <translation tag="Toolhead Calibration Running" ja="ツールヘッドのキャリブレーション実行中"/>

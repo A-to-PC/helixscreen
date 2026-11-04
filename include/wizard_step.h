@@ -22,12 +22,13 @@ enum class StepId {
     AmsIdentify,
     LedSelect,
     FilamentSensor,
+    ToolOffset,
     InputShaper,
     Preferences,
     Summary,
     Telemetry,
 };
-inline constexpr int STEP_COUNT = 14;
+inline constexpr int STEP_COUNT = 15;
 
 // Plain data needed to decide skips — no LVGL, constructible in tests.
 struct StepContext {

@@ -459,6 +459,7 @@ translations:
   Bed warming timed out: Préchauffage du plateau — délai dépassé
   Bed {:.0f} / {:.0f}°C: Plateau {:.0f} / {:.0f}°C
   Bed {:.0f}°C: Plateau {:.0f}°C
+  Before calibrating: 'Avant la calibration'
   Before starting: 'Avant de commencer'
   Below target: Sous la cible
   Belt Tension: Tension de courroie
@@ -583,6 +584,7 @@ translations:
   Calibrated: Calibré
   Calibrating Probe...: Calibration de la sonde...
   Calibrating bed mesh...: Calibration du maillage du plateau...
+  Calibrating tool offsets... {}s: 'Calibration des décalages d''outil... {}s'
   Calibrating {} axis...: 'Calibration de l''axe {}...'
   Calibrating...: Calibration...
   Calibrating... (about 1 minute): 'Calibrage... (environ 1 minute)'
@@ -984,6 +986,7 @@ translations:
   Print hours between nozzle changes. Off hides this meter.: 'Heures d’impression entre deux changements de buse. Désactivé masque ce compteur.'
   Print hours between rail cleaning and lubrication. Off hides this meter.: 'Heures d’impression entre deux nettoyages et graissages des rails. Désactivé masque ce compteur.'
   Print hours this week and lifetime totals: 'Heures d''impression cette semaine et totaux cumulés'
+  Setup continues once the tool offsets are known.: 'La configuration se poursuit une fois les décalages d''outil connus.'
   "Setup, navigation and gestures": "Configuration, navigation et gestes"
   Unload stopped: 'Déchargement arrêté'
   "User Guide": "Guide d'utilisation"
@@ -2380,6 +2383,7 @@ translations:
   Maximum toolhead speed (mm/s): Vitesse maximale de la tête d'outil (mm/s)
   Measure: 'Mesurer'
   Measure (~{} min): "Mesurer (~{} min)"
+  Measure each tool's nozzle position so all tools print in the same place: 'Mesurer la position de la buse de chaque outil pour que tous impriment au même endroit'
   Measure each toolhead's X, Y and Z offset (about 20 minutes): Mesure l'offset X, Y et Z de chaque tête d'outil (environ 20 minutes)
   Measure every tool's XYZ offset automatically: Mesure automatiquement l'offset XYZ de chaque outil
   Measure pressure advance automatically: 'Mesure automatiquement le Pressure Advance'
@@ -3065,6 +3069,7 @@ translations:
   'Printer Setup: Language': 'Config. imprimante : Langue'
   'Printer Setup: Network': 'Config. imprimante : Réseau'
   'Printer Setup: Review': 'Config. imprimante : Récapitulatif'
+  'Printer Setup: Tool Offsets': 'Configuration de l''imprimante : décalages d''outil'
   'Printer Setup: Touch Calibration': 'Config. imprimante : Calibration tactile'
   Printer Shutdown: Arrêt de l'imprimante
   Printer Type: Type d'imprimante
@@ -3294,6 +3299,7 @@ translations:
   Remove plugin from printer: Supprimer le plugin de l'imprimante
   Remove the PEI Sheet: Retirer la plaque PEI
   'Remove the PEI sheet from the bed, then start again: probing through the sheet gives wrong results': 'Retirez la plaque PEI du plateau, puis recommencez : sonder à travers la plaque donne des résultats erronés'
+  Remove the build plate before starting. The printer will pick up each tool and measure its nozzle position.: 'Retirez le plateau avant de commencer. L''imprimante prendra chaque outil et mesurera la position de sa buse.'
   Remove the bypass spool from the toolhead first: 'Retirez d''abord la bobine de bypass de la tête d''outil'
   Remove the spools: Retirez les bobines
 
@@ -4143,6 +4149,7 @@ translations:
   ? The nozzle is hot. Brush it clean with the wire brush that came with the printer and keep the docking position clean, then tap Next.
   : La buse est chaude. Brossez-la avec la brosse métallique fournie, gardez la position d'ancrage propre, puis appuyez sur Suivant.
   The nozzle is lifted clear of the print and X and Y are homed. Resuming lowers it back to the height it stopped at.: "La buse est levée au-dessus de l'impression et X et Y sont mis à l'origine. La reprise la redescend à la hauteur où elle s'est arrêtée."
+  The offsets are saved when setup finishes. Recalibrate anytime from Calibration > Tool Offsets.: 'Les décalages sont enregistrés à la fin de la configuration. Vous pouvez recalibrer à tout moment depuis Calibration > Offsets d''outil.'
   The part on the bed is too tall to clear. Remove it, then tap Cleared.: 'La pièce sur le plateau est trop haute pour être survolée. Retirez-la, puis touchez « Dégagé ».'
   ? The peak of {0} left the zone. Check that only {1}'s tensioner was turned. Not sure which is which? Tap the pencil to identify the belts.
   : "Le pic de {0} a quitté la zone. Vérifiez que seul le tendeur de {1} a été tourné. Vous ne savez pas laquelle est laquelle ? Touchez le crayon pour identifier les courroies."
@@ -4440,6 +4447,7 @@ translations:
   Tool offsets (mm): Offsets d'outil (mm)
   Tool offsets saved: Offsets d'outil enregistrés
   Tool swap: Changement d'outil
+  ToolOffset: 'ToolOffset'
   Toolchange purge: 'Purge au changement d''outil'
   Toolhead: 'Tête d''outil'
   Toolhead Calibration Running: 'Calibration des têtes d''outil en cours'

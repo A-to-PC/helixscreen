@@ -831,6 +831,27 @@ void PrinterDiscovery::parse_config_keys(const nlohmann::json& config) {
     if (config.contains("spoollink")) {
         has_spoollink_ = true;
     }
+
+    // configfile.config carries numbers as strings.
+    has_input_shaper_config_ = false;
+    if (config.contains("input_shaper") && config["input_shaper"].is_object()) {
+        const auto& shaper = config["input_shaper"];
+        for (const char* field : {"shaper_freq_x", "shaper_freq_y"}) {
+            if (!shaper.contains(field)) {
+                continue;
+            }
+            const auto& f = shaper[field];
+            double freq = 0.0;
+            if (f.is_number()) {
+                freq = f.get<double>();
+            } else if (f.is_string()) {
+                freq = std::strtod(f.get<std::string>().c_str(), nullptr);
+            }
+            if (freq > 0.0) {
+                has_input_shaper_config_ = true;
+            }
+        }
+    }
     // [indx] on Kalico may have no get_status(), so the configfile section is
     // the only sign of it, and it arrives after parse_objects() registered the
     // filament systems.
@@ -1041,6 +1062,7 @@ void PrinterDiscovery::clear() {
     medusahc_object_name_.clear();
     has_indx_ = false;
     has_save_variables_ = false;
+    has_input_shaper_config_ = false;
     has_spoollink_ = false;
     has_chamber_heater_ = false;
     has_chamber_sensor_ = false;

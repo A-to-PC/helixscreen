@@ -424,6 +424,7 @@
   <translation tag="Bed warming timed out" zh="热床加热超时"/>
   <translation tag="Bed {:.0f} / {:.0f}°C" zh="热床 {:.0f} / {:.0f}°C"/>
   <translation tag="Bed {:.0f}°C" zh="热床 {:.0f}°C"/>
+  <translation tag="Before calibrating" zh="校准前"/>
   <translation tag="Before starting" zh="开始之前"/>
   <translation tag="Below target" zh="低于目标"/>
   <translation tag="Belt Tension" zh="皮带张力"/>
@@ -539,6 +540,7 @@
   <translation tag="Calibrated" zh="已校准"/>
   <translation tag="Calibrating Probe..." zh="正在校准探针..."/>
   <translation tag="Calibrating bed mesh..." zh="正在校准热床网格..."/>
+  <translation tag="Calibrating tool offsets... {}s" zh="正在校准工具偏移... {}s"/>
   <translation tag="Calibrating {} axis..." zh="正在校准 {} 轴..."/>
   <translation tag="Calibrating..." zh="正在校准..."/>
   <translation tag="Calibrating... (about 1 minute)" zh="校准中...（约1分钟）"/>
@@ -2155,6 +2157,7 @@
   <translation tag="Maximum toolhead speed (mm/s)" zh="打印头最大速度 (mm/s)"/>
   <translation tag="Measure" zh="测量"/>
   <translation tag="Measure (~{} min)" zh="测量 (约 {} 分钟)"/>
+  <translation tag="Measure each tool&apos;s nozzle position so all tools print in the same place" zh="测量每个工具的喷嘴位置，使所有工具打印在同一位置"/>
   <translation tag="Measure each toolhead&apos;s X, Y and Z offset (about 20 minutes)" zh="测量每个工具头的 X、Y、Z 偏移（约 20 分钟）"/>
   <translation tag="Measure every tool&apos;s XYZ offset automatically" zh="自动测量每个工具的 XYZ 偏移"/>
   <translation tag="Measure pressure advance automatically" zh="自动测量压力提前"/>
@@ -2798,6 +2801,7 @@
   <translation tag="Printer Setup: Language" zh="打印机设置：语言"/>
   <translation tag="Printer Setup: Network" zh="打印机设置：网络"/>
   <translation tag="Printer Setup: Review" zh="打印机设置：检查"/>
+  <translation tag="Printer Setup: Tool Offsets" zh="打印机设置：工具偏移"/>
   <translation tag="Printer Setup: Touch Calibration" zh="打印机设置：触摸校准"/>
   <translation tag="Printer Shutdown" zh="打印机关机"/>
   <translation tag="Printer Type" zh="打印机类型"/>
@@ -3008,6 +3012,7 @@
   <translation tag="Remove plugin from printer" zh="从打印机移除插件"/>
   <translation tag="Remove the PEI Sheet" zh="取下 PEI 板"/>
   <translation tag="Remove the PEI sheet from the bed, then start again: probing through the sheet gives wrong results" zh="请先从热床上取下 PEI 板再重新开始：隔着板材探测会导致结果错误"/>
+  <translation tag="Remove the build plate before starting. The printer will pick up each tool and measure its nozzle position." zh="开始前请取下打印板。打印机将依次装载每个工具并测量其喷嘴位置。"/>
   <translation tag="Remove the bypass spool from the toolhead first" zh="请先将旁路料盘从工具头中取出"/>
   <translation tag="Remove the spools" zh="取下料盘"/>
   <translation tag="Remove the spools from the bed" zh="从热床上取下料盘"/>
@@ -3363,6 +3368,7 @@
   <translation tag="Settling belts" zh="正在稳定皮带"/>
   <translation tag="Setup" zh="设置向导"/>
   <translation tag="Setup Timelapse" zh="设置延时摄影"/>
+  <translation tag="Setup continues once the tool offsets are known." zh="工具偏移确定后，设置将继续。"/>
   <translation tag="Setup, navigation and gestures" zh="设置、导航和手势"/>
   <translation tag="Several printers match - choose yours" zh="多台打印机匹配 - 请选择您的打印机"/>
   <translation tag="Shadow Intensity" zh="阴影强度"/>
@@ -3759,6 +3765,7 @@
   <translation tag="The nozzle is clear of the print" zh="喷嘴未接触打印件"/>
   <translation tag="The nozzle is hot. Brush it clean with the wire brush that came with the printer and keep the docking position clean, then tap Next." zh="喷嘴很烫。请用随机附带的金属刷清洁，并保持停靠位置干净，然后点击下一步。"/>
   <translation tag="The nozzle is lifted clear of the print and X and Y are homed. Resuming lowers it back to the height it stopped at." zh="喷嘴已抬离打印件，X 和 Y 已归零。恢复时会降回停止时的高度。"/>
+  <translation tag="The offsets are saved when setup finishes. Recalibrate anytime from Calibration &gt; Tool Offsets." zh="偏移会在设置完成时保存。你可以随时从“校准 &gt; 工具偏移”重新校准。"/>
   <translation tag="The part on the bed is too tall to clear. Remove it, then tap Cleared." zh="热床上的打印件太高，无法越过。请将其移除，然后点击“已清空”。"/>
   <translation tag="The peak of {0} left the zone. Check that only {1}&apos;s tensioner was turned. Not sure which is which? Tap the pencil to identify the belts." zh="{0} 的峰离开了区间。请确认只转动了 {1} 的张紧器。分不清哪条是哪条?点按编辑图标来识别皮带。"/>
   <translation tag="The peak of {} moved out of the zone. Widening it." zh="{} 的峰移出了区间。正在扩大区间。"/>
@@ -3990,6 +3997,7 @@
   <translation tag="Tool offsets (mm)" zh="工具偏移 (mm)"/>
   <translation tag="Tool offsets saved" zh="工具偏移已保存"/>
   <translation tag="Tool swap" zh="工具切换"/>
+  <translation tag="ToolOffset" zh="ToolOffset"/>
   <translation tag="Toolchange purge" zh="换刀排料"/>
   <translation tag="Toolhead" zh="工具头"/>
   <translation tag="Toolhead Calibration Running" zh="工具头校准进行中"/>

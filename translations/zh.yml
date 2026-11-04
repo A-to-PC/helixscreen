@@ -429,6 +429,7 @@ translations:
   Bed warming timed out: 热床加热超时
   Bed {:.0f} / {:.0f}°C: 热床 {:.0f} / {:.0f}°C
   Bed {:.0f}°C: 热床 {:.0f}°C
+  Before calibrating: '校准前'
   Before starting: '开始之前'
   Below target: 低于目标
   Belt Tension: 皮带张力
@@ -547,6 +548,7 @@ translations:
   Calibrated: 已校准
   Calibrating Probe...: 正在校准探针...
   Calibrating bed mesh...: 正在校准热床网格...
+  Calibrating tool offsets... {}s: '正在校准工具偏移... {}s'
   Calibrating {} axis...: '正在校准 {} 轴...'
   Calibrating...: 正在校准...
   Calibrating... (about 1 minute): 校准中...（约1分钟）
@@ -910,6 +912,7 @@ translations:
   Print hours between nozzle changes. Off hides this meter.: '两次更换喷嘴之间的打印小时数。关闭则隐藏此计数器。'
   Print hours between rail cleaning and lubrication. Off hides this meter.: '两次清洁和润滑导轨之间的打印小时数。关闭则隐藏此计数器。'
   Print hours this week and lifetime totals: '本周打印时长和累计总数'
+  Setup continues once the tool offsets are known.: '工具偏移确定后，设置将继续。'
   "Setup, navigation and gestures": "设置、导航和手势"
   Unload stopped: '卸载已停止'
   "User Guide": "用户指南"
@@ -2235,6 +2238,7 @@ translations:
   Maximum toolhead speed (mm/s): 打印头最大速度 (mm/s)
   Measure: '测量'
   Measure (~{} min): "测量 (约 {} 分钟)"
+  Measure each tool's nozzle position so all tools print in the same place: '测量每个工具的喷嘴位置，使所有工具打印在同一位置'
   Measure each toolhead's X, Y and Z offset (about 20 minutes): 测量每个工具头的 X、Y、Z 偏移（约 20 分钟）
   Measure every tool's XYZ offset automatically: 自动测量每个工具的 XYZ 偏移
   Measure pressure advance automatically: '自动测量压力提前'
@@ -2895,6 +2899,7 @@ translations:
   'Printer Setup: Language': 打印机设置：语言
   'Printer Setup: Network': 打印机设置：网络
   'Printer Setup: Review': 打印机设置：检查
+  'Printer Setup: Tool Offsets': '打印机设置：工具偏移'
   'Printer Setup: Touch Calibration': 打印机设置：触摸校准
   Printer Shutdown: 打印机关机
   Printer Type: 打印机类型
@@ -3108,6 +3113,7 @@ translations:
   Remove plugin from printer: 从打印机移除插件
   Remove the PEI Sheet: 取下 PEI 板
   'Remove the PEI sheet from the bed, then start again: probing through the sheet gives wrong results': '请先从热床上取下 PEI 板再重新开始：隔着板材探测会导致结果错误'
+  Remove the build plate before starting. The printer will pick up each tool and measure its nozzle position.: '开始前请取下打印板。打印机将依次装载每个工具并测量其喷嘴位置。'
   Remove the bypass spool from the toolhead first: '请先将旁路料盘从工具头中取出'
   Remove the spools: 取下料盘
 
@@ -3900,6 +3906,7 @@ translations:
   ? The nozzle is hot. Brush it clean with the wire brush that came with the printer and keep the docking position clean, then tap Next.
   : 喷嘴很烫。请用随机附带的金属刷清洁，并保持停靠位置干净，然后点击下一步。
   The nozzle is lifted clear of the print and X and Y are homed. Resuming lowers it back to the height it stopped at.: "喷嘴已抬离打印件，X 和 Y 已归零。恢复时会降回停止时的高度。"
+  The offsets are saved when setup finishes. Recalibrate anytime from Calibration > Tool Offsets.: '偏移会在设置完成时保存。你可以随时从“校准 > 工具偏移”重新校准。'
   The part on the bed is too tall to clear. Remove it, then tap Cleared.: '热床上的打印件太高，无法越过。请将其移除，然后点击“已清空”。'
   ? The peak of {0} left the zone. Check that only {1}'s tensioner was turned. Not sure which is which? Tap the pencil to identify the belts.
   : "{0} 的峰离开了区间。请确认只转动了 {1} 的张紧器。分不清哪条是哪条?点按编辑图标来识别皮带。"
@@ -4162,6 +4169,7 @@ translations:
   Tool offsets (mm): 工具偏移 (mm)
   Tool offsets saved: 工具偏移已保存
   Tool swap: 工具切换
+  ToolOffset: 'ToolOffset'
   Toolchange purge: '换刀排料'
   Toolhead: '工具头'
   Toolhead Calibration Running: '工具头校准进行中'
