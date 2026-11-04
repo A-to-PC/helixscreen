@@ -261,6 +261,7 @@
   <translation tag="Accuracy" ru="Точность"/>
   <translation tag="Action Required" ru="Требуется действие"/>
   <translation tag="Actions" ru="Действия"/>
+  <translation tag="Activate a tool to use filament controls." ru="Активируйте инструмент, чтобы управлять филаментом."/>
   <translation tag="Active" ru="Активно"/>
   <translation tag="Active Spool" ru="Активная катушка"/>
   <translation tag="Active spool: {}" ru="Активная катушка: {}"/>
@@ -1063,6 +1064,7 @@
   <translation tag="Dev" ru="Разработка"/>
   <translation tag="Dev channel requires dev_url in update_urls.json" ru="Dev-канал требует dev_url в update_urls.json"/>
   <translation tag="Device" ru="Устройство"/>
+  <translation tag="Device Controls" ru="Управление устройством"/>
   <translation tag="Device Section" ru="Раздел устройств"/>
   <translation tag="Device connected" ru="Устройство подключено"/>
   <translation tag="Device name" ru="Имя устройства"/>
@@ -1480,6 +1482,7 @@
   <translation tag="Filament cutter position error" ru="Ошибка положения резака филамента"/>
   <translation tag="Filament cutter stuck" ru="Резак филамента заклинило"/>
   <translation tag="Filament deleted" ru="Филамент удалён"/>
+  <translation tag="Filament detected" ru="Филамент обнаружен"/>
   <translation tag="Filament diameter sensors for flow compensation" ru="Датчики диаметра филамента для компенсации потока"/>
   <translation tag="Filament didn&apos;t fully retract, may need manual removal" ru="Филамент втянут не полностью, может потребоваться извлечь его вручную"/>
   <translation tag="Filament feeder" ru="Фидер филамента"/>
@@ -1651,6 +1654,7 @@
   <translation tag="Have your bed adjustment tool (screwdriver, hex-key, etc.) ready if your bed isn&apos;t adjusted with thumb wheels or some other built-in mechanism." ru="Подготовьте инструмент для регулировки стола (отвёртку, шестигранник и т.д.), если стол не регулируется                              барашками или другим встроенным механизмом."/>
   <translation tag="Heading" ru="Заголовок"/>
   <translation tag="Healthy" ru="В порядке"/>
+  <translation tag="Heat" ru="Нагреть"/>
   <translation tag="Heat Capacity" ru="Теплоёмкость"/>
   <translation tag="Heat Soak" ru="Прогрев"/>
   <translation tag="Heat Soaking..." ru="Прогрев..."/>
@@ -1677,6 +1681,7 @@
   <translation tag="Heater over-temperature" ru="Перегрев нагревателя"/>
   <translation tag="Heater sensor fault" ru="Неисправность датчика нагревателя"/>
   <translation tag="HeaterSelect" ru="Выбрать нагреватель"/>
+  <translation tag="Heaters" ru="Нагреватели"/>
   <translation tag="Heaters off" ru="Нагреватели выключены"/>
   <translation tag="Heating" ru="Нагрев"/>
   <translation tag="Heating (%d°C below minimum)" ru="Нагрев (%d°C ниже минимума)"/>
@@ -2178,8 +2183,11 @@
   <translation tag="Matching printers" ru="Подходящие принтеры"/>
   <translation tag="Material" ru="Материал"/>
   <translation tag="Material Comfort:" ru="Комфорт материала:"/>
+  <translation tag="Material Library" ru="Библиотека материалов"/>
   <translation tag="Material Mismatch" ru="Несоответствие материала"/>
   <translation tag="Material Temperatures" ru="Температуры материалов"/>
+  <translation tag="Material not assigned" ru="Материал не назначен"/>
+  <translation tag="Materials" ru="Материалы"/>
   <translation tag="Max" ru="Макс"/>
   <translation tag="Max Accel" ru="Макс. ускор."/>
   <translation tag="Max Acceleration" ru="Макс. ускорение"/>
@@ -2268,6 +2276,7 @@
   <translation tag="Mount which tool?" ru="Какой инструмент установить?"/>
   <translation tag="Mount..." ru="Установить..."/>
   <translation tag="Move" ru="Двигать"/>
+  <translation tag="Move distance" ru="Расстояние перемещения"/>
   <translation tag="Move here" ru="Переместить сюда"/>
   <translation tag="Move out of range" ru="Движение за пределами диапазона"/>
   <translation tag="Move paper back and forth while adjusting. Stop when paper catches slightly but still slides." ru="Перемещайте бумагу вперёд-назад во время регулировки. Остановитесь, когда бумага слегка цепляется, но ещё скользит."/>
@@ -2358,6 +2367,7 @@
   <translation tag="No USB printers found" ru="USB-принтеры не найдены"/>
   <translation tag="No actions right now" ru="Сейчас нет действий"/>
   <translation tag="No active Spoolman spool." ru="Нет активной катушки Spoolman."/>
+  <translation tag="No active tool" ru="Нет активного инструмента"/>
   <translation tag="No answer from the printer; it may still be calibrating" ru="Принтер не отвечает; возможно, калибровка ещё идёт"/>
   <translation tag="No answer: check the IP address and that this device is on the printer&apos;s Wi-Fi, not mobile data." ru="Нет ответа: проверьте IP-адрес и что это устройство в Wi-Fi принтера, а не в мобильной сети."/>
   <translation tag="No answer: check the IP address and that this device is on the printer&apos;s network." ru="Нет ответа: проверьте IP-адрес и что это устройство в сети принтера."/>
@@ -3384,6 +3394,7 @@
   <translation tag="Servo Up" ru="Сервопривод вверх"/>
   <translation tag="Session Duration" ru="Длительность сессии"/>
   <translation tag="Session Start" ru="Начало сессии"/>
+  <translation tag="Set" ru="Задать"/>
   <translation tag="Set " ru="Установить "/>
   <translation tag="Set %s to %s" ru="Задать для %s материал %s"/>
   <translation tag="Set Active" ru="Сделать активной"/>
@@ -3461,6 +3472,7 @@
   <translation tag="Sliced for {}, not {}." ru="Нарезано для {}, а не для {}."/>
   <translation tag="Slicer" ru="Слайсер"/>
   <translation tag="Slot" ru="Слот"/>
+  <translation tag="Slot %d" ru="Слот %d"/>
   <translation tag="Slot 1" ru="Слот 1"/>
   <translation tag="Slot Blocked" ru="Слот заблокирован"/>
   <translation tag="Slot Not Available" ru="Слот недоступен"/>
@@ -3675,6 +3687,7 @@
   <translation tag="Tap + to add" ru="Нажмите +, чтобы добавить"/>
   <translation tag="Tap Firmware Restart to recover — on K2 this also bounces the rpi MCU bridge" ru="Нажмите «Перезапуск прошивки» для восстановления. На K2 это также перезапускает мост MCU rpi"/>
   <translation tag="Tap Resume to try the load again from {}." ru="Нажмите «Продолжить», чтобы повторить загрузку из {}."/>
+  <translation tag="Tap Set to assign" ru="Нажмите «Задать», чтобы назначить"/>
   <translation tag="Tap again to confirm this orientation" ru="Нажмите ещё раз для подтверждения ориентации"/>
   <translation tag="Tap an empty spot inside the enclosure" ru="Нажмите на пустое место внутри корпуса"/>
   <translation tag="Tap any tile to open its full controls or toggle its state." ru="Нажмите на любую плитку, чтобы открыть её полные элементы управления или переключить состояние."/>
@@ -3693,6 +3706,7 @@
   <translation tag="Target Temperature" ru="Целевая температура"/>
   <translation tag="Target Version" ru="Целевая версия"/>
   <translation tag="Target humidity" ru="Целевая влажность"/>
+  <translation tag="Target temperature" ru="Целевая температура"/>
   <translation tag="Telemetry" ru="Телеметрия"/>
   <translation tag="Telemetry Data" ru="Данные телеметрии"/>
   <translation tag="Telemetry Disabled" ru="Телеметрия отключена"/>
@@ -4109,6 +4123,7 @@
   <translation tag="USB printer access denied — check permissions" ru="Доступ к USB-принтеру запрещён — проверьте разрешения"/>
   <translation tag="Unable to reach printer at {}. Check that the printer is powered on and that this address is correct." ru="Не удаётся связаться с принтером по адресу {}. Убедитесь, что принтер включён и адрес указан верно."/>
   <translation tag="Unable to reach printer. Check power and network connection." ru="Не удаётся связаться с принтером. Проверьте питание и сетевое подключение."/>
+  <translation tag="Unassign" ru="Снять назначение"/>
   <translation tag="Unavailable" ru="Недоступно"/>
   <translation tag="Unavailable on this printer" ru="Недоступно на этом принтере"/>
   <translation tag="Unavailable: {}" ru="Недоступно: {}"/>
@@ -4471,6 +4486,7 @@
   <translation tag="needs" ru="требуется"/>
   <translation tag="needs approval" ru="требует подтверждения"/>
   <translation tag="never sleeps" ru="никогда не спит"/>
+  <translation tag="no tool" ru="нет инструмента"/>
   <translation tag="not detected" ru="не обнаружено"/>
   <translation tag="not loaded" ru="не загружен"/>
   <translation tag="nozzle" ru="сопло"/>

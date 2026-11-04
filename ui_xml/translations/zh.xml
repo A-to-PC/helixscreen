@@ -228,6 +228,7 @@
   <translation tag="Accuracy" zh="精度"/>
   <translation tag="Action Required" zh="需要操作"/>
   <translation tag="Actions" zh="操作"/>
+  <translation tag="Activate a tool to use filament controls." zh="请激活一个工具以使用耗材控制。"/>
   <translation tag="Active" zh="活动"/>
   <translation tag="Active Spool" zh="当前料盘"/>
   <translation tag="Active spool: {}" zh="当前料盘: {}"/>
@@ -1021,6 +1022,7 @@
   <translation tag="Dev" zh="开发版"/>
   <translation tag="Dev channel requires dev_url in update_urls.json" zh="开发频道需要在 update_urls.json 中设置 dev_url"/>
   <translation tag="Device" zh="设备"/>
+  <translation tag="Device Controls" zh="设备控制"/>
   <translation tag="Device Section" zh="设备区域"/>
   <translation tag="Device connected" zh="设备已连接"/>
   <translation tag="Device name" zh="设备名称"/>
@@ -1438,6 +1440,7 @@
   <translation tag="Filament cutter position error" zh="耗材切刀位置错误"/>
   <translation tag="Filament cutter stuck" zh="耗材切刀卡住"/>
   <translation tag="Filament deleted" zh="耗材已删除"/>
+  <translation tag="Filament detected" zh="检测到耗材"/>
   <translation tag="Filament diameter sensors for flow compensation" zh="耗材直径传感器用于流量补偿"/>
   <translation tag="Filament didn&apos;t fully retract, may need manual removal" zh="耗材未完全回抽，可能需要手动取出"/>
   <translation tag="Filament feeder" zh="耗材送料器"/>
@@ -1606,6 +1609,7 @@
   <translation tag="Have your bed adjustment tool (screwdriver, hex-key, etc.) ready if your bed isn&apos;t adjusted with thumb wheels or some other built-in mechanism." zh="如果您的热床不是用旋钮或其他内置机构调整的，请准备好热床调整工具（螺丝刀、内六角扳手等）。"/>
   <translation tag="Heading" zh="标题"/>
   <translation tag="Healthy" zh="正常"/>
+  <translation tag="Heat" zh="加热"/>
   <translation tag="Heat Capacity" zh="热容量"/>
   <translation tag="Heat Soak" zh="预热浸泡"/>
   <translation tag="Heat Soaking..." zh="正在预热浸泡..."/>
@@ -1632,6 +1636,7 @@
   <translation tag="Heater over-temperature" zh="加热器过热"/>
   <translation tag="Heater sensor fault" zh="加热器传感器故障"/>
   <translation tag="HeaterSelect" zh="选择加热器"/>
+  <translation tag="Heaters" zh="加热器"/>
   <translation tag="Heaters off" zh="加热器已关闭"/>
   <translation tag="Heating" zh="加热中"/>
   <translation tag="Heating (%d°C below minimum)" zh="加热中（低于最低温度 %d°C）"/>
@@ -2133,8 +2138,11 @@
   <translation tag="Matching printers" zh="匹配的打印机"/>
   <translation tag="Material" zh="材料"/>
   <translation tag="Material Comfort:" zh="材料适配度："/>
+  <translation tag="Material Library" zh="材料库"/>
   <translation tag="Material Mismatch" zh="材料不匹配"/>
   <translation tag="Material Temperatures" zh="材料温度"/>
+  <translation tag="Material not assigned" zh="未分配材料"/>
+  <translation tag="Materials" zh="材料"/>
   <translation tag="Max" zh="最大"/>
   <translation tag="Max Accel" zh="最大加速"/>
   <translation tag="Max Acceleration" zh="最大加速度"/>
@@ -2223,6 +2231,7 @@
   <translation tag="Mount which tool?" zh="装上哪个工具？"/>
   <translation tag="Mount..." zh="装上..."/>
   <translation tag="Move" zh="移动"/>
+  <translation tag="Move distance" zh="移动距离"/>
   <translation tag="Move here" zh="移动到此处"/>
   <translation tag="Move out of range" zh="移动超出范围"/>
   <translation tag="Move paper back and forth while adjusting. Stop when paper catches slightly but still slides." zh="调整时前后移动纸张。当纸张有轻微阻力但仍能滑动时停止。"/>
@@ -2313,6 +2322,7 @@
   <translation tag="No USB printers found" zh="未找到 USB 打印机"/>
   <translation tag="No actions right now" zh="当前没有可用操作"/>
   <translation tag="No active Spoolman spool." zh="Spoolman中没有当前料盘。"/>
+  <translation tag="No active tool" zh="无活动工具"/>
   <translation tag="No answer from the printer; it may still be calibrating" zh="打印机无应答；可能仍在校准"/>
   <translation tag="No answer: check the IP address and that this device is on the printer&apos;s Wi-Fi, not mobile data." zh="无响应:请检查 IP 地址,并确认此设备连接的是打印机的 Wi-Fi,而不是移动数据。"/>
   <translation tag="No answer: check the IP address and that this device is on the printer&apos;s network." zh="无响应:请检查 IP 地址,并确认此设备与打印机在同一网络。"/>
@@ -3330,6 +3340,7 @@
   <translation tag="Servo Up" zh="舵机抬起"/>
   <translation tag="Session Duration" zh="会话时长"/>
   <translation tag="Session Start" zh="会话开始"/>
+  <translation tag="Set" zh="设置"/>
   <translation tag="Set " zh="设置 "/>
   <translation tag="Set %s to %s" zh="将 %s 设置为 %s"/>
   <translation tag="Set Active" zh="设为活动"/>
@@ -3407,6 +3418,7 @@
   <translation tag="Sliced for {}, not {}." zh="为 {} 切片，而不是 {}。"/>
   <translation tag="Slicer" zh="切片软件"/>
   <translation tag="Slot" zh="槽位"/>
+  <translation tag="Slot %d" zh="槽位 %d"/>
   <translation tag="Slot 1" zh="槽位 1"/>
   <translation tag="Slot Blocked" zh="槽位被阻塞"/>
   <translation tag="Slot Not Available" zh="槽位不可用"/>
@@ -3615,6 +3627,7 @@
   <translation tag="Tap + to add" zh="点击 + 添加"/>
   <translation tag="Tap Firmware Restart to recover — on K2 this also bounces the rpi MCU bridge" zh="点按“重启固件”以恢复。在 K2 上这也会重启 rpi MCU 桥接"/>
   <translation tag="Tap Resume to try the load again from {}." zh="点按恢复，从{}重新尝试装载。"/>
+  <translation tag="Tap Set to assign" zh="点击设置进行分配"/>
   <translation tag="Tap again to confirm this orientation" zh="再次点击确认此方向"/>
   <translation tag="Tap an empty spot inside the enclosure" zh="点击机箱内的空白处"/>
   <translation tag="Tap any tile to open its full controls or toggle its state." zh="点击任意磁贴以打开其完整控制项或切换其状态。"/>
@@ -3633,6 +3646,7 @@
   <translation tag="Target Temperature" zh="目标温度"/>
   <translation tag="Target Version" zh="目标版本"/>
   <translation tag="Target humidity" zh="目标湿度"/>
+  <translation tag="Target temperature" zh="目标温度"/>
   <translation tag="Telemetry" zh="遥测"/>
   <translation tag="Telemetry Data" zh="遥测数据"/>
   <translation tag="Telemetry Disabled" zh="遥测已禁用"/>
@@ -4049,6 +4063,7 @@
   <translation tag="USB printer access denied — check permissions" zh="USB 打印机访问被拒绝 — 请检查权限"/>
   <translation tag="Unable to reach printer at {}. Check that the printer is powered on and that this address is correct." zh="无法连接到位于 {} 的打印机。请检查打印机是否已开机以及此地址是否正确。"/>
   <translation tag="Unable to reach printer. Check power and network connection." zh="无法连接到打印机。请检查电源和网络连接。"/>
+  <translation tag="Unassign" zh="取消分配"/>
   <translation tag="Unavailable" zh="不可用"/>
   <translation tag="Unavailable on this printer" zh="此打印机上不可用"/>
   <translation tag="Unavailable: {}" zh="不可用：{}"/>
@@ -4408,6 +4423,7 @@
   <translation tag="needs" zh="需要"/>
   <translation tag="needs approval" zh="需要批准"/>
   <translation tag="never sleeps" zh="从不休眠"/>
+  <translation tag="no tool" zh="无工具"/>
   <translation tag="not detected" zh="未检测到"/>
   <translation tag="not loaded" zh="未加载"/>
   <translation tag="nozzle" zh="喷嘴"/>

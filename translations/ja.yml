@@ -231,6 +231,7 @@ translations:
   Accuracy: 精度
   Action Required: 対応が必要です
   Actions: アクション
+  Activate a tool to use filament controls.: フィラメント操作を使うにはツールを有効にしてください。
   Active: アクティブ
   Active Spool: アクティブスプール
   'Active spool: {}': '使用中のスプール: {}'
@@ -1060,6 +1061,7 @@ translations:
   Dev: 開発版
   Dev channel requires dev_url in update_urls.json: 開発チャンネルには update_urls.json に dev_url が必要です
   Device: デバイス
+  Device Controls: デバイスコントロール
   Device Section: デバイスセクション
   Device connected: 'デバイスが接続されました'
   Device name: デバイス名
@@ -1492,6 +1494,7 @@ translations:
   Filament cutter position error: フィラメントカッターの位置エラー
   Filament cutter stuck: フィラメントカッターが動きません
   Filament deleted: フィラメントを削除しました
+  Filament detected: フィラメント検出
   Filament diameter sensors for flow compensation: フロー補正用フィラメント直径センサー
   Filament didn't fully retract, may need manual removal: フィラメントが完全に戻りませんでした。手で取り除く必要があるかもしれません
   Filament feeder: フィラメントフィーダー
@@ -1668,6 +1671,7 @@ translations:
   : ベッドがサムホイールなどの内蔵機構で調整できない場合は、ベッド調整ツール（ドライバー、六角レンチなど）を用意してください。
   Heading: 見出し
   Healthy: '正常'
+  Heat: 加熱
   Heat Capacity: 熱容量
   Heat Soak: ヒートソーク
   Heat Soaking...: ヒートソーク中...
@@ -1695,6 +1699,7 @@ translations:
   Heater over-temperature: ヒーター過昇温
   Heater sensor fault: ヒーターセンサー異常
   HeaterSelect: ヒーターを選択
+  Heaters: ヒーター
   Heaters off: ヒーターをオフにしました
   Heating: 加熱中
   Heating (%d°C below minimum): '"加熱中（最低温度より%d°C低い）"'
@@ -2219,8 +2224,11 @@ translations:
   Matching printers: 一致するプリンター
   Material: 素材
   'Material Comfort:': '素材の適合度:'
+  Material Library: 素材ライブラリ
   Material Mismatch: 素材の不一致
   Material Temperatures: 素材温度
+  Material not assigned: 素材が未割り当て
+  Materials: 素材
   Max: 最大
   Max Accel: 最大加速
   Max Acceleration: 最大加速度
@@ -2307,6 +2315,7 @@ translations:
   Mount which tool?: 'どのツールを装着しますか？'
   Mount...: '装着...'
   Move: 移動
+  Move distance: 移動距離
   Move here: ここへ移動
   Move out of range: '移動範囲外です'
   Move paper back and forth while adjusting. Stop when paper catches slightly but still slides.: 調整中は紙を前後に動かしてください。紙がわずかに引っかかりながらも滑る状態で止めてください。
@@ -2403,6 +2412,7 @@ translations:
   No USB printers found: USBプリンターが見つかりません
   No actions right now: '現在利用できる操作はありません'
   No active Spoolman spool.: Spoolmanで使用中のスプールがありません。
+  No active tool: アクティブなツールがありません
   No answer from the printer; it may still be calibrating: プリンターから応答がありません。まだ校正中の可能性があります
   "No answer: check the IP address and that this device is on the printer's Wi-Fi, not mobile data.": "応答がありません: IPアドレスと、このデバイスがモバイルデータではなくプリンターのWi-Fiに接続されているか確認してください。"
   "No answer: check the IP address and that this device is on the printer's network.": "応答がありません: IPアドレスと、このデバイスがプリンターと同じネットワークにあるか確認してください。"
@@ -3451,6 +3461,7 @@ translations:
   Servo Up: 'サーボを上げる'
   Session Duration: セッション継続時間
   Session Start: セッション開始
+  Set: 設定
   'Set ': '設定 '
   Set %s to %s: '%s を %s に設定'
   Set Active: アクティブに設定
@@ -3529,6 +3540,7 @@ translations:
   Sliced for {}, not {}.: '{}用にスライスされています。{}用ではありません。'
   Slicer: スライサー
   Slot: スロット
+  Slot %d: スロット %d
   Slot 1: スロット1
   Slot Blocked: 'スロットがブロックされています'
   Slot Not Available: 'スロットは利用できません'
@@ -3746,6 +3758,7 @@ translations:
   Tap + to add: + をタップして追加
   Tap Firmware Restart to recover — on K2 this also bounces the rpi MCU bridge: 「ファームウェア再起動」をタップして復旧してください。K2 では rpi MCU ブリッジも再起動されます
   Tap Resume to try the load again from {}.: '再開をタップすると、{}からもう一度ロードします。'
+  Tap Set to assign: 設定をタップして割り当て
   Tap again to confirm this orientation: もう一度タップしてこの向きを確定
   Tap an empty spot inside the enclosure: 筐体内の空いている場所をタップ
   Tap any tile to open its full controls or toggle its state.: タイルをタップすると、全機能のコントロールを開いたり、状態を切り替えたりできます。
@@ -3765,6 +3778,7 @@ translations:
   Target Temperature: 目標温度
   Target Version: 目標バージョン
   Target humidity: 目標湿度
+  Target temperature: 目標温度
   Telemetry: テレメトリ
   Telemetry Data: テレメトリデータ
   Telemetry Disabled: テレメトリー無効
@@ -4232,6 +4246,7 @@ translations:
   USB printer access denied — check permissions: USB プリンターへのアクセスが拒否されました — 権限を確認してください
   Unable to reach printer at {}. Check that the printer is powered on and that this address is correct.: '{} のプリンターに接続できません。プリンターの電源が入っていて、このアドレスが正しいか確認してください。'
   Unable to reach printer. Check power and network connection.: プリンターに接続できません。電源とネットワーク接続を確認してください。
+  Unassign: 割り当て解除
   Unavailable: 利用不可
   Unavailable on this printer: このプリンターでは利用できません
   'Unavailable: {}': '利用不可: {}'
@@ -4587,6 +4602,7 @@ translations:
   needs: 必要
   needs approval: 承認が必要
   never sleeps: スリープしない
+  no tool: ツールなし
   not detected: 未検出
   not loaded: '未装填'
   nozzle: ノズル

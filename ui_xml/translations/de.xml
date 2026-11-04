@@ -228,6 +228,7 @@
   <translation tag="Accuracy" de="Genauigkeit"/>
   <translation tag="Action Required" de="Aktion erforderlich"/>
   <translation tag="Actions" de="Aktionen"/>
+  <translation tag="Activate a tool to use filament controls." de="Aktivieren Sie ein Werkzeug, um die Filamentsteuerung zu verwenden."/>
   <translation tag="Active" de="Aktiv"/>
   <translation tag="Active Spool" de="Aktive Spule"/>
   <translation tag="Active spool: {}" de="Aktive Spule: {}"/>
@@ -1021,6 +1022,7 @@
   <translation tag="Dev" de="Dev"/>
   <translation tag="Dev channel requires dev_url in update_urls.json" de="Dev-Kanal erfordert dev_url in update_urls.json"/>
   <translation tag="Device" de="Gerät"/>
+  <translation tag="Device Controls" de="Gerätesteuerung"/>
   <translation tag="Device Section" de="Geräteabschnitt"/>
   <translation tag="Device connected" de="Gerät verbunden"/>
   <translation tag="Device name" de="Gerätename"/>
@@ -1438,6 +1440,7 @@
   <translation tag="Filament cutter position error" de="Positionsfehler des Filamentschneiders"/>
   <translation tag="Filament cutter stuck" de="Filamentschneider klemmt"/>
   <translation tag="Filament deleted" de="Filament gelöscht"/>
+  <translation tag="Filament detected" de="Filament erkannt"/>
   <translation tag="Filament diameter sensors for flow compensation" de="Filamentdurchmessersensoren für Flusskompensation"/>
   <translation tag="Filament didn&apos;t fully retract, may need manual removal" de="Filament wurde nicht vollständig eingezogen, eventuell von Hand entfernen"/>
   <translation tag="Filament feeder" de="Filamentzuführung"/>
@@ -1606,6 +1609,7 @@
   <translation tag="Have your bed adjustment tool (screwdriver, hex-key, etc.) ready if your bed isn&apos;t adjusted with thumb wheels or some other built-in mechanism." de="Halten Sie Ihr Bett-Einstellwerkzeug (Schraubendreher, Inbusschlüssel, etc.) bereit, falls Ihr Bett nicht mit Rändelschrauben oder einem anderen eingebauten Mechanismus eingestellt wird."/>
   <translation tag="Heading" de="Überschrift"/>
   <translation tag="Healthy" de="In Ordnung"/>
+  <translation tag="Heat" de="Heizen"/>
   <translation tag="Heat Capacity" de="Wärmekapazität"/>
   <translation tag="Heat Soak" de="Aufwärmen"/>
   <translation tag="Heat Soaking..." de="Aufwärmen..."/>
@@ -1632,6 +1636,7 @@
   <translation tag="Heater over-temperature" de="Heizung überhitzt"/>
   <translation tag="Heater sensor fault" de="Heizungssensor-Fehler"/>
   <translation tag="HeaterSelect" de="Heizung auswählen"/>
+  <translation tag="Heaters" de="Heizungen"/>
   <translation tag="Heaters off" de="Heizungen aus"/>
   <translation tag="Heating" de="Aufheizen"/>
   <translation tag="Heating (%d°C below minimum)" de="Aufheizen (%d°C unter Minimum)"/>
@@ -2133,8 +2138,11 @@
   <translation tag="Matching printers" de="Passende Drucker"/>
   <translation tag="Material" de="Material"/>
   <translation tag="Material Comfort:" de="Materialkomfort:"/>
+  <translation tag="Material Library" de="Materialbibliothek"/>
   <translation tag="Material Mismatch" de="Materialabweichung"/>
   <translation tag="Material Temperatures" de="Material-Temperaturen"/>
+  <translation tag="Material not assigned" de="Kein Material zugewiesen"/>
+  <translation tag="Materials" de="Materialien"/>
   <translation tag="Max" de="Max"/>
   <translation tag="Max Accel" de="Max. Beschl."/>
   <translation tag="Max Acceleration" de="Max. Beschleunigung"/>
@@ -2223,6 +2231,7 @@
   <translation tag="Mount which tool?" de="Welches Werkzeug montieren?"/>
   <translation tag="Mount..." de="Montieren..."/>
   <translation tag="Move" de="Bewegen"/>
+  <translation tag="Move distance" de="Bewegungsstrecke"/>
   <translation tag="Move here" de="Hierhin bewegen"/>
   <translation tag="Move out of range" de="Bewegung außerhalb des Bereichs"/>
   <translation tag="Move paper back and forth while adjusting. Stop when paper catches slightly but still slides." de="Bewegen Sie das Papier während der Einstellung hin und her. Stoppen Sie, wenn das Papier leicht greift, aber noch gleitet."/>
@@ -2313,6 +2322,7 @@
   <translation tag="No USB printers found" de="Keine USB-Drucker gefunden"/>
   <translation tag="No actions right now" de="Gerade keine Aktionen"/>
   <translation tag="No active Spoolman spool." de="Keine aktive Spoolman-Spule."/>
+  <translation tag="No active tool" de="Kein aktives Werkzeug"/>
   <translation tag="No answer from the printer; it may still be calibrating" de="Keine Antwort vom Drucker; die Kalibrierung läuft möglicherweise noch"/>
   <translation tag="No answer: check the IP address and that this device is on the printer&apos;s Wi-Fi, not mobile data." de="Keine Antwort: Prüfe die IP-Adresse und ob dieses Gerät im WLAN des Druckers ist, nicht in mobilen Daten."/>
   <translation tag="No answer: check the IP address and that this device is on the printer&apos;s network." de="Keine Antwort: Prüfe die IP-Adresse und ob dieses Gerät im Netzwerk des Druckers ist."/>
@@ -3330,6 +3340,7 @@
   <translation tag="Servo Up" de="Servo hoch"/>
   <translation tag="Session Duration" de="Sitzungsdauer"/>
   <translation tag="Session Start" de="Sitzungsbeginn"/>
+  <translation tag="Set" de="Festlegen"/>
   <translation tag="Set " de="Setzen "/>
   <translation tag="Set %s to %s" de="%s auf %s setzen"/>
   <translation tag="Set Active" de="Aktiv setzen"/>
@@ -3407,6 +3418,7 @@
   <translation tag="Sliced for {}, not {}." de="Für {} gesliced, nicht für {}."/>
   <translation tag="Slicer" de="Slicer"/>
   <translation tag="Slot" de="Slot"/>
+  <translation tag="Slot %d" de="Slot %d"/>
   <translation tag="Slot 1" de="Slot 1"/>
   <translation tag="Slot Blocked" de="Slot blockiert"/>
   <translation tag="Slot Not Available" de="Slot nicht verfügbar"/>
@@ -3615,6 +3627,7 @@
   <translation tag="Tap + to add" de="Zum Hinzufügen + tippen"/>
   <translation tag="Tap Firmware Restart to recover — on K2 this also bounces the rpi MCU bridge" de="Zum Wiederherstellen auf Firmware-Neustart tippen. Beim K2 wird dabei auch die rpi-MCU-Bridge neu gestartet"/>
   <translation tag="Tap Resume to try the load again from {}." de="Tippen Sie auf Fortsetzen, um das Laden aus {} erneut zu versuchen."/>
+  <translation tag="Tap Set to assign" de="Zum Zuweisen auf Festlegen tippen"/>
   <translation tag="Tap again to confirm this orientation" de="Erneut tippen, um diese Ausrichtung zu bestätigen"/>
   <translation tag="Tap an empty spot inside the enclosure" de="Auf eine freie Stelle im Gehäuse tippen"/>
   <translation tag="Tap any tile to open its full controls or toggle its state." de="Tippen Sie auf eine Kachel, um die vollständige Steuerung zu öffnen oder ihren Zustand umzuschalten."/>
@@ -3633,6 +3646,7 @@
   <translation tag="Target Temperature" de="Zieltemperatur"/>
   <translation tag="Target Version" de="Zielversion"/>
   <translation tag="Target humidity" de="Zielfeuchtigkeit"/>
+  <translation tag="Target temperature" de="Zieltemperatur"/>
   <translation tag="Telemetry" de="Telemetrie"/>
   <translation tag="Telemetry Data" de="Telemetriedaten"/>
   <translation tag="Telemetry Disabled" de="Telemetrie deaktiviert"/>
@@ -4049,6 +4063,7 @@
   <translation tag="USB printer access denied — check permissions" de="USB-Drucker-Zugriff verweigert — Berechtigungen prüfen"/>
   <translation tag="Unable to reach printer at {}. Check that the printer is powered on and that this address is correct." de="Drucker unter {} nicht erreichbar. Prüfe, ob der Drucker eingeschaltet und diese Adresse korrekt ist."/>
   <translation tag="Unable to reach printer. Check power and network connection." de="Drucker nicht erreichbar. Prüfe Stromversorgung und Netzwerkverbindung."/>
+  <translation tag="Unassign" de="Zuweisung aufheben"/>
   <translation tag="Unavailable" de="Nicht verfügbar"/>
   <translation tag="Unavailable on this printer" de="Auf diesem Drucker nicht verfügbar"/>
   <translation tag="Unavailable: {}" de="Nicht verfügbar: {}"/>
@@ -4408,6 +4423,7 @@
   <translation tag="needs" de="benötigt"/>
   <translation tag="needs approval" de="Genehmigung erforderlich"/>
   <translation tag="never sleeps" de="schläft nie"/>
+  <translation tag="no tool" de="kein Werkzeug"/>
   <translation tag="not detected" de="nicht erkannt"/>
   <translation tag="not loaded" de="nicht geladen"/>
   <translation tag="nozzle" de="Düse"/>

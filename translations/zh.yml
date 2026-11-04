@@ -230,6 +230,7 @@ translations:
   Accuracy: 精度
   Action Required: 需要操作
   Actions: 操作
+  Activate a tool to use filament controls.: 请激活一个工具以使用耗材控制。
   Active: 活动
   Active Spool: 当前料盘
   'Active spool: {}': '当前料盘: {}'
@@ -1058,6 +1059,7 @@ translations:
   Dev: 开发版
   Dev channel requires dev_url in update_urls.json: 开发频道需要在 update_urls.json 中设置 dev_url
   Device: 设备
+  Device Controls: 设备控制
   Device Section: 设备区域
   Device connected: '设备已连接'
   Device name: 设备名称
@@ -1488,6 +1490,7 @@ translations:
   Filament cutter position error: 耗材切刀位置错误
   Filament cutter stuck: 耗材切刀卡住
   Filament deleted: 耗材已删除
+  Filament detected: 检测到耗材
   Filament diameter sensors for flow compensation: 耗材直径传感器用于流量补偿
   Filament didn't fully retract, may need manual removal: 耗材未完全回抽，可能需要手动取出
   Filament feeder: 耗材送料器
@@ -1664,6 +1667,7 @@ translations:
   : 如果您的热床不是用旋钮或其他内置机构调整的，请准备好热床调整工具（螺丝刀、内六角扳手等）。
   Heading: 标题
   Healthy: '正常'
+  Heat: 加热
   Heat Capacity: 热容量
   Heat Soak: 预热浸泡
   Heat Soaking...: 正在预热浸泡...
@@ -1691,6 +1695,7 @@ translations:
   Heater over-temperature: 加热器过热
   Heater sensor fault: 加热器传感器故障
   HeaterSelect: 选择加热器
+  Heaters: 加热器
   Heaters off: 加热器已关闭
   Heating: 加热中
   Heating (%d°C below minimum): 加热中（低于最低温度 %d°C）
@@ -2213,8 +2218,11 @@ translations:
   Matching printers: 匹配的打印机
   Material: 材料
   'Material Comfort:': 材料适配度：
+  Material Library: 材料库
   Material Mismatch: 材料不匹配
   Material Temperatures: 材料温度
+  Material not assigned: 未分配材料
+  Materials: 材料
   Max: 最大
   Max Accel: 最大加速
   Max Acceleration: 最大加速度
@@ -2301,6 +2309,7 @@ translations:
   Mount which tool?: '装上哪个工具？'
   Mount...: '装上...'
   Move: 移动
+  Move distance: 移动距离
   Move here: 移动到此处
   Move out of range: '移动超出范围'
   Move paper back and forth while adjusting. Stop when paper catches slightly but still slides.: 调整时前后移动纸张。当纸张有轻微阻力但仍能滑动时停止。
@@ -2396,6 +2405,7 @@ translations:
   No USB printers found: 未找到 USB 打印机
   No actions right now: '当前没有可用操作'
   No active Spoolman spool.: Spoolman中没有当前料盘。
+  No active tool: 无活动工具
   No answer from the printer; it may still be calibrating: 打印机无应答；可能仍在校准
   "No answer: check the IP address and that this device is on the printer's Wi-Fi, not mobile data.": "无响应:请检查 IP 地址,并确认此设备连接的是打印机的 Wi-Fi,而不是移动数据。"
   "No answer: check the IP address and that this device is on the printer's network.": "无响应:请检查 IP 地址,并确认此设备与打印机在同一网络。"
@@ -3442,6 +3452,7 @@ translations:
   Servo Up: '舵机抬起'
   Session Duration: 会话时长
   Session Start: 会话开始
+  Set: 设置
   'Set ': '设置 '
   Set %s to %s: '将 %s 设置为 %s'
   Set Active: 设为活动
@@ -3520,6 +3531,7 @@ translations:
   Sliced for {}, not {}.: '为 {} 切片，而不是 {}。'
   Slicer: 切片软件
   Slot: 槽位
+  Slot %d: 槽位 %d
   Slot 1: 槽位 1
   Slot Blocked: '槽位被阻塞'
   Slot Not Available: '槽位不可用'
@@ -3738,6 +3750,7 @@ translations:
   Tap + to add: 点击 + 添加
   Tap Firmware Restart to recover — on K2 this also bounces the rpi MCU bridge: 点按“重启固件”以恢复。在 K2 上这也会重启 rpi MCU 桥接
   Tap Resume to try the load again from {}.: '点按恢复，从{}重新尝试装载。'
+  Tap Set to assign: 点击设置进行分配
   Tap again to confirm this orientation: 再次点击确认此方向
   Tap an empty spot inside the enclosure: 点击机箱内的空白处
   Tap any tile to open its full controls or toggle its state.: 点击任意磁贴以打开其完整控制项或切换其状态。
@@ -3757,6 +3770,7 @@ translations:
   Target Temperature: 目标温度
   Target Version: 目标版本
   Target humidity: 目标湿度
+  Target temperature: 目标温度
   Telemetry: 遥测
   Telemetry Data: 遥测数据
   Telemetry Disabled: 遥测已禁用
@@ -4223,6 +4237,7 @@ translations:
   USB printer access denied — check permissions: USB 打印机访问被拒绝 — 请检查权限
   Unable to reach printer at {}. Check that the printer is powered on and that this address is correct.: 无法连接到位于 {} 的打印机。请检查打印机是否已开机以及此地址是否正确。
   Unable to reach printer. Check power and network connection.: 无法连接到打印机。请检查电源和网络连接。
+  Unassign: 取消分配
   Unavailable: 不可用
   Unavailable on this printer: 此打印机上不可用
   'Unavailable: {}': '不可用：{}'
@@ -4577,6 +4592,7 @@ translations:
   needs: 需要
   needs approval: 需要批准
   never sleeps: 从不休眠
+  no tool: 无工具
   not detected: 未检测到
   not loaded: '未加载'
   nozzle: 喷嘴

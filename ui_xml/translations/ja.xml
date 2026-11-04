@@ -228,6 +228,7 @@
   <translation tag="Accuracy" ja="精度"/>
   <translation tag="Action Required" ja="対応が必要です"/>
   <translation tag="Actions" ja="アクション"/>
+  <translation tag="Activate a tool to use filament controls." ja="フィラメント操作を使うにはツールを有効にしてください。"/>
   <translation tag="Active" ja="アクティブ"/>
   <translation tag="Active Spool" ja="アクティブスプール"/>
   <translation tag="Active spool: {}" ja="使用中のスプール: {}"/>
@@ -1021,6 +1022,7 @@
   <translation tag="Dev" ja="開発版"/>
   <translation tag="Dev channel requires dev_url in update_urls.json" ja="開発チャンネルには update_urls.json に dev_url が必要です"/>
   <translation tag="Device" ja="デバイス"/>
+  <translation tag="Device Controls" ja="デバイスコントロール"/>
   <translation tag="Device Section" ja="デバイスセクション"/>
   <translation tag="Device connected" ja="デバイスが接続されました"/>
   <translation tag="Device name" ja="デバイス名"/>
@@ -1438,6 +1440,7 @@
   <translation tag="Filament cutter position error" ja="フィラメントカッターの位置エラー"/>
   <translation tag="Filament cutter stuck" ja="フィラメントカッターが動きません"/>
   <translation tag="Filament deleted" ja="フィラメントを削除しました"/>
+  <translation tag="Filament detected" ja="フィラメント検出"/>
   <translation tag="Filament diameter sensors for flow compensation" ja="フロー補正用フィラメント直径センサー"/>
   <translation tag="Filament didn&apos;t fully retract, may need manual removal" ja="フィラメントが完全に戻りませんでした。手で取り除く必要があるかもしれません"/>
   <translation tag="Filament feeder" ja="フィラメントフィーダー"/>
@@ -1606,6 +1609,7 @@
   <translation tag="Have your bed adjustment tool (screwdriver, hex-key, etc.) ready if your bed isn&apos;t adjusted with thumb wheels or some other built-in mechanism." ja="ベッドがサムホイールなどの内蔵機構で調整できない場合は、ベッド調整ツール（ドライバー、六角レンチなど）を用意してください。"/>
   <translation tag="Heading" ja="見出し"/>
   <translation tag="Healthy" ja="正常"/>
+  <translation tag="Heat" ja="加熱"/>
   <translation tag="Heat Capacity" ja="熱容量"/>
   <translation tag="Heat Soak" ja="ヒートソーク"/>
   <translation tag="Heat Soaking..." ja="ヒートソーク中..."/>
@@ -1632,6 +1636,7 @@
   <translation tag="Heater over-temperature" ja="ヒーター過昇温"/>
   <translation tag="Heater sensor fault" ja="ヒーターセンサー異常"/>
   <translation tag="HeaterSelect" ja="ヒーターを選択"/>
+  <translation tag="Heaters" ja="ヒーター"/>
   <translation tag="Heaters off" ja="ヒーターをオフにしました"/>
   <translation tag="Heating" ja="加熱中"/>
   <translation tag="Heating (%d°C below minimum)" ja="&quot;加熱中（最低温度より%d°C低い）&quot;"/>
@@ -2133,8 +2138,11 @@
   <translation tag="Matching printers" ja="一致するプリンター"/>
   <translation tag="Material" ja="素材"/>
   <translation tag="Material Comfort:" ja="素材の適合度:"/>
+  <translation tag="Material Library" ja="素材ライブラリ"/>
   <translation tag="Material Mismatch" ja="素材の不一致"/>
   <translation tag="Material Temperatures" ja="素材温度"/>
+  <translation tag="Material not assigned" ja="素材が未割り当て"/>
+  <translation tag="Materials" ja="素材"/>
   <translation tag="Max" ja="最大"/>
   <translation tag="Max Accel" ja="最大加速"/>
   <translation tag="Max Acceleration" ja="最大加速度"/>
@@ -2223,6 +2231,7 @@
   <translation tag="Mount which tool?" ja="どのツールを装着しますか？"/>
   <translation tag="Mount..." ja="装着..."/>
   <translation tag="Move" ja="移動"/>
+  <translation tag="Move distance" ja="移動距離"/>
   <translation tag="Move here" ja="ここへ移動"/>
   <translation tag="Move out of range" ja="移動範囲外です"/>
   <translation tag="Move paper back and forth while adjusting. Stop when paper catches slightly but still slides." ja="調整中は紙を前後に動かしてください。紙がわずかに引っかかりながらも滑る状態で止めてください。"/>
@@ -2313,6 +2322,7 @@
   <translation tag="No USB printers found" ja="USBプリンターが見つかりません"/>
   <translation tag="No actions right now" ja="現在利用できる操作はありません"/>
   <translation tag="No active Spoolman spool." ja="Spoolmanで使用中のスプールがありません。"/>
+  <translation tag="No active tool" ja="アクティブなツールがありません"/>
   <translation tag="No answer from the printer; it may still be calibrating" ja="プリンターから応答がありません。まだ校正中の可能性があります"/>
   <translation tag="No answer: check the IP address and that this device is on the printer&apos;s Wi-Fi, not mobile data." ja="応答がありません: IPアドレスと、このデバイスがモバイルデータではなくプリンターのWi-Fiに接続されているか確認してください。"/>
   <translation tag="No answer: check the IP address and that this device is on the printer&apos;s network." ja="応答がありません: IPアドレスと、このデバイスがプリンターと同じネットワークにあるか確認してください。"/>
@@ -3330,6 +3340,7 @@
   <translation tag="Servo Up" ja="サーボを上げる"/>
   <translation tag="Session Duration" ja="セッション継続時間"/>
   <translation tag="Session Start" ja="セッション開始"/>
+  <translation tag="Set" ja="設定"/>
   <translation tag="Set " ja="設定 "/>
   <translation tag="Set %s to %s" ja="%s を %s に設定"/>
   <translation tag="Set Active" ja="アクティブに設定"/>
@@ -3407,6 +3418,7 @@
   <translation tag="Sliced for {}, not {}." ja="{}用にスライスされています。{}用ではありません。"/>
   <translation tag="Slicer" ja="スライサー"/>
   <translation tag="Slot" ja="スロット"/>
+  <translation tag="Slot %d" ja="スロット %d"/>
   <translation tag="Slot 1" ja="スロット1"/>
   <translation tag="Slot Blocked" ja="スロットがブロックされています"/>
   <translation tag="Slot Not Available" ja="スロットは利用できません"/>
@@ -3615,6 +3627,7 @@
   <translation tag="Tap + to add" ja="+ をタップして追加"/>
   <translation tag="Tap Firmware Restart to recover — on K2 this also bounces the rpi MCU bridge" ja="「ファームウェア再起動」をタップして復旧してください。K2 では rpi MCU ブリッジも再起動されます"/>
   <translation tag="Tap Resume to try the load again from {}." ja="再開をタップすると、{}からもう一度ロードします。"/>
+  <translation tag="Tap Set to assign" ja="設定をタップして割り当て"/>
   <translation tag="Tap again to confirm this orientation" ja="もう一度タップしてこの向きを確定"/>
   <translation tag="Tap an empty spot inside the enclosure" ja="筐体内の空いている場所をタップ"/>
   <translation tag="Tap any tile to open its full controls or toggle its state." ja="タイルをタップすると、全機能のコントロールを開いたり、状態を切り替えたりできます。"/>
@@ -3633,6 +3646,7 @@
   <translation tag="Target Temperature" ja="目標温度"/>
   <translation tag="Target Version" ja="目標バージョン"/>
   <translation tag="Target humidity" ja="目標湿度"/>
+  <translation tag="Target temperature" ja="目標温度"/>
   <translation tag="Telemetry" ja="テレメトリ"/>
   <translation tag="Telemetry Data" ja="テレメトリデータ"/>
   <translation tag="Telemetry Disabled" ja="テレメトリー無効"/>
@@ -4049,6 +4063,7 @@
   <translation tag="USB printer access denied — check permissions" ja="USB プリンターへのアクセスが拒否されました — 権限を確認してください"/>
   <translation tag="Unable to reach printer at {}. Check that the printer is powered on and that this address is correct." ja="{} のプリンターに接続できません。プリンターの電源が入っていて、このアドレスが正しいか確認してください。"/>
   <translation tag="Unable to reach printer. Check power and network connection." ja="プリンターに接続できません。電源とネットワーク接続を確認してください。"/>
+  <translation tag="Unassign" ja="割り当て解除"/>
   <translation tag="Unavailable" ja="利用不可"/>
   <translation tag="Unavailable on this printer" ja="このプリンターでは利用できません"/>
   <translation tag="Unavailable: {}" ja="利用不可: {}"/>
@@ -4408,6 +4423,7 @@
   <translation tag="needs" ja="必要"/>
   <translation tag="needs approval" ja="承認が必要"/>
   <translation tag="never sleeps" ja="スリープしない"/>
+  <translation tag="no tool" ja="ツールなし"/>
   <translation tag="not detected" ja="未検出"/>
   <translation tag="not loaded" ja="未装填"/>
   <translation tag="nozzle" ja="ノズル"/>

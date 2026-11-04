@@ -280,6 +280,7 @@ translations:
   Accuracy: Точность
   Action Required: Требуется действие
   Actions: Действия
+  Activate a tool to use filament controls.: Активируйте инструмент, чтобы управлять филаментом.
   Active: Активно
   Active Spool: Активная катушка
   'Active spool: {}': 'Активная катушка: {}'
@@ -1171,6 +1172,7 @@ translations:
   Dev: Разработка
   Dev channel requires dev_url in update_urls.json: Dev-канал требует dev_url в update_urls.json
   Device: Устройство
+  Device Controls: Управление устройством
   Device Section: Раздел устройств
   Device connected: 'Устройство подключено'
   Device name: Имя устройства
@@ -1616,6 +1618,7 @@ translations:
   Filament cutter position error: Ошибка положения резака филамента
   Filament cutter stuck: Резак филамента заклинило
   Filament deleted: Филамент удалён
+  Filament detected: Филамент обнаружен
   Filament diameter sensors for flow compensation: Датчики диаметра филамента для
     компенсации потока
   Filament didn't fully retract, may need manual removal: Филамент втянут не полностью, может потребоваться извлечь его вручную
@@ -1801,6 +1804,7 @@ translations:
     механизмом.
   Heading: Заголовок
   Healthy: 'В порядке'
+  Heat: Нагреть
   Heat Capacity: Теплоёмкость
   Heat Soak: Прогрев
   Heat Soaking...: Прогрев...
@@ -1829,6 +1833,7 @@ translations:
   Heater over-temperature: Перегрев нагревателя
   Heater sensor fault: Неисправность датчика нагревателя
   HeaterSelect: Выбрать нагреватель
+  Heaters: Нагреватели
   Heaters off: Нагреватели выключены
   Heating: Нагрев
   Heating (%d°C below minimum): Нагрев (%d°C ниже минимума)
@@ -2384,8 +2389,11 @@ translations:
   Matching printers: Подходящие принтеры
   Material: Материал
   'Material Comfort:': 'Комфорт материала:'
+  Material Library: Библиотека материалов
   Material Mismatch: Несоответствие материала
   Material Temperatures: Температуры материалов
+  Material not assigned: Материал не назначен
+  Materials: Материалы
   Max: Макс
   Max Accel: Макс. ускор.
   Max Acceleration: Макс. ускорение
@@ -2472,6 +2480,7 @@ translations:
   Mount which tool?: 'Какой инструмент установить?'
   Mount...: 'Установить...'
   Move: Двигать
+  Move distance: Расстояние перемещения
   Move here: Переместить сюда
   Move out of range: 'Движение за пределами диапазона'
   Move paper back and forth while adjusting. Stop when paper catches slightly but still slides.: Перемещайте
@@ -2572,6 +2581,7 @@ translations:
   No USB printers found: USB-принтеры не найдены
   No actions right now: 'Сейчас нет действий'
   No active Spoolman spool.: Нет активной катушки Spoolman.
+  No active tool: Нет активного инструмента
   No answer from the printer; it may still be calibrating: Принтер не отвечает; возможно, калибровка ещё идёт
   "No answer: check the IP address and that this device is on the printer's Wi-Fi, not mobile data.": "Нет ответа: проверьте IP-адрес и что это устройство в Wi-Fi принтера, а не в мобильной сети."
   "No answer: check the IP address and that this device is on the printer's network.": "Нет ответа: проверьте IP-адрес и что это устройство в сети принтера."
@@ -3677,6 +3687,7 @@ translations:
   Servo Up: 'Сервопривод вверх'
   Session Duration: Длительность сессии
   Session Start: Начало сессии
+  Set: Задать
   'Set ': 'Установить '
   Set %s to %s: 'Задать для %s материал %s'
   Set Active: Сделать активной
@@ -3763,6 +3774,7 @@ translations:
   Sliced for {}, not {}.: 'Нарезано для {}, а не для {}.'
   Slicer: Слайсер
   Slot: Слот
+  Slot %d: Слот %d
   Slot 1: Слот 1
   Slot Blocked: 'Слот заблокирован'
   Slot Not Available: 'Слот недоступен'
@@ -3999,6 +4011,7 @@ translations:
   Tap + to add: Нажмите +, чтобы добавить
   Tap Firmware Restart to recover — on K2 this also bounces the rpi MCU bridge: Нажмите «Перезапуск прошивки» для восстановления. На K2 это также перезапускает мост MCU rpi
   Tap Resume to try the load again from {}.: 'Нажмите «Продолжить», чтобы повторить загрузку из {}.'
+  Tap Set to assign: Нажмите «Задать», чтобы назначить
   Tap again to confirm this orientation: Нажмите ещё раз для подтверждения ориентации
   Tap an empty spot inside the enclosure: Нажмите на пустое место внутри корпуса
   Tap any tile to open its full controls or toggle its state.: 'Нажмите на любую плитку, чтобы открыть её полные элементы управления или переключить состояние.'
@@ -4019,6 +4032,7 @@ translations:
   Target Temperature: Целевая температура
   Target Version: Целевая версия
   Target humidity: Целевая влажность
+  Target temperature: Целевая температура
   Telemetry: Телеметрия
   Telemetry Data: Данные телеметрии
   Telemetry Disabled: Телеметрия отключена
@@ -4512,6 +4526,7 @@ translations:
     проверьте разрешения
   Unable to reach printer at {}. Check that the printer is powered on and that this address is correct.: Не удаётся связаться с принтером по адресу {}. Убедитесь, что принтер включён и адрес указан верно.
   Unable to reach printer. Check power and network connection.: Не удаётся связаться с принтером. Проверьте питание и сетевое подключение.
+  Unassign: Снять назначение
   Unavailable: Недоступно
   Unavailable on this printer: Недоступно на этом принтере
   'Unavailable: {}': 'Недоступно: {}'
@@ -4883,6 +4898,7 @@ translations:
   needs: требуется
   needs approval: требует подтверждения
   never sleeps: никогда не спит
+  no tool: нет инструмента
   not detected: не обнаружено
   not loaded: 'не загружен'
   nozzle: сопло

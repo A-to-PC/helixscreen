@@ -233,6 +233,7 @@ translations:
   Accuracy: Accuracy
   Action Required: Action Required
   Actions: Actions
+  Activate a tool to use filament controls.: Activate a tool to use filament controls.
   Active: Active
   Active Spool: Active Spool
   'Active spool: {}': 'Active spool: {}'
@@ -1097,6 +1098,7 @@ translations:
   Dev: Dev
   Dev channel requires dev_url in update_urls.json: Dev channel requires dev_url in update_urls.json
   Device: Device
+  Device Controls: Device Controls
   Device Section: Device Section
   Device connected: Device connected
   Device name: Device name
@@ -1532,6 +1534,7 @@ translations:
   Filament cutter position error: Filament cutter position error
   Filament cutter stuck: Filament cutter stuck
   Filament deleted: Filament deleted
+  Filament detected: Filament detected
   Filament diameter sensors for flow compensation: Filament diameter sensors for flow
     compensation
   Filament didn't fully retract, may need manual removal: Filament didn't fully retract, may need manual removal
@@ -1711,6 +1714,7 @@ translations:
     mechanism.
   Heading: Heading
   Healthy: Healthy
+  Heat: Heat
   Heat Capacity: Heat Capacity
   Heat Soak: Heat Soak
   Heat Soaking...: Heat Soaking...
@@ -1739,6 +1743,7 @@ translations:
   Heater over-temperature: 'Heater over-temperature'
   Heater sensor fault: 'Heater sensor fault'
   HeaterSelect: HeaterSelect
+  Heaters: Heaters
   Heaters off: Heaters off
   Heating: Heating
   Heating (%d°C below minimum): Heating (%d°C below minimum)
@@ -2282,8 +2287,11 @@ translations:
   Matching printers: Matching printers
   Material: Material
   'Material Comfort:': 'Material Comfort:'
+  Material Library: Material Library
   Material Mismatch: Material Mismatch
   Material Temperatures: Material Temperatures
+  Material not assigned: Material not assigned
+  Materials: Materials
   Max: Max
   Max Accel: Max Accel
   Max Acceleration: Max Acceleration
@@ -2376,6 +2384,7 @@ translations:
   Mount which tool?: Mount which tool?
   Mount...: Mount...
   Move: Move
+  Move distance: Move distance
   Move here: Move here
   Move out of range: Move out of range
   Move paper back and forth while adjusting. Stop when paper catches slightly but still slides.: Move
@@ -2474,6 +2483,7 @@ translations:
   No USB printers found: No USB printers found
   No actions right now: No actions right now
   No active Spoolman spool.: No active Spoolman spool.
+  No active tool: No active tool
   No answer from the printer; it may still be calibrating: No answer from the printer; it may still be calibrating
   "No answer: check the IP address and that this device is on the printer's Wi-Fi, not mobile data.": "No answer: check the IP address and that this device is on the printer's Wi-Fi, not mobile data."
   "No answer: check the IP address and that this device is on the printer's network.": "No answer: check the IP address and that this device is on the printer's network."
@@ -3557,6 +3567,7 @@ translations:
   Servo Up: Servo Up
   Session Duration: Session Duration
   Session Start: Session Start
+  Set: Set
   'Set ': 'Set '
   Set %s to %s: Set %s to %s
   Set Active: Set Active
@@ -3640,6 +3651,7 @@ translations:
   Sliced for {}, not {}.: Sliced for {}, not {}.
   Slicer: Slicer
   Slot: Slot
+  Slot %d: Slot %d
   Slot 1: Slot 1
   Slot Blocked: Slot Blocked
   Slot Not Available: Slot Not Available
@@ -3863,6 +3875,7 @@ translations:
   Tap + to add: Tap + to add
   Tap Firmware Restart to recover — on K2 this also bounces the rpi MCU bridge: Tap Firmware Restart to recover — on K2 this also bounces the rpi MCU bridge
   Tap Resume to try the load again from {}.: Tap Resume to try the load again from {}.
+  Tap Set to assign: Tap Set to assign
   Tap again to confirm this orientation: Tap again to confirm this orientation
   Tap an empty spot inside the enclosure: Tap an empty spot inside the enclosure
   Tap any tile to open its full controls or toggle its state.: Tap any tile to open its full controls or toggle its state.
@@ -3883,6 +3896,7 @@ translations:
   Target Temperature: Target Temperature
   Target Version: Target Version
   Target humidity: Target humidity
+  Target temperature: Target temperature
   Telemetry: Telemetry
   Telemetry Data: Telemetry Data
   Telemetry Disabled: Telemetry Disabled
@@ -4372,6 +4386,7 @@ translations:
     permissions
   Unable to reach printer at {}. Check that the printer is powered on and that this address is correct.: Unable to reach printer at {}. Check that the printer is powered on and that this address is correct.
   Unable to reach printer. Check power and network connection.: Unable to reach printer. Check power and network connection.
+  Unassign: Unassign
   Unavailable: Unavailable
   Unavailable on this printer: Unavailable on this printer
   'Unavailable: {}': 'Unavailable: {}'
@@ -4744,6 +4759,7 @@ translations:
   needs: needs
   needs approval: needs approval
   never sleeps: never sleeps
+  no tool: no tool
   not detected: not detected
   not loaded: not loaded
   nozzle: nozzle

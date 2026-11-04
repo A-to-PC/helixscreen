@@ -228,6 +228,7 @@
   <translation tag="Accuracy" en="Accuracy"/>
   <translation tag="Action Required" en="Action Required"/>
   <translation tag="Actions" en="Actions"/>
+  <translation tag="Activate a tool to use filament controls." en="Activate a tool to use filament controls."/>
   <translation tag="Active" en="Active"/>
   <translation tag="Active Spool" en="Active Spool"/>
   <translation tag="Active spool: {}" en="Active spool: {}"/>
@@ -1021,6 +1022,7 @@
   <translation tag="Dev" en="Dev"/>
   <translation tag="Dev channel requires dev_url in update_urls.json" en="Dev channel requires dev_url in update_urls.json"/>
   <translation tag="Device" en="Device"/>
+  <translation tag="Device Controls" en="Device Controls"/>
   <translation tag="Device Section" en="Device Section"/>
   <translation tag="Device connected" en="Device connected"/>
   <translation tag="Device name" en="Device name"/>
@@ -1438,6 +1440,7 @@
   <translation tag="Filament cutter position error" en="Filament cutter position error"/>
   <translation tag="Filament cutter stuck" en="Filament cutter stuck"/>
   <translation tag="Filament deleted" en="Filament deleted"/>
+  <translation tag="Filament detected" en="Filament detected"/>
   <translation tag="Filament diameter sensors for flow compensation" en="Filament diameter sensors for flow compensation"/>
   <translation tag="Filament didn&apos;t fully retract, may need manual removal" en="Filament didn&apos;t fully retract, may need manual removal"/>
   <translation tag="Filament feeder" en="Filament feeder"/>
@@ -1606,6 +1609,7 @@
   <translation tag="Have your bed adjustment tool (screwdriver, hex-key, etc.) ready if your bed isn&apos;t adjusted with thumb wheels or some other built-in mechanism." en="Have your bed adjustment tool (screwdriver, hex-key, etc.) ready if your bed isn&apos;t adjusted with thumb wheels or some other built-in mechanism."/>
   <translation tag="Heading" en="Heading"/>
   <translation tag="Healthy" en="Healthy"/>
+  <translation tag="Heat" en="Heat"/>
   <translation tag="Heat Capacity" en="Heat Capacity"/>
   <translation tag="Heat Soak" en="Heat Soak"/>
   <translation tag="Heat Soaking..." en="Heat Soaking..."/>
@@ -1632,6 +1636,7 @@
   <translation tag="Heater over-temperature" en="Heater over-temperature"/>
   <translation tag="Heater sensor fault" en="Heater sensor fault"/>
   <translation tag="HeaterSelect" en="HeaterSelect"/>
+  <translation tag="Heaters" en="Heaters"/>
   <translation tag="Heaters off" en="Heaters off"/>
   <translation tag="Heating" en="Heating"/>
   <translation tag="Heating (%d°C below minimum)" en="Heating (%d°C below minimum)"/>
@@ -2133,8 +2138,11 @@
   <translation tag="Matching printers" en="Matching printers"/>
   <translation tag="Material" en="Material"/>
   <translation tag="Material Comfort:" en="Material Comfort:"/>
+  <translation tag="Material Library" en="Material Library"/>
   <translation tag="Material Mismatch" en="Material Mismatch"/>
   <translation tag="Material Temperatures" en="Material Temperatures"/>
+  <translation tag="Material not assigned" en="Material not assigned"/>
+  <translation tag="Materials" en="Materials"/>
   <translation tag="Max" en="Max"/>
   <translation tag="Max Accel" en="Max Accel"/>
   <translation tag="Max Acceleration" en="Max Acceleration"/>
@@ -2223,6 +2231,7 @@
   <translation tag="Mount which tool?" en="Mount which tool?"/>
   <translation tag="Mount..." en="Mount..."/>
   <translation tag="Move" en="Move"/>
+  <translation tag="Move distance" en="Move distance"/>
   <translation tag="Move here" en="Move here"/>
   <translation tag="Move out of range" en="Move out of range"/>
   <translation tag="Move paper back and forth while adjusting. Stop when paper catches slightly but still slides." en="Move paper back and forth while adjusting. Stop when paper catches slightly but still slides."/>
@@ -2313,6 +2322,7 @@
   <translation tag="No USB printers found" en="No USB printers found"/>
   <translation tag="No actions right now" en="No actions right now"/>
   <translation tag="No active Spoolman spool." en="No active Spoolman spool."/>
+  <translation tag="No active tool" en="No active tool"/>
   <translation tag="No answer from the printer; it may still be calibrating" en="No answer from the printer; it may still be calibrating"/>
   <translation tag="No answer: check the IP address and that this device is on the printer&apos;s Wi-Fi, not mobile data." en="No answer: check the IP address and that this device is on the printer&apos;s Wi-Fi, not mobile data."/>
   <translation tag="No answer: check the IP address and that this device is on the printer&apos;s network." en="No answer: check the IP address and that this device is on the printer&apos;s network."/>
@@ -3330,6 +3340,7 @@
   <translation tag="Servo Up" en="Servo Up"/>
   <translation tag="Session Duration" en="Session Duration"/>
   <translation tag="Session Start" en="Session Start"/>
+  <translation tag="Set" en="Set"/>
   <translation tag="Set " en="Set "/>
   <translation tag="Set %s to %s" en="Set %s to %s"/>
   <translation tag="Set Active" en="Set Active"/>
@@ -3407,6 +3418,7 @@
   <translation tag="Sliced for {}, not {}." en="Sliced for {}, not {}."/>
   <translation tag="Slicer" en="Slicer"/>
   <translation tag="Slot" en="Slot"/>
+  <translation tag="Slot %d" en="Slot %d"/>
   <translation tag="Slot 1" en="Slot 1"/>
   <translation tag="Slot Blocked" en="Slot Blocked"/>
   <translation tag="Slot Not Available" en="Slot Not Available"/>
@@ -3615,6 +3627,7 @@
   <translation tag="Tap + to add" en="Tap + to add"/>
   <translation tag="Tap Firmware Restart to recover — on K2 this also bounces the rpi MCU bridge" en="Tap Firmware Restart to recover — on K2 this also bounces the rpi MCU bridge"/>
   <translation tag="Tap Resume to try the load again from {}." en="Tap Resume to try the load again from {}."/>
+  <translation tag="Tap Set to assign" en="Tap Set to assign"/>
   <translation tag="Tap again to confirm this orientation" en="Tap again to confirm this orientation"/>
   <translation tag="Tap an empty spot inside the enclosure" en="Tap an empty spot inside the enclosure"/>
   <translation tag="Tap any tile to open its full controls or toggle its state." en="Tap any tile to open its full controls or toggle its state."/>
@@ -3633,6 +3646,7 @@
   <translation tag="Target Temperature" en="Target Temperature"/>
   <translation tag="Target Version" en="Target Version"/>
   <translation tag="Target humidity" en="Target humidity"/>
+  <translation tag="Target temperature" en="Target temperature"/>
   <translation tag="Telemetry" en="Telemetry"/>
   <translation tag="Telemetry Data" en="Telemetry Data"/>
   <translation tag="Telemetry Disabled" en="Telemetry Disabled"/>
@@ -4049,6 +4063,7 @@
   <translation tag="USB printer access denied — check permissions" en="USB printer access denied — check permissions"/>
   <translation tag="Unable to reach printer at {}. Check that the printer is powered on and that this address is correct." en="Unable to reach printer at {}. Check that the printer is powered on and that this address is correct."/>
   <translation tag="Unable to reach printer. Check power and network connection." en="Unable to reach printer. Check power and network connection."/>
+  <translation tag="Unassign" en="Unassign"/>
   <translation tag="Unavailable" en="Unavailable"/>
   <translation tag="Unavailable on this printer" en="Unavailable on this printer"/>
   <translation tag="Unavailable: {}" en="Unavailable: {}"/>
@@ -4408,6 +4423,7 @@
   <translation tag="needs" en="needs"/>
   <translation tag="needs approval" en="needs approval"/>
   <translation tag="never sleeps" en="never sleeps"/>
+  <translation tag="no tool" en="no tool"/>
   <translation tag="not detected" en="not detected"/>
   <translation tag="not loaded" en="not loaded"/>
   <translation tag="nozzle" en="nozzle"/>

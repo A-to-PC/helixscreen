@@ -239,6 +239,7 @@ translations:
   Accuracy: Precisão
   Action Required: Ação Necessária
   Actions: Ações
+  Activate a tool to use filament controls.: Ative uma ferramenta para usar os controles de filamento.
   Active: Ativo
   Active Spool: Bobina ativa
   'Active spool: {}': 'Carretel ativo: {}'
@@ -1128,6 +1129,7 @@ translations:
   Dev: Dev
   Dev channel requires dev_url in update_urls.json: Canal dev requer dev_url em update_urls.json
   Device: Dispositivo
+  Device Controls: Controles do dispositivo
   Device Section: Seção de dispositivo
   Device connected: 'Dispositivo conectado'
   Device name: Nome do dispositivo
@@ -1574,6 +1576,7 @@ translations:
   Filament cutter position error: Erro de posição do cortador de filamento
   Filament cutter stuck: O cortador de filamento está travado
   Filament deleted: Filamento excluído
+  Filament detected: Filamento detectado
   Filament diameter sensors for flow compensation: Sensores de diâmetro de filamento
     para compensação de fluxo
   Filament didn't fully retract, may need manual removal: O filamento não recuou totalmente; pode ser necessário removê-lo à mão
@@ -1758,6 +1761,7 @@ translations:
     algum outro mecanismo embutido.
   Heading: Título
   Healthy: 'Em ordem'
+  Heat: Aquecer
   Heat Capacity: Capacidade Calorífica
   Heat Soak: Aquecimento Prolongado
   Heat Soaking...: Aquecimento prolongado...
@@ -1787,6 +1791,7 @@ translations:
   Heater over-temperature: Sobretemperatura do aquecedor
   Heater sensor fault: Falha no sensor do aquecedor
   HeaterSelect: Selecionar Aquecedor
+  Heaters: Aquecedores
   Heaters off: Aquecedores desligados
   Heating: Aquecendo
   Heating (%d°C below minimum): Aquecendo (%d°C abaixo do mínimo)
@@ -2345,8 +2350,11 @@ translations:
   Matching printers: Impressoras correspondentes
   Material: Material
   'Material Comfort:': 'Conforto do Material:'
+  Material Library: Biblioteca de materiais
   Material Mismatch: Material Incompatível
   Material Temperatures: Temperaturas de Material
+  Material not assigned: Material não atribuído
+  Materials: Materiais
   Max: Máx
   Max Accel: Acel Máx
   Max Acceleration: Aceleração Máxima
@@ -2434,6 +2442,7 @@ translations:
   Mount which tool?: 'Montar qual ferramenta?'
   Mount...: 'Montar...'
   Move: Mover
+  Move distance: Distância de movimento
   Move here: Mover aqui
   Move out of range: 'Movimento fora do alcance'
   Move paper back and forth while adjusting. Stop when paper catches slightly but still slides.: Mova
@@ -2534,6 +2543,7 @@ translations:
   No USB printers found: Nenhuma impressora USB encontrada
   No actions right now: 'Nenhuma ação no momento'
   No active Spoolman spool.: Nenhum carretel ativo no Spoolman.
+  No active tool: Nenhuma ferramenta ativa
   No answer from the printer; it may still be calibrating: Sem resposta da impressora; ela ainda pode estar calibrando
   "No answer: check the IP address and that this device is on the printer's Wi-Fi, not mobile data.": "Sem resposta: verifique o endereço IP e se este dispositivo está no Wi-Fi da impressora, não nos dados móveis."
   "No answer: check the IP address and that this device is on the printer's network.": "Sem resposta: verifique o endereço IP e se este dispositivo está na rede da impressora."
@@ -3636,6 +3646,7 @@ translations:
   Servo Up: 'Servo para cima'
   Session Duration: Duração da Sessão
   Session Start: Início da Sessão
+  Set: Definir
   'Set ': 'Definir '
   Set %s to %s: 'Definir %s como %s'
   Set Active: Definir Ativo
@@ -3724,6 +3735,7 @@ translations:
   Sliced for {}, not {}.: 'Fatiado para {}, não para {}.'
   Slicer: Fatiador
   Slot: Slot
+  Slot %d: Slot %d
   Slot 1: Slot 1
   Slot Blocked: 'Slot bloqueado'
   Slot Not Available: 'Slot não disponível'
@@ -3955,6 +3967,7 @@ translations:
   Tap + to add: Toque em + para adicionar
   Tap Firmware Restart to recover — on K2 this also bounces the rpi MCU bridge: Toque em Reiniciar firmware para recuperar. Na K2 isso também reinicia a ponte MCU rpi
   Tap Resume to try the load again from {}.: 'Toque em Retomar para tentar carregar novamente a partir de {}.'
+  Tap Set to assign: Toque em Definir para atribuir
   Tap again to confirm this orientation: Toque novamente para confirmar esta orientação
   Tap an empty spot inside the enclosure: Toque em um ponto vazio dentro do gabinete
   Tap any tile to open its full controls or toggle its state.: Toque em qualquer bloco para abrir seus controles completos ou alternar seu estado.
@@ -3975,6 +3988,7 @@ translations:
   Target Temperature: Temperatura Alvo
   Target Version: Versão Alvo
   Target humidity: Umidade alvo
+  Target temperature: Temperatura alvo
   Telemetry: Telemetria
   Telemetry Data: Dados de Telemetria
   Telemetry Disabled: Telemetria Desativada
@@ -4476,6 +4490,7 @@ translations:
     verifique as permissões
   Unable to reach printer at {}. Check that the printer is powered on and that this address is correct.: Não foi possível alcançar a impressora em {}. Verifique se ela está ligada e se este endereço está correto.
   Unable to reach printer. Check power and network connection.: Não foi possível alcançar a impressora. Verifique a energia e a conexão de rede.
+  Unassign: Remover atribuição
   Unavailable: Indisponível
   Unavailable on this printer: Não disponível nesta impressora
   'Unavailable: {}': 'Indisponível: {}'
@@ -4845,6 +4860,7 @@ translations:
   needs: precisa
   needs approval: requer aprovação
   never sleeps: nunca dorme
+  no tool: sem ferramenta
   not detected: não detectado
   not loaded: 'não carregado'
   nozzle: bico

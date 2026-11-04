@@ -228,6 +228,7 @@
   <translation tag="Accuracy" pt="Precisão"/>
   <translation tag="Action Required" pt="Ação Necessária"/>
   <translation tag="Actions" pt="Ações"/>
+  <translation tag="Activate a tool to use filament controls." pt="Ative uma ferramenta para usar os controles de filamento."/>
   <translation tag="Active" pt="Ativo"/>
   <translation tag="Active Spool" pt="Bobina ativa"/>
   <translation tag="Active spool: {}" pt="Carretel ativo: {}"/>
@@ -1021,6 +1022,7 @@
   <translation tag="Dev" pt="Dev"/>
   <translation tag="Dev channel requires dev_url in update_urls.json" pt="Canal dev requer dev_url em update_urls.json"/>
   <translation tag="Device" pt="Dispositivo"/>
+  <translation tag="Device Controls" pt="Controles do dispositivo"/>
   <translation tag="Device Section" pt="Seção de dispositivo"/>
   <translation tag="Device connected" pt="Dispositivo conectado"/>
   <translation tag="Device name" pt="Nome do dispositivo"/>
@@ -1438,6 +1440,7 @@
   <translation tag="Filament cutter position error" pt="Erro de posição do cortador de filamento"/>
   <translation tag="Filament cutter stuck" pt="O cortador de filamento está travado"/>
   <translation tag="Filament deleted" pt="Filamento excluído"/>
+  <translation tag="Filament detected" pt="Filamento detectado"/>
   <translation tag="Filament diameter sensors for flow compensation" pt="Sensores de diâmetro de filamento para compensação de fluxo"/>
   <translation tag="Filament didn&apos;t fully retract, may need manual removal" pt="O filamento não recuou totalmente; pode ser necessário removê-lo à mão"/>
   <translation tag="Filament feeder" pt="Alimentador de Filamento"/>
@@ -1606,6 +1609,7 @@
   <translation tag="Have your bed adjustment tool (screwdriver, hex-key, etc.) ready if your bed isn&apos;t adjusted with thumb wheels or some other built-in mechanism." pt="Tenha sua ferramenta de ajuste da mesa (chave de fenda, chave Allen, etc.) pronta se sua mesa não for ajustada com                              rodas manuais ou algum outro mecanismo embutido."/>
   <translation tag="Heading" pt="Título"/>
   <translation tag="Healthy" pt="Em ordem"/>
+  <translation tag="Heat" pt="Aquecer"/>
   <translation tag="Heat Capacity" pt="Capacidade Calorífica"/>
   <translation tag="Heat Soak" pt="Aquecimento Prolongado"/>
   <translation tag="Heat Soaking..." pt="Aquecimento prolongado..."/>
@@ -1632,6 +1636,7 @@
   <translation tag="Heater over-temperature" pt="Sobretemperatura do aquecedor"/>
   <translation tag="Heater sensor fault" pt="Falha no sensor do aquecedor"/>
   <translation tag="HeaterSelect" pt="Selecionar Aquecedor"/>
+  <translation tag="Heaters" pt="Aquecedores"/>
   <translation tag="Heaters off" pt="Aquecedores desligados"/>
   <translation tag="Heating" pt="Aquecendo"/>
   <translation tag="Heating (%d°C below minimum)" pt="Aquecendo (%d°C abaixo do mínimo)"/>
@@ -2133,8 +2138,11 @@
   <translation tag="Matching printers" pt="Impressoras correspondentes"/>
   <translation tag="Material" pt="Material"/>
   <translation tag="Material Comfort:" pt="Conforto do Material:"/>
+  <translation tag="Material Library" pt="Biblioteca de materiais"/>
   <translation tag="Material Mismatch" pt="Material Incompatível"/>
   <translation tag="Material Temperatures" pt="Temperaturas de Material"/>
+  <translation tag="Material not assigned" pt="Material não atribuído"/>
+  <translation tag="Materials" pt="Materiais"/>
   <translation tag="Max" pt="Máx"/>
   <translation tag="Max Accel" pt="Acel Máx"/>
   <translation tag="Max Acceleration" pt="Aceleração Máxima"/>
@@ -2223,6 +2231,7 @@
   <translation tag="Mount which tool?" pt="Montar qual ferramenta?"/>
   <translation tag="Mount..." pt="Montar..."/>
   <translation tag="Move" pt="Mover"/>
+  <translation tag="Move distance" pt="Distância de movimento"/>
   <translation tag="Move here" pt="Mover aqui"/>
   <translation tag="Move out of range" pt="Movimento fora do alcance"/>
   <translation tag="Move paper back and forth while adjusting. Stop when paper catches slightly but still slides." pt="Mova o papel para frente e para trás enquanto ajusta. Pare quando o papel prender levemente, mas ainda deslizar."/>
@@ -2313,6 +2322,7 @@
   <translation tag="No USB printers found" pt="Nenhuma impressora USB encontrada"/>
   <translation tag="No actions right now" pt="Nenhuma ação no momento"/>
   <translation tag="No active Spoolman spool." pt="Nenhum carretel ativo no Spoolman."/>
+  <translation tag="No active tool" pt="Nenhuma ferramenta ativa"/>
   <translation tag="No answer from the printer; it may still be calibrating" pt="Sem resposta da impressora; ela ainda pode estar calibrando"/>
   <translation tag="No answer: check the IP address and that this device is on the printer&apos;s Wi-Fi, not mobile data." pt="Sem resposta: verifique o endereço IP e se este dispositivo está no Wi-Fi da impressora, não nos dados móveis."/>
   <translation tag="No answer: check the IP address and that this device is on the printer&apos;s network." pt="Sem resposta: verifique o endereço IP e se este dispositivo está na rede da impressora."/>
@@ -3330,6 +3340,7 @@
   <translation tag="Servo Up" pt="Servo para cima"/>
   <translation tag="Session Duration" pt="Duração da Sessão"/>
   <translation tag="Session Start" pt="Início da Sessão"/>
+  <translation tag="Set" pt="Definir"/>
   <translation tag="Set " pt="Definir "/>
   <translation tag="Set %s to %s" pt="Definir %s como %s"/>
   <translation tag="Set Active" pt="Definir Ativo"/>
@@ -3407,6 +3418,7 @@
   <translation tag="Sliced for {}, not {}." pt="Fatiado para {}, não para {}."/>
   <translation tag="Slicer" pt="Fatiador"/>
   <translation tag="Slot" pt="Slot"/>
+  <translation tag="Slot %d" pt="Slot %d"/>
   <translation tag="Slot 1" pt="Slot 1"/>
   <translation tag="Slot Blocked" pt="Slot bloqueado"/>
   <translation tag="Slot Not Available" pt="Slot não disponível"/>
@@ -3615,6 +3627,7 @@
   <translation tag="Tap + to add" pt="Toque em + para adicionar"/>
   <translation tag="Tap Firmware Restart to recover — on K2 this also bounces the rpi MCU bridge" pt="Toque em Reiniciar firmware para recuperar. Na K2 isso também reinicia a ponte MCU rpi"/>
   <translation tag="Tap Resume to try the load again from {}." pt="Toque em Retomar para tentar carregar novamente a partir de {}."/>
+  <translation tag="Tap Set to assign" pt="Toque em Definir para atribuir"/>
   <translation tag="Tap again to confirm this orientation" pt="Toque novamente para confirmar esta orientação"/>
   <translation tag="Tap an empty spot inside the enclosure" pt="Toque em um ponto vazio dentro do gabinete"/>
   <translation tag="Tap any tile to open its full controls or toggle its state." pt="Toque em qualquer bloco para abrir seus controles completos ou alternar seu estado."/>
@@ -3633,6 +3646,7 @@
   <translation tag="Target Temperature" pt="Temperatura Alvo"/>
   <translation tag="Target Version" pt="Versão Alvo"/>
   <translation tag="Target humidity" pt="Umidade alvo"/>
+  <translation tag="Target temperature" pt="Temperatura alvo"/>
   <translation tag="Telemetry" pt="Telemetria"/>
   <translation tag="Telemetry Data" pt="Dados de Telemetria"/>
   <translation tag="Telemetry Disabled" pt="Telemetria Desativada"/>
@@ -4049,6 +4063,7 @@
   <translation tag="USB printer access denied — check permissions" pt="Acesso à impressora USB negado — verifique as permissões"/>
   <translation tag="Unable to reach printer at {}. Check that the printer is powered on and that this address is correct." pt="Não foi possível alcançar a impressora em {}. Verifique se ela está ligada e se este endereço está correto."/>
   <translation tag="Unable to reach printer. Check power and network connection." pt="Não foi possível alcançar a impressora. Verifique a energia e a conexão de rede."/>
+  <translation tag="Unassign" pt="Remover atribuição"/>
   <translation tag="Unavailable" pt="Indisponível"/>
   <translation tag="Unavailable on this printer" pt="Não disponível nesta impressora"/>
   <translation tag="Unavailable: {}" pt="Indisponível: {}"/>
@@ -4408,6 +4423,7 @@
   <translation tag="needs" pt="precisa"/>
   <translation tag="needs approval" pt="requer aprovação"/>
   <translation tag="never sleeps" pt="nunca dorme"/>
+  <translation tag="no tool" pt="sem ferramenta"/>
   <translation tag="not detected" pt="não detectado"/>
   <translation tag="not loaded" pt="não carregado"/>
   <translation tag="nozzle" pt="bico"/>
