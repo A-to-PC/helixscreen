@@ -13,6 +13,7 @@
 #include "system_settings_manager.h"
 
 #include <memory>
+#include <string>
 
 namespace helix::ui {
 
@@ -33,17 +34,23 @@ ObserverGuard observe_language_change(Panel* panel, OnChange&& on_change) {
     auto& settings = SystemSettingsManager::instance();
     lv_subject_t* language = settings.subject_language();
     // Held by pointer so the non-mutable handler can update it.
-    // Keyed on the code, not the menu index: a language with no menu entry
+    // A switch is a new menu index or a new code: a language with no menu entry
     // shares English's index and is still a switch.
-    auto shown = std::make_shared<std::string>(settings.active_language_code());
+    struct Shown {
+        int index;
+        std::string code;
+    };
+    auto shown = std::make_shared<Shown>(
+        Shown{lv_subject_get_int(language), settings.active_language_code()});
     return observe<int>(
         language, panel,
-        [shown, on_change = std::forward<OnChange>(on_change)](Panel* p, int /*index*/) {
+        [shown, on_change = std::forward<OnChange>(on_change)](Panel* p, int index) {
             const std::string& code = SystemSettingsManager::instance().active_language_code();
-            if (code == *shown) {
+            if (index == shown->index && code == shown->code) {
                 return;
             }
-            *shown = code;
+            shown->index = index;
+            shown->code = code;
             on_change(p);
         },
         settings.get_subjects_lifetime());
