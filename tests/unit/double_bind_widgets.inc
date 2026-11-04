@@ -19,11 +19,6 @@
 static const BindGroup kDoubleBindWidgets[] = {
     {"ams_current_tool", "ams_current_tool", BindKind::Flag, "hidden", {{"ams_slot_count", -1}, {"ams_current_tool", 0}}, 2, {{0, 0}, {1, -1}}, 2, true},
     {"ams_device_operations", "label_printer_retains_note", BindKind::Flag, "hidden", {{"ams_device_ops_printer_retains_spool_info", -1}, {"ams_device_ops_reports_spool_ids", -1}}, 2, {{0, 0}, {1, 0}}, 2, true},
-    {"components/filament_operations_group", "btn_load", BindKind::State, "disabled", {{"filament_safety_warning_visible", 0}, {"filament_operation_in_progress", 0}, {"filament_load_disabled", 0}}, 3, {{0, 1}, {1, 1}, {2, 1}}, 3, true},
-    {"components/filament_operations_group", "btn_unload", BindKind::State, "disabled", {{"filament_safety_warning_visible", 0}, {"filament_operation_in_progress", 0}, {"filament_unload_disabled", 0}}, 3, {{0, 1}, {1, 1}, {2, 1}}, 3, true},
-    {"components/filament_operations_group", "btn_purge", BindKind::State, "disabled", {{"filament_safety_warning_visible", 0}, {"filament_operation_in_progress", 0}, {"filament_unload_disabled", 0}}, 3, {{0, 1}, {1, 1}, {2, 1}}, 3, true},
-    {"components/filament_operations_group", "btn_extrude", BindKind::State, "disabled", {{"filament_safety_warning_visible", 0}, {"filament_operation_in_progress", 0}}, 2, {{0, 1}, {1, 1}}, 2, true},
-    {"components/filament_operations_group", "btn_retract", BindKind::State, "disabled", {{"filament_safety_warning_visible", 0}, {"filament_operation_in_progress", 0}}, 2, {{0, 1}, {1, 1}}, 2, true},
     {"components/move_preset_grid", "preset_rear_left", BindKind::State, "disabled", {{"machine_motion_blocked", 0}, {"nav_buttons_enabled", -1}, {"idle_timeout_printing", 0}}, 3, {{0, 1}, {1, 0}, {2, 1}}, 3, true},
     {"components/move_preset_grid", "preset_rear", BindKind::State, "disabled", {{"machine_motion_blocked", 0}, {"nav_buttons_enabled", -1}, {"idle_timeout_printing", 0}}, 3, {{0, 1}, {1, 0}, {2, 1}}, 3, true},
     {"components/move_preset_grid", "preset_rear_right", BindKind::State, "disabled", {{"machine_motion_blocked", 0}, {"nav_buttons_enabled", -1}, {"idle_timeout_printing", 0}}, 3, {{0, 1}, {1, 0}, {2, 1}}, 3, true},
@@ -60,6 +55,8 @@ static const BindGroup kDoubleBindWidgets[] = {
     {"network_settings_overlay", "wifi_disabled_placeholder", BindKind::Flag, "hidden", {{"wifi_enabled", 0}, {"wifi_hardware_available", -1}}, 2, {{0, 1}, {1, 0}}, 2, true},
     {"print_file_detail", "filament_mapping_card", BindKind::Flag, "hidden", {{"filament_mapping_visible", -1}, {"print_select_button_mode", 0}}, 2, {{0, 0}, {1, 1}}, 2, true},
     {"spool_wizard", "create_btn", BindKind::State, "disabled", {{"spool_wizard_can_proceed", -1}, {"wizard_creating", 0}}, 2, {{0, 0}, {1, 1}}, 2, true},
+    {"tool_action_menu", "tool_action_set_active", BindKind::State, "disabled", {{"machine_motion_blocked", 0}, {"filament_tool_menu_is_active", 0}}, 2, {{0, 1}, {1, 1}}, 2, true},
+    {"tool_action_menu", "tool_action_unload", BindKind::State, "disabled", {{"machine_motion_blocked", 0}, {"filament_tool_menu_is_active", -1}}, 2, {{0, 1}, {1, 0}}, 2, true},
     {"wizard_wifi_setup", "network_list_container", BindKind::State, "disabled", {{"wifi_enabled", -1}, {"wifi_hardware_available", -1}}, 2, {{0, 0}, {1, 0}}, 2, true},
 };
 // clang-format on
@@ -69,4 +66,4 @@ static constexpr int kUndrivableGroups = 34;
 
 // Total groups in ui_xml/. A new double-bind widget moves this, which is the
 // point: it has to be regenerated and re-run rather than silently uncovered.
-static constexpr int kTotalGroups = 78;
+static constexpr int kTotalGroups = 75;

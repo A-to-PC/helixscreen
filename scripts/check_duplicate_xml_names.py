@@ -118,8 +118,9 @@ def _is_dynamic(value: str) -> bool:
 
 
 def _has_index(value: str) -> bool:
-    """Carries the <repeat> loop index, so each expansion gets its own name."""
-    return '$i' in value or '${i}' in value
+    """Carries the <repeat> loop index, so each expansion gets its own name.
+    `${i + 2}` counts: the engine evaluates the expression per expansion."""
+    return '$i' in value or re.search(r'\$\{\s*i\b', value) is not None
 
 
 def scan_source(rel: str, src: str) -> list[tuple[str, str, str, list[int]]]:

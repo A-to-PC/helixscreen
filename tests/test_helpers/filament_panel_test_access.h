@@ -6,6 +6,7 @@
 #include "ui_panel_filament.h"
 
 #include <lvgl.h>
+#include <string>
 
 namespace helix::ui {
 
@@ -88,26 +89,16 @@ struct FilamentPanelTestAccess {
         p.selected_material_ = preset;
     }
 
-    static void populate_extruder_dropdown(FilamentPanel& p) {
-        p.populate_extruder_dropdown();
+    /// Point the panel's controls at @p tool, as opening that tool's overlay does.
+    static void select_tool(FilamentPanel& p, int tool) {
+        lv_subject_set_int(&p.selected_tool_subject_, tool);
+        p.handle_selected_tool_changed();
     }
-
-    static void handle_extruder_changed(FilamentPanel& p) {
-        p.handle_extruder_changed();
+    static int selected_tool(const FilamentPanel& p) {
+        return p.selected_tool_index();
     }
-
-    static lv_obj_t* extruder_dropdown(FilamentPanel& p) {
-        return p.extruder_dropdown_;
-    }
-
-    /// Raw member pointers, for asserting an orientation flip re-finds them
-    /// into the rebuilt tree (compare against lv_obj_find_by_name).
-    static lv_obj_t* temp_graph_card(FilamentPanel& p) {
-        return p.temp_graph_card_;
-    }
-
-    static lv_obj_t* btn_temp_graph(FilamentPanel& p) {
-        return p.btn_temp_graph_;
+    static const std::string& bound_nozzle_heater(const FilamentPanel& p) {
+        return p.bound_nozzle_heater_;
     }
 
     // --- Operation timeout / on-button op state (#1183) ---------------------

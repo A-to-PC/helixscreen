@@ -924,3 +924,9 @@ src/calibration/shaper_csv_parser.cpp
 src/system/host_identity.cpp
 src/system/env_refusal_notice.cpp
 src/system/home_layout_share.cpp
+
+# The filament panel's tool cards, per-tool menu and overlays.
+src/ui/ui_filament_control_overlay.cpp
+src/ui/ui_materials_overlay.cpp
+src/ui/ui_tool_action_menu.cpp
+src/ui/ui_tool_chip.cpp

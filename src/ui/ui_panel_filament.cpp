@@ -5,18 +5,18 @@
 
 #include "ui_ams_edit_overlay.h"
 #include "ui_callback_helpers.h"
-#include "ui_component_keypad.h"
 #include "ui_error_reporting.h"
 #include "ui_event_safety.h"
 #include "ui_icon.h"
 #include "ui_manual_pull_prompt.h"
+#include "ui_materials_overlay.h"
 #include "ui_nav.h"
-#include "ui_overlay_temp_graph.h"
 #include "ui_panel_ams.h"
 #include "ui_panel_ams_overview.h"
 #include "ui_spool_canvas.h"
 #include "ui_subject_registry.h"
 #include "ui_temperature_utils.h"
+#include "ui_tool_chip.h"
 #include "ui_unload_lane_choice.h"
 #include "ui_utils.h"
 
@@ -137,8 +137,8 @@ FilamentPanel::FilamentPanel(PrinterState& printer_state, IMoonrakerAPI* api)
     register_xml_callbacks({
         {"filament_manage_slots_cb",
          [](lv_event_t*) {
-             spdlog::info("[FilamentPanel] Opening AMS panel overlay");
-             navigate_to_ams_panel();
+             spdlog::info("[FilamentPanel] Opening materials overlay");
+             helix::ui::get_materials_overlay().show(lv_display_get_screen_active(nullptr));
          }},
         {"on_filament_load", [](lv_event_t*) { get_global_filament_panel().handle_load_button(); }},
         {"on_filament_unload",
@@ -149,25 +149,7 @@ FilamentPanel::FilamentPanel(PrinterState& printer_state, IMoonrakerAPI* api)
          [](lv_event_t*) { get_global_filament_panel().handle_purge_button(); }},
         {"on_filament_retract",
          [](lv_event_t*) { get_global_filament_panel().handle_retract_button(); }},
-        // Material preset buttons
-        {"on_filament_preset_pla",
-         [](lv_event_t*) { get_global_filament_panel().handle_preset_button(0); }},
-        {"on_filament_preset_petg",
-         [](lv_event_t*) { get_global_filament_panel().handle_preset_button(1); }},
-        {"on_filament_preset_abs",
-         [](lv_event_t*) { get_global_filament_panel().handle_preset_button(2); }},
-        {"on_filament_preset_tpu",
-         [](lv_event_t*) { get_global_filament_panel().handle_preset_button(3); }},
-        {"on_filament_preset_spool",
-         [](lv_event_t*) { get_global_filament_panel().handle_spool_preset_button(); }},
-        // Material preset long-press (opens material picker)
-        {"on_filament_preset_pla_hold", [](lv_event_t* e) { preset_hold(e, 0); }},
-        {"on_filament_preset_petg_hold", [](lv_event_t* e) { preset_hold(e, 1); }},
-        {"on_filament_preset_abs_hold", [](lv_event_t* e) { preset_hold(e, 2); }},
-        {"on_filament_preset_tpu_hold", [](lv_event_t* e) { preset_hold(e, 3); }},
         // Temperature tap targets
-        {"on_filament_nozzle_target_tap",
-         [](lv_event_t*) { get_global_filament_panel().handle_nozzle_temp_tap(); }},
         {"on_filament_bed_target_tap",
          [](lv_event_t*) { get_global_filament_panel().handle_bed_temp_tap(); }},
         {"on_filament_chamber_target_tap",
@@ -182,29 +164,33 @@ FilamentPanel::FilamentPanel(PrinterState& printer_state, IMoonrakerAPI* api)
         // Cooldown button
         {"on_filament_cooldown",
          [](lv_event_t*) { get_global_filament_panel().handle_cooldown(); }},
-        // Extruder selector dropdown
-        {"on_extruder_dropdown_changed",
-         [](lv_event_t*) { get_global_filament_panel().handle_extruder_changed(); }},
+        // Tool cards and their per-tool / per-heater overlays
+        {"on_filament_tool_actions", on_tool_actions},
+        {"on_filament_temperature_sheet_action", on_temperature_sheet_action},
+        // A hold on one of the tool overlay's presets opens its material picker,
+        // the same reassignment the preset grid's hold offers.
+        {"on_filament_sheet_preset_hold",
+         [](lv_event_t* e) {
+             const auto* obj = static_cast<lv_obj_t*>(lv_event_get_current_target(e));
+             const char* name = obj ? lv_obj_get_name(obj) : nullptr;
+             const size_t len = name ? std::strlen(name) : 0;
+             if (len > 0 && name[len - 1] >= '0' && name[len - 1] <= '9') {
+                 preset_hold(e, name[len - 1] - '0');
+             }
+         }},
         // External spool edit
         {"on_external_spool_edit",
          [](lv_event_t*) { get_global_filament_panel().show_external_spool_edit_modal(); }},
-        // Strip graph button (portrait, when the graph card is a spacer)
-        {"filament_temp_graph_cb",
-         [](lv_event_t*) { get_global_filament_panel().open_temp_graph_overlay(); }},
     });
 
     // Subscribe to PrinterState temperatures using bundle pattern. Each handler caches its value
     // inline and defers the UI update, which must not land in the render phase [L029].
+    // Bed only: the bundle's nozzle half follows the ACTIVE extruder, and this
+    // panel's nozzle reading belongs to the SELECTED tool. rebind_nozzle_observers()
+    // owns nozzle_current_/nozzle_target_, so these two stay no-ops or the two
+    // sources would fight over the same fields.
     temp_observers_.setup_sync(
-        this, printer_state_,
-        [](FilamentPanel* self, int raw) {
-            self->nozzle_current_ = deci_to_degrees(raw);
-            self->defer_temps_update();
-        },
-        [](FilamentPanel* self, int raw) {
-            self->nozzle_target_ = deci_to_degrees(raw);
-            self->defer_temps_update();
-        },
+        this, printer_state_, [](FilamentPanel*, int) {}, [](FilamentPanel*, int) {},
         [](FilamentPanel* self, int raw) {
             self->bed_current_ = deci_to_degrees(raw);
             self->defer_temps_update();
@@ -246,12 +232,18 @@ FilamentPanel::FilamentPanel(PrinterState& printer_state, IMoonrakerAPI* api)
         helix::ToolState::instance().get_active_tool_subject(), this,
         [](FilamentPanel* self, int tool_idx) {
             self->update_nozzle_label();
-            if (self->extruder_dropdown_) {
-                if (tool_idx >= 0) {
-                    lv_dropdown_set_selected(self->extruder_dropdown_,
-                                             static_cast<uint32_t>(tool_idx));
-                }
-                self->sync_tool_dropdown_text();
+            // The panel follows the mounted tool, except while a tool's overlay
+            // is open: that overlay stays about the tool it was opened for, and
+            // closes if a swap takes the mounted tool somewhere else.
+            if (self->tool_dialog_.is_open() && self->selected_tool_index() != tool_idx) {
+                self->tool_dialog_.close();
+            }
+            if (self->are_subjects_initialized() && !self->tool_dialog_.is_open()) {
+                lv_subject_set_int(&self->selected_tool_subject_, tool_idx);
+                self->handle_selected_tool_changed();
+            }
+            if (self->are_subjects_initialized()) {
+                self->update_tool_is_active();
             }
             if (self->temp_control_panel_) {
                 const auto* tool = helix::ToolState::instance().active_tool();
@@ -311,10 +303,6 @@ FilamentPanel::FilamentPanel(PrinterState& printer_state, IMoonrakerAPI* api)
 }
 
 FilamentPanel::~FilamentPanel() {
-    // The column can outlive this panel; its layout hook must not.
-    if (lv_obj_t* column = portrait_column_wired_.get()) {
-        lv_obj_remove_event_cb_with_user_data(column, on_portrait_column_layout, this);
-    }
     // Also cancels op_revert_timer_ — see deinit_subjects(), which does it first
     // so the timer can't write the subjects it targets after they are gone.
     deinit_subjects();
@@ -366,9 +354,20 @@ void FilamentPanel::init_subjects() {
         UI_MANAGED_SUBJECT_STRING(nozzle_label_subject_, nozzle_label_buf_, lv_tr("Nozzle"),
                                   "filament_nozzle_label", subjects_);
 
-        // Tool selector caption (backend noun: "Tool" / "Toolhead")
-        UI_MANAGED_SUBJECT_STRING(tool_noun_subject_, tool_noun_buf_, lv_tr("Tool"),
-                                  "filament_tool_noun", subjects_);
+        // Tool the panel acts on (seeded from the mounted tool in bind_widgets())
+        UI_MANAGED_SUBJECT_INT(selected_tool_subject_, 0, "filament_selected_tool", subjects_);
+        UI_MANAGED_SUBJECT_INT(has_tool_subject_, 1, "filament_has_tool", subjects_);
+        UI_MANAGED_SUBJECT_INT(tool_is_active_subject_, 1, "filament_tool_is_active", subjects_);
+        UI_MANAGED_SUBJECT_INT(tool_menu_is_active_subject_, 0, "filament_tool_menu_is_active",
+                               subjects_);
+        UI_MANAGED_SUBJECT_INT(heat_state_subject_, 0, "filament_heat_state", subjects_);
+        UI_MANAGED_SUBJECT_INT(external_spool_mode_subject_, 0, "filament_external_spool_mode",
+                               subjects_);
+
+        // Draft target shown by the tool and heater overlays
+        UI_MANAGED_SUBJECT_STRING(sheet_value_subject_, sheet_value_buf_, "0°",
+                                  "filament_sheet_value", subjects_);
+        UI_MANAGED_SUBJECT_INT(sheet_kind_subject_, 0, "filament_sheet_kind", subjects_);
 
         // Left card temperature subjects (current and target for nozzle/bed)
         UI_MANAGED_SUBJECT_STRING(nozzle_current_subject_, nozzle_current_buf_, nozzle_current_buf_,
@@ -392,13 +391,6 @@ void FilamentPanel::init_subjects() {
         // update_filament_op_buttons() from the selected tool's live load state.
         UI_MANAGED_SUBJECT_INT(load_disabled_subject_, 0, "filament_load_disabled", subjects_);
         UI_MANAGED_SUBJECT_INT(unload_disabled_subject_, 1, "filament_unload_disabled", subjects_);
-
-        // Cooldown button visibility (1 when nozzle or bed target > 0)
-        UI_MANAGED_SUBJECT_INT(nozzle_heating_subject_, 0, "filament_nozzle_heating", subjects_);
-
-        // Portrait graph spacer state; 1 = the graph card draws nothing and the
-        // strip button replaces it. The XML bindings consume this.
-        UI_MANAGED_SUBJECT_INT(graph_spacer_subject_, 0, "filament_graph_spacer", subjects_);
 
         // Extrude length button active states (boolean: 0=inactive, 1=active)
         // Using separate subjects because bind_style doesn't work well with multiple ref_values
@@ -447,6 +439,9 @@ void FilamentPanel::deinit_subjects() {
     // Watches PrinterState's print_state_enum, a subject tests deinit between
     // cases — must be released alongside the AmsState guards above.
     print_active_observer_.reset();
+    nozzle_temp_observer_.reset();
+    nozzle_target_observer_.reset();
+    bound_nozzle_heater_.clear();
     temp_observers_.clear();
     deinit_subjects_base(subjects_);
 }
@@ -464,25 +459,23 @@ void FilamentPanel::setup(lv_obj_t* panel, lv_obj_t* parent_screen) {
     spdlog::debug("[{}] Setting up (events handled declaratively via XML)", get_name());
 
     // A fresh tree arrives with unknown addresses; drop the rebind guards so
-    // bind_widgets() recreates the canvas and the chart even if the allocator
-    // hands a new widget a freed one's address.
+    // bind_widgets() recreates the spool canvas even if the allocator hands a
+    // new widget a freed one's address.
     external_spool_container_wired_ = nullptr;
-    temp_graph_container_wired_ = nullptr;
-    portrait_column_wired_ = nullptr;
 
-    // Rebuild dropdown if tool list changes
+    // A rebuilt tool list can leave the selection past the end of the cards,
+    // and every heater binding may have been replaced.
     tools_version_observer_ = observe<int>(
         helix::ToolState::instance().get_tools_version_subject(), this,
         [](FilamentPanel* self, int) {
-            self->populate_extruder_dropdown();
+            self->seed_selected_tool();
+            self->bound_nozzle_heater_.clear();
+            self->handle_selected_tool_changed();
             self->update_multi_filament_card_visibility();
         },
         helix::ToolState::instance().get_subjects_lifetime());
 
-    // Subscribe to AMS type to update card row visibility. Graph vs spool
-    // sizing is owned by apply_left_column_sizing() (called from
-    // update_multi_filament_card_visibility). At MICRO/TINY with no AMS the
-    // spool card has almost no content, so the graph becomes the flex filler.
+    // Subscribe to AMS type: an external spool card shows only without one.
     ams_type_observer_ = observe<int>(
         AmsState::instance().get_ams_type_subject(), this,
         [](FilamentPanel* self, int /*ams_type*/) {
@@ -571,8 +564,8 @@ void FilamentPanel::bind_widgets() {
 
     // Action buttons (btn_load, btn_unload, btn_purge) - disabled state managed by XML bindings
 
-    // Find safety warning card
-    safety_warning_ = helix::ui::find_required(panel_, "safety_warning", get_name());
+    // The safety warning lives in the tool overlay, not on the panel.
+    safety_warning_ = helix::ui::find_optional(panel_, "safety_warning");
 
     // Find status icon for dynamic updates
     status_icon_ = lv_obj_find_by_name(panel_, "status_icon");
@@ -589,21 +582,9 @@ void FilamentPanel::bind_widgets() {
     bed_current_label_ = lv_obj_find_by_name(panel_, "bed_current_temp");
     chamber_current_label_ = lv_obj_find_by_name(panel_, "chamber_current_temp");
 
-    // Find temp graph for dynamic sizing when bottom card changes
-    temp_graph_card_ = lv_obj_find_by_name(panel_, "temp_graph_card");
-    // Fresh tree: the graph starts shown, so the spacer bookkeeping does too.
-    portrait_graph_spacer_ = false;
-    lv_subject_set_int(&graph_spacer_subject_, 0);
-    btn_temp_graph_ = helix::ui::find_required(panel_, "btn_temp_graph", get_name());
-
     // Find spool card widgets (serves both Multi-Filament and External Spool modes)
     spool_card_ = helix::ui::find_required(panel_, "spool_card", get_name());
     spool_card_header_row_ = helix::ui::find_required(panel_, "spool_card_header_row", get_name());
-    extruder_selector_group_ =
-        helix::ui::find_required(panel_, "extruder_selector_group", get_name());
-    extruder_dropdown_ = helix::ui::find_required(panel_, "extruder_dropdown", get_name());
-    btn_manage_slots_ = helix::ui::find_required(panel_, "btn_manage_slots", get_name());
-    ams_manage_row_ = helix::ui::find_required(panel_, "ams_manage_row", get_name());
 
     // Find external spool row widgets
     external_spool_row_ = helix::ui::find_required(panel_, "external_spool_row", get_name());
@@ -614,11 +595,12 @@ void FilamentPanel::bind_widgets() {
     external_spool_color_label_ =
         helix::ui::find_required(panel_, "external_spool_color_label", get_name());
 
-    // Find spool preset widgets
-    spool_preset_row_ = helix::ui::find_required(panel_, "spool_preset_row", get_name());
-    spool_preset_button_ = helix::ui::find_required(panel_, "preset_spool", get_name());
-    spool_preset_label_ = helix::ui::find_required(panel_, "spool_preset_label", get_name());
-    spool_preset_temps_ = helix::ui::find_required(panel_, "spool_preset_temps", get_name());
+    // The spool preset belongs to the material grid, which this layout leaves
+    // to the tool overlay's presets.
+    spool_preset_row_ = helix::ui::find_optional(panel_, "spool_preset_row");
+    spool_preset_button_ = helix::ui::find_optional(panel_, "preset_spool");
+    spool_preset_label_ = helix::ui::find_optional(panel_, "spool_preset_label");
+    spool_preset_temps_ = helix::ui::find_optional(panel_, "spool_preset_temps");
 
     // Setup external spool display (creates canvas, wires observer)
     setup_external_spool_display();
@@ -626,8 +608,10 @@ void FilamentPanel::bind_widgets() {
     // Setup spool preset button (show if active material doesn't match standard presets)
     update_spool_preset();
 
-    // Populate extruder dropdown and set card visibility
-    populate_extruder_dropdown();
+    // Point the panel at the mounted tool, then set card visibility.
+    seed_selected_tool();
+    bound_nozzle_heater_.clear();
+    handle_selected_tool_changed();
     update_multi_filament_card_visibility();
 
     // Seed Load/Unload/Purge gating from current live load state (Task 5).
@@ -645,89 +629,6 @@ void FilamentPanel::bind_widgets() {
 
     // Trigger initial extrude length selection (notifies bind_style observers)
     handle_extrude_length_select(extrude_length_);
-
-    setup_temp_graph();
-    setup_portrait_graph_fit();
-}
-
-void FilamentPanel::setup_portrait_graph_fit() {
-    lv_obj_t* column = lv_obj_find_by_name(panel_, "portrait_column");
-    if (!column || column == portrait_column_wired_)
-        return;
-    portrait_column_wired_ = column;
-    lv_obj_add_event_cb(column, on_portrait_column_layout, LV_EVENT_LAYOUT_CHANGED, this);
-}
-
-void FilamentPanel::on_portrait_column_layout(lv_event_t* e) {
-    auto* self = static_cast<FilamentPanel*>(lv_event_get_user_data(e));
-    self->fit_portrait_graph(static_cast<lv_obj_t*>(lv_event_get_current_target(e)));
-}
-
-void FilamentPanel::fit_portrait_graph(lv_obj_t* column) {
-    if (!temp_graph_card_ || lv_obj_get_parent(temp_graph_card_) != column)
-        return;
-
-    const int32_t gap = lv_obj_get_style_pad_row(column, LV_PART_MAIN);
-    int32_t used = 0;
-    const uint32_t count = lv_obj_get_child_count(column);
-    for (uint32_t i = 0; i < count; i++) {
-        lv_obj_t* child = lv_obj_get_child(column, static_cast<int32_t>(i));
-        if (child == temp_graph_card_ || lv_obj_has_flag(child, LV_OBJ_FLAG_HIDDEN))
-            continue;
-        // Each visible sibling brings its own height plus one gap to the graph's side.
-        used += lv_obj_get_height(child) + gap;
-    }
-    const int32_t remainder = lv_obj_get_content_height(column) - used;
-    const bool fits = remainder >= kPortraitGraphMinHeight;
-    // Toggle only on change: the spacer state touches nothing outside the
-    // card, so applying it cannot re-fire this callback in a loop.
-    if (fits != portrait_graph_spacer_)
-        return;
-    set_portrait_graph_spacer(!fits);
-    spdlog::debug("[{}] Portrait graph {} (remainder {}px)", get_name(),
-                  fits ? "shown" : "replaced by spacer", remainder);
-}
-
-void FilamentPanel::set_portrait_graph_spacer(bool spacer) {
-    portrait_graph_spacer_ = spacer;
-    // The card keeps its flex_grow slot either way — the XML bindings on the
-    // card, its container and the strip button swap only what it draws and
-    // accepts, so the column's other rows never move.
-    lv_subject_set_int(&graph_spacer_subject_, spacer ? 1 : 0);
-}
-
-void FilamentPanel::setup_temp_graph() {
-    // Setup combined temperature graph if TemperatureService is available.
-    // Guarded on the container so an orientation flip rebinds once per tree,
-    // never twice into the same one.
-    lv_obj_t* graph_container = lv_obj_find_by_name(panel_, "temp_graph_container");
-    if (!graph_container || graph_container == temp_graph_container_wired_)
-        return;
-    temp_graph_container_wired_ = graph_container;
-
-    if (temp_control_panel_) {
-        temp_control_panel_->setup_mini_combined_graph(graph_container);
-        spdlog::debug("[{}] Temperature graph initialized", get_name());
-    }
-
-    // Click-to-open overlay: the CLICKABLE flag itself comes from the XML
-    // (bind_flag_if_eq on filament_graph_spacer); only the handler is wired
-    // here, once per tree.
-    if (temp_graph_card_) {
-        lv_obj_add_event_cb(
-            temp_graph_card_,
-            [](lv_event_t* e) {
-                auto* self = static_cast<FilamentPanel*>(lv_event_get_user_data(e));
-                if (self) {
-                    self->open_temp_graph_overlay();
-                }
-            },
-            LV_EVENT_CLICKED, this);
-    }
-}
-
-void FilamentPanel::open_temp_graph_overlay() {
-    get_global_temp_graph_overlay().open(TempGraphOverlay::Mode::GraphOnly, parent_screen_);
 }
 
 void FilamentPanel::setup_orientation_rewire_observer() {
@@ -932,32 +833,300 @@ void FilamentPanel::update_nozzle_label() {
     }
 }
 
-void FilamentPanel::update_tool_noun() {
-    auto noun = helix::ui::noun_text(helix::ui::active_tool_noun());
-    std::snprintf(tool_noun_buf_, sizeof(tool_noun_buf_), "%s", noun.c_str());
-    if (subjects_initialized_) {
-        lv_subject_copy_string(&tool_noun_subject_, tool_noun_buf_);
+// ============================================================================
+// TOOL SELECTION
+// ============================================================================
+
+int FilamentPanel::selected_tool_index() const {
+    const int selected = lv_subject_get_int(const_cast<lv_subject_t*>(&selected_tool_subject_));
+    // -1 is a real answer (every head docked); anything past the end is stale.
+    if (selected < -1 || selected >= helix::ToolState::instance().tool_count()) {
+        return -1;
+    }
+    return selected;
+}
+
+void FilamentPanel::seed_selected_tool(bool force) {
+    if (!are_subjects_initialized()) {
+        return;
+    }
+    auto& ts = helix::ToolState::instance();
+    // An open tool overlay keeps its tool across active-tool and topology
+    // updates, unless that tool no longer exists.
+    if (tool_dialog_.is_open() && !force && selected_tool_index() >= 0) {
+        return;
+    }
+    if (tool_dialog_.is_open() && selected_tool_index() < 0) {
+        tool_dialog_.close();
+    }
+    const int active = ts.active_tool_index();
+    const int seeded = (active >= 0 && active < ts.tool_count()) ? active : -1;
+    lv_subject_set_int(&selected_tool_subject_, seeded);
+    spdlog::debug("[{}] Selection seeded to tool {} of {}", get_name(), seeded, ts.tool_count());
+}
+
+void FilamentPanel::handle_selected_tool_changed() {
+    if (!are_subjects_initialized()) {
+        return;
+    }
+    const int selected = selected_tool_index();
+    const bool has_tool = selected >= 0 || helix::ToolState::instance().tool_count() == 0;
+    lv_subject_set_int(&has_tool_subject_, has_tool ? 1 : 0);
+    rebind_nozzle_observers();
+    update_nozzle_label();
+    update_tool_is_active();
+    update_heat_state();
+    if (panel_) {
+        update_left_card_temps();
+        update_filament_op_buttons();
     }
 }
 
-void FilamentPanel::sync_tool_dropdown_text() {
-    // The closed dropdown shows the G-code name ("T0"), not the full option
-    // string the open list carries; every selection change routes through here
-    // so the two can never disagree.
-    if (!extruder_dropdown_)
+void FilamentPanel::update_tool_is_active() {
+    const int selected = selected_tool_index();
+    const int active = helix::ToolState::instance().active_tool_index();
+    // Extrude/Retract send a bare G1 E, which Klipper applies to the mounted
+    // extruder, so they are honest only while the two agree. -1 (all docked)
+    // already hides the controls, so it reads as agreement.
+    const bool agrees = selected < 0 || selected == active;
+    lv_subject_set_int(&tool_is_active_subject_, agrees ? 1 : 0);
+}
+
+void FilamentPanel::update_heat_state() {
+    if (!are_subjects_initialized()) {
         return;
-    auto& ts = helix::ToolState::instance();
-    const auto& tools = ts.tools();
-    const int selected = static_cast<int>(lv_dropdown_get_selected(extruder_dropdown_));
-    std::string label;
-    if (lv_subject_get_int(ts.get_active_tool_subject()) < 0) {
-        // A tool changer with its carriage empty: no tool is selected, whatever
-        // the list last pointed at.
-        label = lv_tr("None");
-    } else if (selected >= 0 && selected < static_cast<int>(tools.size())) {
-        label = helix::ui::tool_label(tools[selected].index);
     }
-    lv_dropdown_set_text(extruder_dropdown_, label.c_str());
+    int state = 0;
+    const bool has_tool =
+        selected_tool_index() >= 0 || helix::ToolState::instance().tool_count() == 0;
+    if (has_tool && nozzle_target_ > 0) {
+        state = nozzle_current_ >= nozzle_target_ - kHeatAtTempToleranceC ? 2 : 1;
+    }
+    lv_subject_set_int(&heat_state_subject_, state);
+}
+
+void FilamentPanel::rebind_nozzle_observers() {
+    auto& ts = helix::ToolState::instance();
+    const int selected = selected_tool_index();
+
+    std::string heater;
+    if (selected >= 0 && selected < static_cast<int>(ts.tools().size())) {
+        heater = ts.tools()[static_cast<size_t>(selected)].effective_heater();
+    }
+    // Before discovery publishes the tool list there is only "the nozzle":
+    // follow the active extruder, as every single-tool reading does.
+    const bool no_tool_list = ts.tool_count() == 0;
+    if (heater == bound_nozzle_heater_ &&
+        (nozzle_temp_observer_ || (heater.empty() && !no_tool_list))) {
+        return;
+    }
+    bound_nozzle_heater_ = heater;
+
+    if (heater.empty() && no_tool_list) {
+        auto& temps = printer_state_.temperature_state();
+        nozzle_temp_observer_ = observe<int>(
+            temps.get_active_extruder_temp_subject(), this,
+            [](FilamentPanel* self, int raw) {
+                self->nozzle_current_ = deci_to_degrees(raw);
+                self->defer_temps_update();
+            },
+            printer_state_.get_subjects_lifetime(), helix::ui::Dispatch::Immediate);
+        nozzle_target_observer_ = observe<int>(
+            temps.get_active_extruder_target_subject(), this,
+            [](FilamentPanel* self, int raw) {
+                self->nozzle_target_ = deci_to_degrees(raw);
+                self->defer_temps_update();
+            },
+            printer_state_.get_subjects_lifetime(), helix::ui::Dispatch::Immediate);
+        return;
+    }
+
+    if (heater.empty()) {
+        // Every head docked: report nothing rather than the last tool's reading.
+        nozzle_temp_observer_.reset();
+        nozzle_target_observer_.reset();
+        nozzle_current_ = 0;
+        nozzle_target_ = 0;
+        defer_temps_update();
+        return;
+    }
+
+    auto& temps = printer_state_.temperature_state();
+    nozzle_temp_observer_ = observe<int>(
+        temps.get_extruder_temp_subject(heater, nozzle_temp_lifetime_), this,
+        [](FilamentPanel* self, int raw) {
+            self->nozzle_current_ = deci_to_degrees(raw);
+            self->defer_temps_update();
+        },
+        nozzle_temp_lifetime_, helix::ui::Dispatch::Immediate);
+    nozzle_target_observer_ = observe<int>(
+        temps.get_extruder_target_subject(heater, nozzle_target_lifetime_), this,
+        [](FilamentPanel* self, int raw) {
+            self->nozzle_target_ = deci_to_degrees(raw);
+            self->defer_temps_update();
+        },
+        nozzle_target_lifetime_, helix::ui::Dispatch::Immediate);
+
+    // The graph follows the same tool as the reading it sits under.
+    if (temp_control_panel_) {
+        temp_control_panel_->switch_active_extruder(heater);
+    }
+    spdlog::debug("[{}] Nozzle reading follows {} (tool {})", get_name(), heater, selected);
+}
+
+// ============================================================================
+// TOOL AND HEATER OVERLAYS
+// ============================================================================
+
+void FilamentPanel::open_tool_dialog(int tool) {
+    const auto& tools = helix::ToolState::instance().tools();
+    if (tool < 0 || tool >= static_cast<int>(tools.size())) {
+        return;
+    }
+    lv_subject_set_int(&selected_tool_subject_, tool);
+    handle_selected_tool_changed();
+    show_temperature_sheet(helix::HeaterType::Nozzle, tool, /*open_dialog=*/false);
+    tool_dialog_.open(parent_screen_, std::string(lv_tr("Filament")) + " · " +
+                                          tools[static_cast<size_t>(tool)].name);
+    update_all_temps();
+}
+
+void FilamentPanel::on_tool_actions(lv_event_t* e) {
+    auto* anchor = static_cast<lv_obj_t*>(lv_event_get_current_target(e));
+    lv_obj_t* card = anchor;
+    while (card && !helix::ui::ui_tool_chip_is_valid(card)) {
+        card = lv_obj_get_parent(card);
+    }
+    if (!card) {
+        return;
+    }
+
+    auto& self = get_global_filament_panel();
+    const int tool = helix::ui::ui_tool_chip_get_index(card);
+    const bool is_active = tool == helix::ToolState::instance().active_tool_index();
+    lv_subject_set_int(&self.tool_menu_is_active_subject_, is_active ? 1 : 0);
+    self.tool_action_menu_.set_action_callback([panel = &self](int action, int tool_index) {
+        switch (action) {
+        case helix::ui::ToolActionMenu::Pick: {
+            helix::ui::ToolChangeHooks hooks;
+            hooks.owner_token = panel->object_lifetime_.token();
+            hooks.resolve_api = [panel]() { return panel->api_; };
+            helix::ui::offer_tool_change(panel->printer_state_, tool_index, std::move(hooks));
+            break;
+        }
+        case helix::ui::ToolActionMenu::Dock:
+            helix::ui::request_tool_park(panel->printer_state_);
+            break;
+        case helix::ui::ToolActionMenu::Preheat:
+            panel->open_tool_dialog(tool_index);
+            break;
+        default:
+            break;
+        }
+    });
+    lv_obj_t* menu_anchor = helix::ui::find_optional(card, "tool_actions");
+    self.tool_action_menu_.show_for_tool(self.parent_screen_, tool,
+                                         menu_anchor ? menu_anchor : card);
+}
+
+void FilamentPanel::show_temperature_sheet(helix::HeaterType type, int tool, bool open_dialog) {
+    auto* controller = get_temperature_controller();
+    if (!controller) {
+        return;
+    }
+    sheet_type_ = type;
+    const int fallback_max = type == helix::HeaterType::Nozzle ? nozzle_max_temp_
+                             : type == helix::HeaterType::Bed  ? bed_max_temp_
+                                                               : chamber_max_temp_;
+    sheet_max_ = static_cast<int>(keypad_max_for(type, fallback_max));
+    std::string title;
+    if (type == helix::HeaterType::Nozzle) {
+        const auto& tools = helix::ToolState::instance().tools();
+        if (tool < 0 || tool >= static_cast<int>(tools.size())) {
+            return;
+        }
+        const auto& info = tools[static_cast<size_t>(tool)];
+        sheet_heater_ = info.effective_heater();
+        lv_subject_t* target =
+            printer_state_.temperature_state().get_extruder_target_subject(sheet_heater_);
+        sheet_value_ = target ? deci_to_degrees(lv_subject_get_int(target)) : 0;
+        title = std::string(lv_tr("Nozzle")) + " " + info.name;
+    } else {
+        sheet_heater_ = controller->resolved_name(type);
+        sheet_value_ =
+            type == helix::HeaterType::Bed ? bed_target_ : deci_to_degrees(chamber_target_);
+        title = lv_tr(type == helix::HeaterType::Bed ? "Bed" : "Chamber");
+    }
+    if (sheet_heater_.empty()) {
+        return;
+    }
+    lv_subject_set_int(&sheet_kind_subject_, type == helix::HeaterType::Nozzle ? 0
+                                             : type == helix::HeaterType::Bed  ? 1
+                                                                               : 2);
+    update_temperature_sheet();
+    if (open_dialog) {
+        temperature_sheet_.open(parent_screen_, title);
+    }
+}
+
+void FilamentPanel::update_temperature_sheet() {
+    sheet_value_ = std::clamp(sheet_value_, 0, std::max(sheet_max_, 0));
+    std::snprintf(sheet_value_buf_, sizeof(sheet_value_buf_), "%d°", sheet_value_);
+    lv_subject_copy_string(&sheet_value_subject_, sheet_value_buf_);
+}
+
+void FilamentPanel::on_temperature_sheet_action(lv_event_t* e) {
+    auto& self = get_global_filament_panel();
+    auto* obj = static_cast<lv_obj_t*>(lv_event_get_current_target(e));
+    const char* widget_name = obj ? lv_obj_get_name(obj) : nullptr;
+    if (!widget_name) {
+        return;
+    }
+    const std::string name = widget_name;
+    if (name == "sheet_minus" || name == "sheet_plus") {
+        self.sheet_value_ += name == "sheet_plus" ? 5 : -5;
+        self.update_temperature_sheet();
+    } else if (name == "btn_primary" || name == "sheet_off") {
+        if (name == "sheet_off") {
+            self.sheet_value_ = 0;
+            self.update_temperature_sheet();
+        }
+        const auto value = static_cast<float>(self.sheet_value_);
+        switch (self.sheet_type_) {
+        case helix::HeaterType::Nozzle:
+            self.handle_custom_nozzle_confirmed(value);
+            break;
+        case helix::HeaterType::Bed:
+            self.handle_custom_bed_confirmed(value);
+            break;
+        default:
+            self.handle_custom_chamber_confirmed(value);
+            break;
+        }
+        // The heater overlay is done once its target is sent; the tool overlay
+        // stays open for the filament moves that follow the heat-up.
+        if (self.sheet_type_ != helix::HeaterType::Nozzle) {
+            self.temperature_sheet_.close();
+        }
+    } else if (name.rfind("sheet_preset_", 0) == 0) {
+        const int slot = name.back() - '0';
+        if (slot < 0 || slot >= helix::presets::kPresetCount) {
+            return;
+        }
+        if (self.sheet_type_ == helix::HeaterType::Chamber) {
+            // Off / Warm / ASA-ABS / Max, as the chamber overlay labels them.
+            static constexpr int kChamberPresets[] = {0, 40, 50, 60};
+            self.sheet_value_ = kChamberPresets[slot];
+        } else {
+            const auto temps = helix::presets::slot_temps(slot);
+            if (!temps) {
+                return;
+            }
+            self.sheet_value_ =
+                self.sheet_type_ == helix::HeaterType::Nozzle ? temps->nozzle : temps->bed;
+        }
+        self.update_temperature_sheet();
+    }
 }
 
 void FilamentPanel::defer_temps_update() {
@@ -972,6 +1141,7 @@ void FilamentPanel::update_all_temps() {
 
     // Always update current-temp-dependent displays
     update_left_card_temps();
+    update_heat_state();
     update_temp_display();
     update_warning_text();
     update_safety_state();
@@ -987,8 +1157,6 @@ void FilamentPanel::update_all_temps() {
         prev_bed_target_ = bed_target_;
         update_material_temp_display();
         check_and_auto_select_preset();
-        lv_subject_set_int(&nozzle_heating_subject_,
-                           (nozzle_target_ > 0 || bed_target_ > 0) ? 1 : 0);
 
         // Cancel pending cooldown if user manually changed heater target
         if (nozzle_target_ != 0) {
@@ -1080,10 +1248,12 @@ void FilamentPanel::reset_presets_to_defaults() {
 }
 
 bool FilamentPanel::handle_preset_longpress(int slot) {
-    if (slot < 0 || slot >= kPresetCount || !preset_buttons_[slot]) {
+    if (slot < 0 || slot >= kPresetCount) {
         return false;
     }
-    lv_obj_t* screen = lv_obj_get_screen(preset_buttons_[slot]);
+    // The presets the user holds sit in the tool overlay, on the active screen.
+    lv_obj_t* screen = preset_buttons_[slot] ? lv_obj_get_screen(preset_buttons_[slot])
+                                             : lv_display_get_screen_active(nullptr);
     // Reset-to-defaults affordance is preset-editing-only — gated purely on whether
     // this callback is set before show() (matches the retired MaterialPickerMenu's
     // reset_callback_ gate). The AMS slot-assignment picker never calls this, so its
@@ -1130,67 +1300,15 @@ float FilamentPanel::keypad_max_for(helix::HeaterType type, int fallback_deg) {
                                  static_cast<float>(fallback_deg));
 }
 
-void FilamentPanel::handle_nozzle_temp_tap() {
-    spdlog::debug("[{}] Opening custom nozzle temperature keypad", get_name());
-
-    const std::string title =
-        helix::ui::temperature::heater_keypad_title(helix::HeaterType::Nozzle);
-    ui_keypad_config_t config = {
-        .initial_value = static_cast<float>(nozzle_target_ > 0 ? nozzle_target_ : 200),
-        .min_value = 0.0f,
-        .max_value = keypad_max_for(helix::HeaterType::Nozzle, nozzle_max_temp_),
-        .title_label = title.c_str(),
-        .unit_label = "°C",
-        .allow_decimal = false,
-        .allow_negative = false,
-        .callback = custom_nozzle_keypad_cb,
-        .user_data = this};
-
-    ui_keypad_show(&config);
-}
-
 void FilamentPanel::handle_bed_temp_tap() {
-    spdlog::debug("[{}] Opening custom bed temperature keypad", get_name());
-
-    const std::string title = helix::ui::temperature::heater_keypad_title(helix::HeaterType::Bed);
-    ui_keypad_config_t config = {.initial_value =
-                                     static_cast<float>(bed_target_ > 0 ? bed_target_ : 60),
-                                 .min_value = 0.0f,
-                                 .max_value = keypad_max_for(helix::HeaterType::Bed, bed_max_temp_),
-                                 .title_label = title.c_str(),
-                                 .unit_label = "°C",
-                                 .allow_decimal = false,
-                                 .allow_negative = false,
-                                 .callback = custom_bed_keypad_cb,
-                                 .user_data = this};
-
-    ui_keypad_show(&config);
+    show_temperature_sheet(helix::HeaterType::Bed);
 }
 
 void FilamentPanel::handle_chamber_temp_tap() {
-    spdlog::debug("[{}] Opening custom chamber temperature keypad", get_name());
-
-    const std::string title =
-        helix::ui::temperature::heater_keypad_title(helix::HeaterType::Chamber);
-    ui_keypad_config_t config = {
-        .initial_value =
-            static_cast<float>(chamber_target_ > 0 ? deci_to_degrees(chamber_target_) : 50),
-        .min_value = 0.0f,
-        .max_value = keypad_max_for(helix::HeaterType::Chamber, chamber_max_temp_),
-        .title_label = title.c_str(),
-        .unit_label = "°C",
-        .allow_decimal = false,
-        .allow_negative = false,
-        .callback =
-            [](float value, void* user_data) {
-                auto* self = static_cast<FilamentPanel*>(user_data);
-                if (self) {
-                    self->handle_custom_chamber_confirmed(value);
-                }
-            },
-        .user_data = this};
-
-    ui_keypad_show(&config);
+    // A chamber with only a sensor has nothing to set.
+    if (printer_state_.get_discovery().has_chamber_heater()) {
+        show_temperature_sheet(helix::HeaterType::Chamber);
+    }
 }
 
 void FilamentPanel::handle_custom_chamber_confirmed(float value) {
@@ -1216,22 +1334,39 @@ void FilamentPanel::send_nozzle_target() {
     }
     // nozzle_target_ already shows the request. A refused or failed send must
     // not leave it there: the panel would claim a target the printer never got.
-    c->set_target(helix::HeaterType::Nozzle, static_cast<double>(nozzle_target_),
-                  {.toast = true,
-                   .on_success =
-                       [target = nozzle_target_]() {
-                           NOTIFY_SUCCESS(lv_tr("Nozzle target set to {}°C"), target);
-                       },
-                   .on_error =
-                       [this](const MoonrakerError&) {
-                           object_lifetime_.defer("FilamentPanel::nozzle_target_refused",
-                                                  [this]() { show_printer_nozzle_target(); });
-                       }});
+    helix::SendOptions opts{.toast = true,
+                            .on_success =
+                                [target = nozzle_target_]() {
+                                    NOTIFY_SUCCESS(lv_tr("Nozzle target set to {}°C"), target);
+                                },
+                            .on_error =
+                                [this](const MoonrakerError&) {
+                                    object_lifetime_.defer(
+                                        "FilamentPanel::nozzle_target_refused",
+                                        [this]() { show_printer_nozzle_target(); });
+                                }};
+    // HeaterType::Nozzle resolves to the ACTIVE extruder; this panel's target
+    // belongs to the tool the user selected.
+    if (!bound_nozzle_heater_.empty()) {
+        c->set_target(bound_nozzle_heater_, static_cast<double>(nozzle_target_), std::move(opts));
+        return;
+    }
+    if (helix::ToolState::instance().is_multi_tool()) {
+        spdlog::warn("[{}] Nozzle target {}C dropped: no heater resolved for the selected tool",
+                     get_name(), nozzle_target_);
+        show_printer_nozzle_target();
+        return;
+    }
+    c->set_target(helix::HeaterType::Nozzle, static_cast<double>(nozzle_target_), std::move(opts));
 }
 
 void FilamentPanel::show_printer_nozzle_target() {
-    nozzle_target_ = helix::ui::temperature::deci_to_degrees(lv_subject_get_int(
-        printer_state_.temperature_state().get_active_extruder_target_subject()));
+    lv_subject_t* target =
+        bound_nozzle_heater_.empty()
+            ? printer_state_.temperature_state().get_active_extruder_target_subject()
+            : printer_state_.temperature_state().get_extruder_target_subject(bound_nozzle_heater_);
+    nozzle_target_ =
+        target ? helix::ui::temperature::deci_to_degrees(lv_subject_get_int(target)) : 0;
     update_temp_display();
     update_material_temp_display();
     update_status();
@@ -1284,9 +1419,9 @@ void FilamentPanel::update_material_temp_display() {
 
 void FilamentPanel::update_chamber_temp_display() {
     // chamber_current_ is already in degrees (observer converts), chamber_target_ is decidegrees
-    std::snprintf(chamber_current_buf_, sizeof(chamber_current_buf_), "%d°C", chamber_current_);
+    std::snprintf(chamber_current_buf_, sizeof(chamber_current_buf_), "%d°", chamber_current_);
     format_target_or_off(deci_to_degrees(chamber_target_), chamber_target_buf_,
-                         sizeof(chamber_target_buf_));
+                         sizeof(chamber_target_buf_), true);
     lv_subject_copy_string(&chamber_current_subject_, chamber_current_buf_);
     lv_subject_copy_string(&chamber_target_subject_, chamber_target_buf_);
 
@@ -1299,15 +1434,27 @@ void FilamentPanel::update_chamber_temp_display() {
 }
 
 void FilamentPanel::update_left_card_temps() {
-    // Update current temps
-    std::snprintf(nozzle_current_buf_, sizeof(nozzle_current_buf_), "%d°C", nozzle_current_);
-    std::snprintf(bed_current_buf_, sizeof(bed_current_buf_), "%d°C", bed_current_);
+    // The nozzle reading belongs to the selected tool; with every head docked
+    // there is no nozzle for it to be about. Bed and chamber sit in compact
+    // heater cards, so they drop the unit.
+    const bool has_tool =
+        selected_tool_index() >= 0 || helix::ToolState::instance().tool_count() == 0;
+    if (has_tool) {
+        std::snprintf(nozzle_current_buf_, sizeof(nozzle_current_buf_), "%d°C", nozzle_current_);
+    } else {
+        std::snprintf(nozzle_current_buf_, sizeof(nozzle_current_buf_), "—");
+    }
+    std::snprintf(bed_current_buf_, sizeof(bed_current_buf_), "%d°", bed_current_);
     lv_subject_copy_string(&nozzle_current_subject_, nozzle_current_buf_);
     lv_subject_copy_string(&bed_current_subject_, bed_current_buf_);
 
     // Update target temps using centralized formatting with em dash for heater-off state
-    format_target_or_off(nozzle_target_, nozzle_target_buf_, sizeof(nozzle_target_buf_));
-    format_target_or_off(bed_target_, bed_target_buf_, sizeof(bed_target_buf_));
+    if (has_tool) {
+        format_target_or_off(nozzle_target_, nozzle_target_buf_, sizeof(nozzle_target_buf_));
+    } else {
+        std::snprintf(nozzle_target_buf_, sizeof(nozzle_target_buf_), "%s", lv_tr("no tool"));
+    }
+    format_target_or_off(bed_target_, bed_target_buf_, sizeof(bed_target_buf_), true);
     lv_subject_copy_string(&nozzle_target_subject_, nozzle_target_buf_);
     lv_subject_copy_string(&bed_target_subject_, bed_target_buf_);
 
@@ -1829,81 +1976,25 @@ void FilamentPanel::execute_retract() {
 // EXTRUDER DROPDOWN
 // ============================================================================
 
-// Left-column sizing: graph always grows to fill, spool card hugs its
-// content. Works for every breakpoint and every AMS mode — previous
-// "graph fixed per-breakpoint, spool fills" arrangement truncated the
-// AMS card at MEDIUM/SMALL when the fixed graph height ate too much.
-void FilamentPanel::apply_left_column_sizing(bool /*external_spool_mode*/) {
-    if (!temp_graph_card_ || !spool_card_)
-        return;
-
-    lv_obj_set_height(temp_graph_card_, 0);
-    lv_obj_set_flex_grow(temp_graph_card_, 1);
-    lv_obj_set_height(spool_card_, LV_SIZE_CONTENT);
-    lv_obj_set_flex_grow(spool_card_, 0);
-}
-
 void FilamentPanel::update_multi_filament_card_visibility() {
-    if (!spool_card_)
+    if (!are_subjects_initialized()) {
         return;
-
-    bool has_ams = (lv_subject_get_int(AmsState::instance().get_ams_type_subject()) != 0);
-    bool multi_tool = helix::ToolState::instance().is_multi_tool();
-
-    // Card is ALWAYS visible
-    lv_obj_remove_flag(spool_card_, LV_OBJ_FLAG_HIDDEN);
-
-    // AMS manage row visible when AMS or multi-tool
-    if (ams_manage_row_) {
-        if (has_ams || multi_tool) {
-            lv_obj_remove_flag(ams_manage_row_, LV_OBJ_FLAG_HIDDEN);
-        } else {
-            lv_obj_add_flag(ams_manage_row_, LV_OBJ_FLAG_HIDDEN);
-        }
     }
+    const bool has_ams = lv_subject_get_int(AmsState::instance().get_ams_type_subject()) != 0;
+    const bool multi_tool = helix::ToolState::instance().is_multi_tool();
 
-    bool external_spool_mode = !has_ams && !multi_tool;
+    // The tool cards carry every tool's material, so the spool card is only the
+    // external-spool presentation for a printer with nothing else to show.
+    const bool external_spool_mode = !has_ams && !multi_tool;
+    lv_subject_set_int(&external_spool_mode_subject_, external_spool_mode ? 1 : 0);
 
-    // External spool row visible when no AMS and no multi-tool
-    if (external_spool_row_) {
-        if (external_spool_mode) {
-            lv_obj_remove_flag(external_spool_row_, LV_OBJ_FLAG_HIDDEN);
-        } else {
-            lv_obj_add_flag(external_spool_row_, LV_OBJ_FLAG_HIDDEN);
-        }
-    }
-
-    // Header row (icon + title) hidden in external spool mode, and in
-    // portrait where the card is a bottom strip that cannot afford the title
-    // line (320x480 leaves it no room above the AMS row).
-    lv_subject_t* portrait_subject = lv_xml_get_subject(nullptr, "ui_is_portrait");
-    const bool portrait = portrait_subject && lv_subject_get_int(portrait_subject) != 0;
-    if (spool_card_header_row_) {
-        lv_obj_set_flag(spool_card_header_row_, LV_OBJ_FLAG_HIDDEN,
-                        external_spool_mode || portrait);
-    }
-
-    // Center the external spool row within the card when in external spool mode
-    if (external_spool_mode) {
-        lv_obj_set_style_flex_main_place(spool_card_, LV_FLEX_ALIGN_CENTER, 0);
-        lv_obj_set_style_flex_cross_place(spool_card_, LV_FLEX_ALIGN_CENTER, 0);
-    } else {
-        lv_obj_set_style_flex_main_place(spool_card_, LV_FLEX_ALIGN_START, 0);
-        lv_obj_set_style_flex_cross_place(spool_card_, LV_FLEX_ALIGN_START, 0);
-    }
-
-    // Swap which card is the flex filler. Without AMS at MICRO/TINY the spool
-    // card has almost no content, so hand the freed space to the temp graph.
-    apply_left_column_sizing(external_spool_mode);
-
-    // Update card title dynamically (for AMS/multi-tool modes)
     const char* title = external_spool_mode ? lv_tr("External Spool") : lv_tr("Multi-Filament");
     std::strncpy(card_title_buf_, title, sizeof(card_title_buf_) - 1);
     card_title_buf_[sizeof(card_title_buf_) - 1] = '\0';
     lv_subject_copy_string(&card_title_subject_, card_title_buf_);
 
-    spdlog::debug("[{}] Multi-filament card: ams={}, multi_tool={}, title={}", get_name(), has_ams,
-                  multi_tool, title);
+    spdlog::debug("[{}] Spool card: ams={}, multi_tool={}, external={}", get_name(), has_ams,
+                  multi_tool, external_spool_mode);
 }
 
 void FilamentPanel::setup_external_spool_display() {
@@ -2023,52 +2114,6 @@ void FilamentPanel::show_external_spool_edit_modal() {
         });
 }
 
-void FilamentPanel::populate_extruder_dropdown() {
-    if (!extruder_dropdown_)
-        return;
-
-    auto& ts = helix::ToolState::instance();
-
-    // The manage row holds one control or the other, and the tool count alone
-    // decides which. Manage navigates to the AMS panel, so it is the single-tool
-    // affordance. Every multi-tool printer gets the selector instead: the options
-    // come from ToolState, and handle_extruder_changed() issues a gcode Tn when no
-    // AMS backend claims the tool, so the selector works without one.
-    // update_multi_filament_card_visibility() hides the whole row when the printer
-    // has neither an AMS nor a second tool.
-    const bool multi_tool = ts.is_multi_tool();
-    if (extruder_selector_group_)
-        lv_obj_set_flag(extruder_selector_group_, LV_OBJ_FLAG_HIDDEN, !multi_tool);
-    if (btn_manage_slots_)
-        lv_obj_set_flag(btn_manage_slots_, LV_OBJ_FLAG_HIDDEN, multi_tool);
-
-    if (!multi_tool)
-        return;
-
-    // Build options string ("Tool 1 (T0)\nTool 2 (T1)\n..."). The open list
-    // sizes itself to its widest option, so it always has room for the full
-    // form; the closed control shows only the G-code name.
-    std::string options;
-    for (const auto& tool : ts.tools()) {
-        if (!options.empty())
-            options += '\n';
-        options +=
-            helix::ui::active_tool_label(tool.name, tool.index, helix::ui::ToolLabelForm::Full);
-    }
-    lv_dropdown_set_options(extruder_dropdown_, options.c_str());
-
-    // Sync selection to active tool
-    int active = ts.active_tool_index();
-    if (active >= 0 && active < ts.tool_count()) {
-        lv_dropdown_set_selected(extruder_dropdown_, static_cast<uint32_t>(active));
-    }
-    update_tool_noun();
-    sync_tool_dropdown_text();
-
-    spdlog::debug("[{}] Extruder dropdown populated: {} tools, active=T{}", get_name(),
-                  ts.tool_count(), active);
-}
-
 int FilamentPanel::selected_op_slot() const {
     // Map the selected tool (dropdown index == tool index) to a global slot.
     // resolve_op_button_slot() prefers an explicit tool→slot map, then falls
@@ -2080,9 +2125,9 @@ int FilamentPanel::selected_op_slot() const {
         return -1;
     }
     AmsSystemInfo sys = backend->get_system_info();
-    int selected_tool = helix::ToolState::instance().active_tool_index();
-    if (extruder_dropdown_) {
-        selected_tool = static_cast<int>(lv_dropdown_get_selected(extruder_dropdown_));
+    int selected_tool = selected_tool_index();
+    if (selected_tool < 0) {
+        selected_tool = helix::ToolState::instance().active_tool_index();
     }
     return helix::ui::resolve_op_button_slot(
         sys, selected_tool, helix::ToolState::instance().tool_count(),
@@ -2185,74 +2230,6 @@ void FilamentPanel::update_filament_op_buttons() {
                   backend->filament_ops_self_home(), gating.load_disabled, gating.unload_disabled);
 }
 
-void FilamentPanel::handle_extruder_changed() {
-    if (!extruder_dropdown_)
-        return;
-
-    int selected = static_cast<int>(lv_dropdown_get_selected(extruder_dropdown_));
-    auto& ts = helix::ToolState::instance();
-    sync_tool_dropdown_text();
-
-    // Re-evaluate button gating for the newly-selected tool immediately, even if
-    // it's already the active tool (no tool change issued below).
-    update_filament_op_buttons();
-
-    if (selected == ts.active_tool_index())
-        return;
-
-    if (selected < 0 || selected >= static_cast<int>(ts.tools().size())) {
-        spdlog::warn("[{}] Invalid extruder index {}", get_name(), selected);
-        return;
-    }
-
-    // Divergent behavior by topology: on a shared-extruder AMS (AFC BoxTurtle =
-    // HUB, AD5X IFS = LINEAR), selecting a tool in the dropdown must NOT trigger a
-    // physical filament swap — that's a multi-minute cut/unload/load at the single
-    // toolhead. The dropdown is selection-only; the explicit Load button performs
-    // the swap (execute_load acts on selected_op_slot()). Only a true PARALLEL
-    // toolchanger (each tool is its own toolhead) changes tool on select. With no
-    // backend (plain multi-extruder / external spool) keep the gcode Tn fallback.
-    AmsBackend* backend = AmsState::instance().get_backend();
-    if (backend && backend->get_topology() != PathTopology::PARALLEL) {
-        spdlog::info("[{}] Tool T{} selected (AMS: selection only; Load performs the swap)",
-                     get_name(), selected);
-        return;
-    }
-
-    spdlog::info("[{}] User selected tool T{}", get_name(), selected);
-
-    helix::ui::ToolChangeHooks hooks;
-    const auto& tool = ts.tools()[static_cast<size_t>(selected)];
-    // on_success means the change was accepted, not that it finished: a swap
-    // can still fail, and that failure is reported on its own.
-    hooks.on_success = [label = helix::ui::active_tool_label(tool.name, tool.index,
-                                                             helix::ui::ToolLabelForm::Full)]() {
-        NOTIFY_INFO(lv_tr("Switching to {}"), label);
-    };
-    hooks.on_failed = object_lifetime_.bg_cb("FilamentPanel::tool_change_err",
-                                             [this]() { revert_extruder_dropdown(); });
-    // A refused, ignored or cancelled change leaves the dropdown naming a tool
-    // that is not mounted.
-    hooks.on_declined = [this]() { revert_extruder_dropdown(); };
-    hooks.owner_token = object_lifetime_.token();
-    hooks.resolve_api = [this]() { return api_; };
-    helix::ui::offer_tool_change(printer_state_, selected, std::move(hooks));
-}
-
-void FilamentPanel::revert_extruder_dropdown() {
-    // A confirmation dialog can outlive the widgets it was opened over (a hot
-    // reload rebuilding the panel), and its close is what calls this.
-    if (!extruder_dropdown_ || !lv_is_initialized()) {
-        return;
-    }
-    const int active = helix::ToolState::instance().active_tool_index();
-    if (active >= 0) {
-        lv_dropdown_set_selected(extruder_dropdown_, static_cast<uint32_t>(active));
-    }
-    sync_tool_dropdown_text();
-    update_filament_op_buttons();
-}
-
 void FilamentPanel::handle_spool_preset_button() {
     if (!cached_active_material_.has_value())
         return;
@@ -2341,21 +2318,6 @@ void FilamentPanel::update_spool_preset() {
 
     spdlog::debug("[{}] Spool preset shown: {} ({}°C / {}°C)", get_name(), active.display_name,
                   active.material_info.nozzle_recommended(), active.material_info.bed_temp);
-}
-
-// Temperature tap callbacks (XML event_cb - use global singleton)
-void FilamentPanel::custom_nozzle_keypad_cb(float value, void* user_data) {
-    auto* self = static_cast<FilamentPanel*>(user_data);
-    if (self) {
-        self->handle_custom_nozzle_confirmed(value);
-    }
-}
-
-void FilamentPanel::custom_bed_keypad_cb(float value, void* user_data) {
-    auto* self = static_cast<FilamentPanel*>(user_data);
-    if (self) {
-        self->handle_custom_bed_confirmed(value);
-    }
 }
 
 void FilamentPanel::handle_cooldown() {

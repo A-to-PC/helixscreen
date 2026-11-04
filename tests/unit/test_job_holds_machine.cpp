@@ -349,6 +349,8 @@ constexpr GuardedFile kGuardedFiles[] = {
     {"ui_xml/temp_graph_overlay.xml", 2},
     {"ui_xml/components/tool_switcher_feeder_segment.xml", 1},
     {"ui_xml/components/tool_switcher_park_segment.xml", 1},
+    // Pick and Dock mount and park a head; Preheat only sets a target.
+    {"ui_xml/tool_action_menu.xml", 2},
 };
 
 /// Control-bearing files that command nothing on the printer. A guard appearing
@@ -411,15 +413,14 @@ constexpr const char* kNoMachineControlFiles[] = {
     "ui_xml/components/filament_catalog_picker.xml",
     "ui_xml/components/filament_catalog_row.xml",
     "ui_xml/components/filament_catalog_selector.xml",
+    "ui_xml/components/filament_footer_buttons.xml",
     "ui_xml/components/filament_mapping_tool_row.xml",
-    "ui_xml/components/filament_material_group.xml",
-    "ui_xml/components/filament_operations_group.xml",
     "ui_xml/components/filament_slot_picker.xml",
     "ui_xml/components/filament_slot_picker_choice.xml",
     "ui_xml/components/filament_slot_picker_row.xml",
     "ui_xml/components/filament_source_row.xml",
-    "ui_xml/components/filament_spool_card.xml",
     "ui_xml/components/filament_swatch.xml",
+    "ui_xml/components/heater_summary_card.xml",
     "ui_xml/components/home_action_tile.xml",
     "ui_xml/components/home_next_page_slot.xml",
     "ui_xml/components/home_page_container.xml",
@@ -525,6 +526,8 @@ constexpr const char* kNoMachineControlFiles[] = {
     "ui_xml/filament_mapping_modal.xml",
     "ui_xml/filament_panel.xml",
     "ui_xml/filament_product_edit_modal.xml",
+    "ui_xml/filament_temperature_overlay.xml",
+    "ui_xml/filament_tool_overlay.xml",
     "ui_xml/form_field.xml",
     "ui_xml/hardware_issue_row.xml",
     "ui_xml/hidden_network_modal.xml",
@@ -545,6 +548,7 @@ constexpr const char* kNoMachineControlFiles[] = {
     "ui_xml/led_picker.xml",
     "ui_xml/led_settings_overlay.xml",
     "ui_xml/led_white_tone.xml",
+    "ui_xml/materials_overlay.xml",
     "ui_xml/machine_limits_overlay.xml",
     "ui_xml/macro_buttons_overlay.xml",
     "ui_xml/maintenance_overlay.xml",

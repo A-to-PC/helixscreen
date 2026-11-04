@@ -15,7 +15,7 @@
  *
  * The bug this guards (single-source-of-truth fix): execute_load/execute_unload
  * used to read backend->get_system_info().current_slot and act on THAT, so on a
- * BoxTurtle where lane 4 (slot 3) was loaded to the toolhead but the dropdown
+ * BoxTurtle where lane 4 (slot 3) was loaded to the toolhead but the selection
  * defaulted to T0, Load acted on the already-loaded lane 3 instead of the
  * selected lane 0. Both executors now call the private selected_op_slot() — the
  * same resolution the button gating uses — so the op can never diverge.
@@ -200,17 +200,12 @@ struct OpSlotHarness {
 
         // Flush deferred observer callbacks (active-tool sync, gating recompute).
         fx.process_lvgl(30);
-
-        // Ensure the dropdown carries every tool so a T3 selection is reachable
-        // (setup() already calls this, but the topology publish may have raced).
-        TA::populate_extruder_dropdown(*panel);
     }
 
     void select_tool(int idx) {
-        lv_obj_t* dd = TA::extruder_dropdown(*panel);
-        REQUIRE(dd != nullptr);
-        REQUIRE(lv_dropdown_get_option_count(dd) >= static_cast<uint32_t>(idx + 1));
-        lv_dropdown_set_selected(dd, static_cast<uint32_t>(idx));
+        REQUIRE(helix::ToolState::instance().tool_count() >= idx + 1);
+        TA::select_tool(*panel, idx);
+        REQUIRE(TA::selected_tool(*panel) == idx);
     }
 
     ~OpSlotHarness() {
@@ -329,7 +324,7 @@ TEST_CASE_METHOD(LVGLUITestFixture,
                  "Snapmaker U1 shape: selected tool survives a stuck current_slot",
                  "[filament][op_slot][panel]") {
     // Identity tool->slot map, current_slot stuck at -1 (the original U1 root
-    // cause), dropdown = T3. selected_op_slot() must yield 3 via the identity map,
+    // cause), selected tool = T3. selected_op_slot() must yield 3 via the identity map,
     // and execute_load() must dispatch load_filament(3) — never a bare-default 0.
     AmsSystemInfo u1;
     u1.type = AmsType::SNAPMAKER;
@@ -350,122 +345,28 @@ TEST_CASE_METHOD(LVGLUITestFixture,
 }
 
 // ============================================================================
-// Bug A guard: the dropdown must NOT issue a physical tool change on a
-// shared-extruder AMS (HUB / LINEAR). Selecting a tool is selection-only there;
-// the explicit Load button performs the swap. Only a true PARALLEL toolchanger
-// (each tool = its own toolhead) changes tool on select. active_tool = T0 in
-// identity_topo(), so selecting T1 clears the "already active" early-return and
-// reaches the topology gate.
+// Choosing which tool the panel acts on never moves the machine, on any
+// topology: on a shared-extruder AMS (HUB / LINEAR) a swap is a multi-minute
+// cut/unload/load that only the explicit Load performs, and on a toolchanger
+// (PARALLEL) mounting a head is the tool menu's Pick, which goes through
+// offer_tool_change(). active_tool = T0 in identity_topo(), so selecting
+// another tool is a real change of selection.
 // ============================================================================
 
-TEST_CASE_METHOD(LVGLUITestFixture,
-                 "AFC/BoxTurtle (HUB): dropdown selection issues NO physical tool change",
+TEST_CASE_METHOD(LVGLUITestFixture, "Selecting a tool issues NO physical tool change",
                  "[filament][op_slot][panel]") {
     OpSlotHarness h(*this, boxturtle_sys(), /*loaded_slot=*/3, identity_topo());
-    h.mock->topology_ = PathTopology::HUB;
-    h.select_tool(1); // != active T0
-
-    TA::handle_extruder_changed(*h.panel);
-
-    CHECK(h.mock->change_tool_calls == 0); // no cut/unload/load swap
-}
-
-TEST_CASE_METHOD(LVGLUITestFixture,
-                 "AD5X IFS (LINEAR): dropdown selection issues NO physical tool change",
-                 "[filament][op_slot][panel]") {
-    OpSlotHarness h(*this, boxturtle_sys(), /*loaded_slot=*/3, identity_topo());
-    h.mock->topology_ = PathTopology::LINEAR;
-    h.select_tool(2); // != active T0
-
-    TA::handle_extruder_changed(*h.panel);
-
-    CHECK(h.mock->change_tool_calls == 0);
-}
-
-TEST_CASE_METHOD(LVGLUITestFixture,
-                 "Toolchanger (PARALLEL): dropdown selection changes tool to the selected index",
-                 "[filament][op_slot][panel]") {
-    OpSlotHarness h(*this, boxturtle_sys(), /*loaded_slot=*/3, identity_topo());
-    h.mock->topology_ = PathTopology::PARALLEL;
+    const auto topology = GENERATE(PathTopology::HUB, PathTopology::LINEAR, PathTopology::PARALLEL);
+    CAPTURE(static_cast<int>(topology));
+    h.mock->topology_ = topology;
     helix::SafetySettingsManager::instance().set_tool_change_require_confirmation(false);
-    h.select_tool(1); // != active T0
 
-    // RecordingBackend::change_tool() accepts synchronously, so on_success()
-    // (the "Switching to {}" toast) runs inside this call, on this thread. An
-    // accepted change has not happened yet: the toast must not claim it has.
-    helix::LogCapture log(64);
-    TA::handle_extruder_changed(*h.panel);
-
-    REQUIRE(h.mock->change_tool_calls == 1);
-    CHECK(h.mock->last_change_tool == 1);
-    // NOTIFY_SUCCESS logs the text of the toast it raises.
-    // The toast names the tool the user tapped, never the 0-based G-code form.
-    CHECK(log.count_containing("Switching to Tool 2") >= 1);
-    CHECK(log.count_containing("Switching to T1") == 0);
-    CHECK(log.count_containing("Switched to") == 0);
-}
-
-// With "Confirm tool changes" on, the dropdown's selection waits on the dialog,
-// and a change that does not happen leaves the dropdown on the mounted tool.
-TEST_CASE_METHOD(LVGLUITestFixture,
-                 "Toolchanger (PARALLEL): dropdown selection asks first and reverts on cancel",
-                 "[filament][op_slot][panel][confirm]") {
-    OpSlotHarness h(*this, boxturtle_sys(), /*loaded_slot=*/3, identity_topo());
-    h.mock->topology_ = PathTopology::PARALLEL;
-    helix::SafetySettingsManager::instance().set_tool_change_require_confirmation(true);
-    lv_obj_t* dd = TA::extruder_dropdown(*h.panel);
     h.select_tool(2); // != active T0
-
-    TA::handle_extruder_changed(*h.panel);
-    CHECK(h.mock->change_tool_calls == 0);
-    REQUIRE(ModalStack::instance().top_dialog() != nullptr);
-    CHECK(lv_dropdown_get_selected(dd) == 2);
-
-    SECTION("confirming changes tool") {
-        helix::test::answer_top_modal("btn_primary");
-        CHECK(h.mock->change_tool_calls == 1);
-        CHECK(h.mock->last_change_tool == 2);
-    }
-    SECTION("cancelling puts the dropdown back on the mounted tool") {
-        helix::test::answer_top_modal("btn_secondary");
-        CHECK(h.mock->change_tool_calls == 0);
-        CHECK(lv_dropdown_get_selected(dd) == 0);
-    }
-    SECTION("a backdrop dismissal puts it back too") {
-        helix::test::dismiss_top_modal();
-        CHECK(h.mock->change_tool_calls == 0);
-        CHECK(lv_dropdown_get_selected(dd) == 0);
-    }
-    SECTION("a programmatic close puts it back too") {
-        Modal::hide(ModalStack::instance().top_dialog());
-        process_lvgl(500);
-        helix::ui::UpdateQueue::instance().drain();
-        REQUIRE(ModalStack::instance().stack_empty());
-        CHECK(h.mock->change_tool_calls == 0);
-        CHECK(lv_dropdown_get_selected(dd) == 0);
-    }
-}
-
-TEST_CASE_METHOD(LVGLUITestFixture,
-                 "Toolchanger (PARALLEL): a refused dropdown selection reverts without a dialog",
-                 "[filament][op_slot][panel][confirm]") {
-    OpSlotHarness h(*this, boxturtle_sys(), /*loaded_slot=*/3, identity_topo());
-    h.mock->topology_ = PathTopology::PARALLEL;
-    helix::SafetySettingsManager::instance().set_tool_change_require_confirmation(true);
-    lv_obj_t* dd = TA::extruder_dropdown(*h.panel);
-
-    SECTION("while printing") {
-        set_wire_state(state(), "printing");
-    }
-    SECTION("while the filament system is busy") {
-        h.mock->sys_.action = AmsAction::LOADING;
-    }
-    h.select_tool(1);
-    TA::handle_extruder_changed(*h.panel);
 
     CHECK(h.mock->change_tool_calls == 0);
     CHECK(ModalStack::instance().stack_empty());
-    CHECK(lv_dropdown_get_selected(dd) == 0);
+    // The panel's verbs now act on the selected tool's slot.
+    CHECK(TA::selected_op_slot(*h.panel) == 2);
 }
 
 namespace {
@@ -760,7 +661,7 @@ TEST_CASE_METHOD(LVGLUITestFixture,
                  "AD5X: an unaccounted toolhead enables Unload and unloads the active head",
                  "[filament][op_slot][panel][1324]") {
     // The live AD5X IFS module shape: four virtual tools with an identity map,
-    // filament at the toolhead, no lane claiming it. Whatever tool the dropdown
+    // filament at the toolhead, no lane claiming it. Whatever tool the panel
     // names, the button must act on the active head, not that tool's lane.
     AmsSystemInfo sys = boxturtle_sys();
     sys.type = AmsType::AD5X_IFS;
@@ -771,7 +672,7 @@ TEST_CASE_METHOD(LVGLUITestFixture,
     OpSlotHarness h(*this, sys, /*loaded_slot=*/-1, topo);
     h.mock->unaccounted_ = true;
     h.select_tool(1);
-    TA::handle_extruder_changed(*h.panel);
+    TA::select_tool(*h.panel, TA::selected_tool(*h.panel));
     process_lvgl(10);
 
     CHECK(TA::selected_op_slot(*h.panel) == helix::ui::kActiveHeadSlot);
@@ -795,7 +696,7 @@ TEST_CASE_METHOD(LVGLUITestFixture,
 
     OpSlotHarness h(*this, sys, /*loaded_slot=*/-1, topo);
     h.select_tool(1);
-    TA::handle_extruder_changed(*h.panel);
+    TA::select_tool(*h.panel, TA::selected_tool(*h.panel));
     process_lvgl(10);
 
     SECTION("dispatched unchanged while the toolhead is unaccounted") {
@@ -845,7 +746,7 @@ TEST_CASE_METHOD(LVGLUITestFixture,
 
     OpSlotHarness h(*this, boxturtle_sys(), /*loaded_slot=*/3, identity_topo());
     h.select_tool(3); // T3 == the loaded lane
-    TA::handle_extruder_changed(*h.panel);
+    TA::select_tool(*h.panel, TA::selected_tool(*h.panel));
     process_lvgl(10);
 
     // Baseline, no print: slot 3 is loaded, so Load is greyed and Unload is live.
@@ -903,13 +804,13 @@ TEST_CASE_METHOD(LVGLUITestFixture,
 
     OpSlotHarness h(*this, boxturtle_sys(), /*loaded_slot=*/-1, identity_topo());
     h.select_tool(2);
-    TA::handle_extruder_changed(*h.panel);
+    TA::select_tool(*h.panel, TA::selected_tool(*h.panel));
     process_lvgl(10);
     REQUIRE(read("filament_load_disabled") == 0);
     REQUIRE(read("filament_unload_disabled") == 1);
 
     h.mock->parked_slot_ = 2;
-    TA::handle_extruder_changed(*h.panel);
+    TA::select_tool(*h.panel, TA::selected_tool(*h.panel));
     process_lvgl(10);
     CHECK(read("filament_load_disabled") == 0);
     CHECK(read("filament_unload_disabled") == 0);
@@ -940,7 +841,7 @@ TEST_CASE_METHOD(LVGLUITestFixture,
     SECTION("a lane the backend reports EMPTY cannot be loaded from") {
         h.mock->slot_status_ = SlotStatus::EMPTY;
         h.select_tool(0); // an unloaded lane
-        TA::handle_extruder_changed(*h.panel);
+        TA::select_tool(*h.panel, TA::selected_tool(*h.panel));
         process_lvgl(10);
         CHECK(read("filament_load_disabled") == 1);
     }
@@ -948,7 +849,7 @@ TEST_CASE_METHOD(LVGLUITestFixture,
     SECTION("a lane with filament stays loadable") {
         h.mock->slot_status_ = SlotStatus::AVAILABLE;
         h.select_tool(0);
-        TA::handle_extruder_changed(*h.panel);
+        TA::select_tool(*h.panel, TA::selected_tool(*h.panel));
         process_lvgl(10);
         CHECK(read("filament_load_disabled") == 0);
     }
@@ -956,7 +857,7 @@ TEST_CASE_METHOD(LVGLUITestFixture,
     SECTION("UNKNOWN presence does not grey Load") {
         h.mock->slot_status_ = SlotStatus::UNKNOWN;
         h.select_tool(0);
-        TA::handle_extruder_changed(*h.panel);
+        TA::select_tool(*h.panel, TA::selected_tool(*h.panel));
         process_lvgl(10);
         CHECK(read("filament_load_disabled") == 0);
     }
@@ -978,7 +879,7 @@ TEST_CASE_METHOD(LVGLUITestFixture, "Filament panel greys Load/Unload while the 
 
     OpSlotHarness h(*this, boxturtle_sys(), /*loaded_slot=*/3, identity_topo());
     h.select_tool(3);
-    TA::handle_extruder_changed(*h.panel);
+    TA::select_tool(*h.panel, TA::selected_tool(*h.panel));
     process_lvgl(10);
     REQUIRE(read("filament_unload_disabled") == 0);
 
@@ -1000,7 +901,7 @@ TEST_CASE_METHOD(LVGLUITestFixture, "Filament panel greys Load/Unload while the 
 }
 
 // The cold-nozzle "heat first" warning is hidden when the op preheats for a
-// known material, and Load/Unload preheat for the dropdown-selected slot. So the
+// known material, and Load/Unload preheat for the selected slot. So the
 // material that hides the warning has to be the selected slot's, not the loaded
 // lane's.
 //
@@ -1016,7 +917,7 @@ TEST_CASE_METHOD(LVGLUITestFixture,
         return lv_subject_get_int(s);
     };
 
-    // Lane 4 (slot 3) is loaded and active; the dropdown selects T0.
+    // Lane 4 (slot 3) is loaded and active; the panel selects T0.
     auto with_materials = [](std::string active_mat, std::string selected_mat) {
         AmsSystemInfo sys = boxturtle_sys();
         sys.units[0].slots[3].material = active_mat;
@@ -1024,22 +925,22 @@ TEST_CASE_METHOD(LVGLUITestFixture,
         return sys;
     };
 
-    SECTION("nothing loaded: the warning follows the dropdown") {
+    SECTION("nothing loaded: the warning follows the selection") {
         AmsSystemInfo sys = with_materials("", "PETG");
         sys.current_slot = -1;
         sys.filament_loaded = false;
         OpSlotHarness h(*this, sys, /*loaded_slot=*/-1, identity_topo());
         h.mock->material_ = {{0, "PETG"}};
         REQUIRE_FALSE(helix::AmsState::instance().get_external_spool_info().has_value());
-        // Cold nozzle with T3 (no material) selected, then only the dropdown moves:
+        // Cold nozzle with T3 (no material) selected, then only the selection moves:
         // the selection change alone has to re-evaluate the warning.
         h.select_tool(3);
-        TA::handle_extruder_changed(*h.panel);
+        TA::select_tool(*h.panel, TA::selected_tool(*h.panel));
         h.panel->set_temp(20, 0);
         process_lvgl(10);
         REQUIRE(warning() == 1);
         h.select_tool(0);
-        TA::handle_extruder_changed(*h.panel);
+        TA::select_tool(*h.panel, TA::selected_tool(*h.panel));
         process_lvgl(10);
         CHECK(warning() == 0);
     }
@@ -1049,7 +950,7 @@ TEST_CASE_METHOD(LVGLUITestFixture,
         h.mock->material_ = {{3, "PETG"}};
         REQUIRE_FALSE(helix::AmsState::instance().get_external_spool_info().has_value());
         h.select_tool(0);
-        TA::handle_extruder_changed(*h.panel);
+        TA::select_tool(*h.panel, TA::selected_tool(*h.panel));
         h.panel->set_temp(20, 0);
         process_lvgl(10);
         CHECK(warning() == 1);
@@ -1080,7 +981,7 @@ TEST_CASE_METHOD(LVGLUITestFixture,
     auto cold_on_t0 = [this](OpSlotHarness& h) {
         REQUIRE_FALSE(helix::AmsState::instance().get_external_spool_info().has_value());
         h.select_tool(0);
-        TA::handle_extruder_changed(*h.panel);
+        TA::select_tool(*h.panel, TA::selected_tool(*h.panel));
         h.panel->set_temp(20, 0);
         process_lvgl(10);
         REQUIRE(TA::selected_op_slot(*h.panel) == 0);

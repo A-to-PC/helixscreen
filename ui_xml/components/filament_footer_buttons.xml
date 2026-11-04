@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!-- Copyright (C) 2025-2026 356C LLC -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- The filament panel's Cool Down and Materials buttons. A component so each
+     orientation can give them its own height without repeating the markup. -->
+<component>
+  <api>
+    <prop name="button_height" type="string" default="#button_height_lg"/>
+  </api>
+  <view extends="lv_obj"
+        width="100%" height="content" flex_flow="column" style_pad_all="0" style_pad_gap="#space_sm" scrollable="false">
+    <ui_button name="btn_cooldown"
+               width="100%" height="$button_height" style_bg_color="#temp_gradient_cold" icon="cooldown"
+               text="Cool Down">
+      <event_cb trigger="clicked" callback="on_filament_cooldown"/>
+    </ui_button>
+    <ui_button name="btn_manage_slots"
+               width="100%" height="$button_height" variant="outline" icon="filament" style_pad_all="0" text="Materials"
+               style_bg_color="#card_bg" style_text_font="#font_body_bold">
+      <event_cb trigger="clicked" callback="filament_manage_slots_cb"/>
+      <bind_flag_if_eq subject="ams_type" flag="hidden" ref_value="0"/>
+    </ui_button>
+  </view>
+</component>

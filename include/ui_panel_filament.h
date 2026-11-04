@@ -5,8 +5,10 @@
 
 #include "ui_ams_edit_overlay.h"
 #include "ui_filament_catalog_picker.h"
+#include "ui_filament_control_overlay.h"
 #include "ui_observer_guard.h"
 #include "ui_panel_base.h"
+#include "ui_tool_action_menu.h"
 #include "ui_widget_ref.h"
 
 #include "active_material_provider.h"
@@ -220,9 +222,9 @@ class FilamentPanel : public PanelBase {
     /**
      * @brief (Re)bind this panel instance to its current widget tree.
      *
-     * filament_panel.xml branches on <if cond="ui_is_portrait eq 1">, which is
-     * reactive: an orientation flip tears the active branch down and rebuilds
-     * the other in place. setup() runs only when a whole new tree is created,
+     * filament_panel.xml's footer branches on <if cond="ui_is_portrait eq 1">,
+     * which is reactive: an orientation flip tears the active branch down and
+     * rebuilds the other in place. setup() runs only when a whole new tree is created,
      * so this method holds everything that touches widgets — pointer finds,
      * canvas/chart creation, imperative state pushes — and runs both from
      * setup() and from the ui_is_portrait observer registered in
@@ -235,30 +237,6 @@ class FilamentPanel : public PanelBase {
     /// Owns the ui_is_portrait observer that calls bind_widgets() after the
     /// XML <if> rebuild. Registration order is load-bearing — see the .cpp.
     void setup_orientation_rewire_observer();
-
-    /// Creates the mini combined graph and the open-overlay click wiring in
-    /// the current tree's temp_graph_container. Idempotent per container.
-    void setup_temp_graph();
-
-    /// Portrait only: shows the temperature graph when the column's remainder
-    /// is at least kPortraitGraphMinHeight tall; otherwise the card stays in
-    /// the flex flow as an invisible spacer so the column's slack lands
-    /// between the material grid and the Operations divider, keeping the
-    /// multi-filament strip pinned to the bottom. Runs on the column's
-    /// LV_EVENT_LAYOUT_CHANGED; the remainder is measured without the graph,
-    /// so re-styling the card cannot change the answer.
-    void fit_portrait_graph(lv_obj_t* column);
-    static void on_portrait_column_layout(lv_event_t* e);
-    void setup_portrait_graph_fit();
-    /// Applies or lifts the spacer state: container hidden, card background
-    /// and clickability removed, and the strip's graph button shown in the
-    /// graph's place.
-    void set_portrait_graph_spacer(bool spacer);
-    static constexpr int32_t kPortraitGraphMinHeight = 70;
-
-    /// Opens the full temperature graph overlay. The graph card's click
-    /// handler and the strip's btn_temp_graph share this one entry point.
-    void open_temp_graph_overlay();
 
     const char* get_name() const override {
         return "Filament Panel";
@@ -380,12 +358,59 @@ class FilamentPanel : public PanelBase {
     ObserverGuard language_observer_;
     void update_nozzle_label();
 
-    // Tool selector caption (the active backend's noun: "Tool", "Toolhead").
-    // The closed dropdown's own text is owned by sync_tool_dropdown_text().
-    lv_subject_t tool_noun_subject_{};
-    char tool_noun_buf_[32] = {};
-    void update_tool_noun();
-    void sync_tool_dropdown_text();
+    // === Tool selection ===
+    // The tool the panel's controls act on: the mounted tool, or while a tool's
+    // overlay is open, the tool it was opened for. -1 when every head is docked.
+    lv_subject_t selected_tool_subject_{};
+    lv_subject_t has_tool_subject_{};            ///< 1 when a tool is selected
+    lv_subject_t tool_is_active_subject_{};      ///< 1 when the selected tool is the mounted one
+    lv_subject_t tool_menu_is_active_subject_{}; ///< 1 when the ⋮ menu's tool is mounted
+    /// The selected tool's heat: 0 off, 1 heating, 2 at its target.
+    lv_subject_t heat_state_subject_{};
+    static constexpr int kHeatAtTempToleranceC = 5;
+
+    /// selected_tool_subject_, validated against the live tool list.
+    [[nodiscard]] int selected_tool_index() const;
+    /// Point the selection at the mounted tool. Leaves an open tool overlay's
+    /// tool alone unless @p force.
+    void seed_selected_tool(bool force = false);
+    void handle_selected_tool_changed();
+    void update_tool_is_active();
+    void update_heat_state();
+
+    // The nozzle reading follows the SELECTED tool's own heater, not the
+    // active extruder. Each extruder owns its subjects on the heap, so the
+    // guards hold that subject's lifetime rather than PrinterState's.
+    ObserverGuard nozzle_temp_observer_;
+    ObserverGuard nozzle_target_observer_;
+    SubjectLifetime nozzle_temp_lifetime_;
+    SubjectLifetime nozzle_target_lifetime_;
+    std::string bound_nozzle_heater_;
+    void rebind_nozzle_observers();
+
+    // === Per-tool and per-heater overlays ===
+    helix::ui::FilamentControlOverlay tool_dialog_{"filament_tool_overlay"};
+    helix::ui::FilamentControlOverlay temperature_sheet_{"filament_temperature_overlay"};
+    helix::ui::ToolActionMenu tool_action_menu_;
+    lv_subject_t sheet_value_subject_{};
+    lv_subject_t sheet_kind_subject_{}; ///< 0 nozzle, 1 bed, 2 chamber
+    char sheet_value_buf_[16] = {};
+    helix::HeaterType sheet_type_ = helix::HeaterType::Nozzle;
+    std::string sheet_heater_;
+    int sheet_value_ = 0;
+    int sheet_max_ = 0;
+
+    /// Open @p tool's overlay: its temperature controls and filament moves.
+    void open_tool_dialog(int tool);
+    /// Load the draft target for @p type (and @p tool for a nozzle); open the
+    /// heater overlay when @p open_dialog.
+    void show_temperature_sheet(helix::HeaterType type, int tool = -1, bool open_dialog = true);
+    void update_temperature_sheet();
+    static void on_tool_actions(lv_event_t* e);
+    static void on_temperature_sheet_action(lv_event_t* e);
+
+    /// 1 on a printer whose only filament source is an external spool.
+    lv_subject_t external_spool_mode_subject_{};
 
     // Left card temperature subjects (current and target for nozzle/bed)
     lv_subject_t nozzle_current_subject_{};
@@ -410,17 +435,9 @@ class FilamentPanel : public PanelBase {
     void update_filament_op_buttons(); ///< Recompute Load/Unload/Purge gating from live state
 
     // Single source of truth for which global AMS slot the Load/Unload/gating
-    // operate on: the dropdown-selected tool resolved through resolve_op_button_slot.
+    // operate on: the selected tool resolved through resolve_op_button_slot.
     // Returns -1 when there is no AMS backend or no resolvable slot.
     int selected_op_slot() const;
-
-    // Cooldown button visibility (1 when nozzle target > 0, 0 otherwise)
-    lv_subject_t nozzle_heating_subject_{};
-
-    // Portrait spacer state (1 = the graph card is an invisible spacer and the
-    // strip button stands in for it). C++ decides via fit_portrait_graph();
-    // the XML bindings on the card, its container and btn_temp_graph draw it.
-    lv_subject_t graph_spacer_subject_{};
 
     // Extrude length button active subjects (boolean: 0=inactive, 1=active)
     // Using separate subjects because bind_style doesn't work with multiple ref_values
@@ -549,46 +566,20 @@ class FilamentPanel : public PanelBase {
     // Temperature graph (managed by TemperatureService)
     TemperatureService* temp_control_panel_ = nullptr;
 
-    // Graph button on the multi-filament strip; portrait-only stand-in for a
-    // graph too short to draw. Lives in filament_spool_card.xml.
-    helix::ui::WidgetRef btn_temp_graph_;
-
-    // Temperature graph (for dynamic sizing when bottom card changes)
-    lv_obj_t* temp_graph_card_ = nullptr;
-    // The container the mini graph was last built into. bind_widgets() runs
-    // on every orientation flip; comparing containers keeps the chart, and
-    // the open-overlay click handler, created once per widget tree.
-    helix::ui::WidgetRef temp_graph_container_wired_;
-    // The portrait column fit_portrait_graph() is attached to; same rebind guard.
-    helix::ui::WidgetRef portrait_column_wired_;
-    // Whether the portrait graph card currently carries the spacer state.
-    // Every fresh tree starts with the graph shown, so bind_widgets() resets
-    // it alongside re-finding the card.
-    bool portrait_graph_spacer_ = false;
-
     // Spool card widgets — serves both Multi-Filament (AMS/multi-tool) and
     // External Spool presentations; C++ swaps the visible rows.
     lv_obj_t* spool_card_ = nullptr;
     lv_obj_t* spool_card_header_row_ = nullptr;
-    lv_obj_t* extruder_selector_group_ = nullptr;
-    helix::ui::WidgetRef extruder_dropdown_;
-    lv_obj_t* btn_manage_slots_ = nullptr;
-    lv_obj_t* ams_manage_row_ = nullptr;
     ObserverGuard tools_version_observer_;
 
-    void populate_extruder_dropdown();
     void update_multi_filament_card_visibility();
-    void apply_left_column_sizing(bool external_spool_mode);
-    void handle_extruder_changed();
-    /// Point the extruder dropdown back at the mounted tool.
-    void revert_extruder_dropdown();
 
     // External spool display (no-AMS mode)
     lv_obj_t* external_spool_row_ = nullptr;
     lv_obj_t* external_spool_container_ = nullptr;
     lv_obj_t* external_spool_canvas_ = nullptr;
-    // The container the spool canvas was last created in; same rebind guard
-    // as temp_graph_container_wired_.
+    // The container the spool canvas was last created in; bind_widgets()
+    // compares against it so the canvas is created once per widget tree.
     helix::ui::WidgetRef external_spool_container_wired_;
     lv_obj_t* external_spool_material_label_ = nullptr;
     lv_obj_t* external_spool_color_label_ = nullptr;
@@ -688,13 +679,14 @@ class FilamentPanel : public PanelBase {
     void handle_preset_button(int material_id);
     void handle_spool_preset_button();
     void update_spool_preset();
-    void handle_nozzle_temp_tap();
     void handle_bed_temp_tap();
     void handle_chamber_temp_tap();
     void handle_custom_chamber_confirmed(float value);
     void handle_custom_nozzle_confirmed(float value);
-    /// Send nozzle_target_ through TemperatureController; a refusal or failure
-    /// puts the printer's real target back on screen.
+    /// Send nozzle_target_ to the selected tool's heater through
+    /// TemperatureController; a refusal or failure puts the printer's real
+    /// target back on screen. Sends nothing on a multi-tool printer when no
+    /// heater resolves: heating another tool's hotend is worse than none.
     void send_nozzle_target();
     /// Show the printer's own nozzle target in place of a request it did not take.
     void show_printer_nozzle_target();
@@ -757,10 +749,6 @@ class FilamentPanel : public PanelBase {
     void purge_failed(const MoonrakerError& error);
     void run_filament_macro(const std::string& macro_name, const std::string& op_label,
                             const helix::MacroParamResult& params);
-
-    // Keypad callback bridges (different signature - not LVGL events)
-    static void custom_nozzle_keypad_cb(float value, void* user_data);
-    static void custom_bed_keypad_cb(float value, void* user_data);
 };
 
 // Global instance accessor (needed by main.cpp)

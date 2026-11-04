@@ -1963,6 +1963,9 @@
     },
     "helix_sparkline": {
       "attributes": {
+        "heater": {
+          "type": "string"
+        },
         "source": {
           "type": "string"
         }
@@ -2061,6 +2064,14 @@
           "type": "string"
         },
         "animated": {
+          "type": "string"
+        }
+      },
+      "inherits": "lv_obj"
+    },
+    "tool_chip": {
+      "attributes": {
+        "index": {
           "type": "string"
         }
       },
@@ -3026,7 +3037,8 @@
     "humidity_drop",
     "leader_line",
     "swatch_paint",
-    "lv_obj-bind_tile_rung"
+    "lv_obj-bind_tile_rung",
+    "tool_chip"
   ],
   "runtime_constants": [
     "accent_bar_gap",
@@ -3457,6 +3469,10 @@
     "card_min_width",
     "card_width",
     "catalog_min_width",
+    "chamber_0",
+    "chamber_1",
+    "chamber_2",
+    "chamber_3",
     "chamber_header_gap",
     "chamber_header_gap_large",
     "chamber_header_gap_medium",
@@ -3483,6 +3499,10 @@
     "chamber_readout_h_tiny",
     "chamber_readout_h_xlarge",
     "chamber_readout_h_xxlarge",
+    "chamber_temp_0",
+    "chamber_temp_1",
+    "chamber_temp_2",
+    "chamber_temp_3",
     "chart_measured",
     "chart_section_width",
     "col_filename_min_width",
@@ -3596,12 +3616,6 @@
     "field_w_text_large",
     "field_w_text_medium",
     "field_w_text_small",
-    "filament_ams_row_h",
-    "filament_ams_row_h_large",
-    "filament_ams_row_h_medium",
-    "filament_ams_row_h_micro",
-    "filament_ams_row_h_small",
-    "filament_ams_row_h_tiny",
     "filament_chip_row_height",
     "filament_chip_row_height_large",
     "filament_chip_row_height_medium",
@@ -3624,13 +3638,6 @@
     "filament_idle_dark",
     "filament_idle_light",
     "filament_metal",
-    "filament_portrait_row_h",
-    "filament_portrait_row_h_large",
-    "filament_portrait_row_h_medium",
-    "filament_portrait_row_h_micro",
-    "filament_portrait_row_h_small",
-    "filament_portrait_row_h_tiny",
-    "filament_portrait_row_h_xlarge",
     "focus",
     "font_body",
     "font_body_bold",
@@ -4006,6 +4013,12 @@
     "macro_param_col_min_tiny",
     "macro_param_col_min_xlarge",
     "macro_param_col_min_xxlarge",
+    "material_row_min_height",
+    "material_row_min_height_large",
+    "material_row_min_height_medium",
+    "material_row_min_height_micro",
+    "material_row_min_height_small",
+    "material_row_min_height_tiny",
     "mesh_high",
     "mesh_low",
     "mesh_mid",
@@ -4411,19 +4424,9 @@
     "temp_card_height_tiny",
     "temp_card_height_xlarge",
     "temp_card_height_xxlarge",
-    "temp_card_spacing",
-    "temp_card_spacing_large",
-    "temp_card_spacing_medium",
-    "temp_card_spacing_small",
-    "temp_card_spacing_tiny",
     "temp_gradient_cold",
     "temp_gradient_hot",
     "temp_gradient_warm",
-    "temp_preset_btn_spacing",
-    "temp_preset_btn_spacing_large",
-    "temp_preset_btn_spacing_medium",
-    "temp_preset_btn_spacing_small",
-    "temp_preset_btn_spacing_tiny",
     "tertiary",
     "test_label_font",
     "test_label_large_font",

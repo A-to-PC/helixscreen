@@ -23,7 +23,9 @@
 #include "ui_temp_display.h"
 #include "ui_text_input.h"
 #include "ui_tile_rung.h"
+#include "ui_tool_chip.h"
 
+#include "helix_sparkline.h"
 #include "setting_group.h"
 
 // XML registration
@@ -141,6 +143,10 @@ void LVGLUITestFixture::register_widgets() {
     ui_bed_mesh_register();
     helix::ui::gcode_viewer_register();
     ui_gradient_canvas_register();
+    // The filament panel's tool cards, created by a <repeat>: unregistered,
+    // the repeat silently builds nothing. Each card carries a sparkline.
+    helix::ui::register_helix_sparkline_widget();
+    helix::ui::ui_tool_chip_register_widget();
     // Grouped-list card used by every settings-style overlay
     setting_group_register();
 
