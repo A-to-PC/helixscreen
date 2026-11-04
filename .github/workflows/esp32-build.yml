@@ -4,7 +4,7 @@ on:
   pull_request:
     branches-ignore: ["release/1.0"]
   push:
-    branches: [main, "release/**", "!release/1.0"]
+    branches: [main, creator5, "release/**", "!release/1.0"]
   # release.yml calls this to ship the firmware. A non-empty release_tag adds a
   # packaging step and uploads the zip as release-esp32-ktouch, which the
   # release and upload-r2 jobs pick up with every other release-* artifact.
