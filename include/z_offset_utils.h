@@ -293,6 +293,11 @@ lv_subject_t* get_save_available_subject();
 /// ObserverGuard::reset()) after LVGL was gone (#705).
 void save_dirty_offsets_shared();
 
+/// Save only the per-tool offsets that differ from what is persisted, with no
+/// confirmation: for a flow that already told the user a restart is coming
+/// (the setup wizard's Finish). Shares save_dirty_offsets_shared()'s watch.
+void save_dirty_tool_offsets_shared();
+
 /// True while a save started by save_dirty_offsets_shared() is running, for at
 /// most a bounded window: SAVE_CONFIG's restart drops the rpc, so a bare flag
 /// would stay latched when no callback fires.
