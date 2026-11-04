@@ -31,6 +31,10 @@ struct SubjectState {
     std::array<lv_subject_t, kPresetCount> temp_subjects{};
     std::array<std::array<char, kLabelBufSize>, kPresetCount> name_bufs{};
     std::array<std::array<char, kTempBufSize>, kPresetCount> temp_bufs{};
+    std::array<lv_subject_t, kPresetCount> nozzle_temp_subjects{};
+    std::array<lv_subject_t, kPresetCount> bed_temp_subjects{};
+    std::array<std::array<char, kTempBufSize>, kPresetCount> nozzle_temp_bufs{};
+    std::array<std::array<char, kTempBufSize>, kPresetCount> bed_temp_bufs{};
     lv_subject_t count_subject{};
     SubjectManager subjects;
     bool ready = false;
@@ -131,6 +135,13 @@ void init_subjects() {
     static constexpr const char* kTempSubjects[kPresetCount] = {
         "preset_material_0_temps", "preset_material_1_temps", "preset_material_2_temps",
         "preset_material_3_temps"};
+    // One temperature per heater, for surfaces that set a single heater.
+    static constexpr const char* kNozzleTempSubjects[kPresetCount] = {
+        "preset_material_0_nozzle_temp", "preset_material_1_nozzle_temp",
+        "preset_material_2_nozzle_temp", "preset_material_3_nozzle_temp"};
+    static constexpr const char* kBedTempSubjects[kPresetCount] = {
+        "preset_material_0_bed_temp", "preset_material_1_bed_temp", "preset_material_2_bed_temp",
+        "preset_material_3_bed_temp"};
 
     for (int i = 0; i < kPresetCount; ++i) {
         s.name_bufs[i][0] = '\0';
@@ -145,6 +156,20 @@ void init_subjects() {
                                s.temp_bufs[i].size(), s.temp_bufs[i].data());
         s.subjects.publish(kTempSubjects[i], &s.temp_subjects[i]);
         HELIX_SUBJECT_DEBUG_REGISTER(&s.temp_subjects[i], kTempSubjects[i], LV_SUBJECT_TYPE_STRING);
+
+        s.nozzle_temp_bufs[i][0] = '\0';
+        lv_subject_init_string(&s.nozzle_temp_subjects[i], s.nozzle_temp_bufs[i].data(), nullptr,
+                               s.nozzle_temp_bufs[i].size(), s.nozzle_temp_bufs[i].data());
+        s.subjects.publish(kNozzleTempSubjects[i], &s.nozzle_temp_subjects[i]);
+        HELIX_SUBJECT_DEBUG_REGISTER(&s.nozzle_temp_subjects[i], kNozzleTempSubjects[i],
+                                     LV_SUBJECT_TYPE_STRING);
+
+        s.bed_temp_bufs[i][0] = '\0';
+        lv_subject_init_string(&s.bed_temp_subjects[i], s.bed_temp_bufs[i].data(), nullptr,
+                               s.bed_temp_bufs[i].size(), s.bed_temp_bufs[i].data());
+        s.subjects.publish(kBedTempSubjects[i], &s.bed_temp_subjects[i]);
+        HELIX_SUBJECT_DEBUG_REGISTER(&s.bed_temp_subjects[i], kBedTempSubjects[i],
+                                     LV_SUBJECT_TYPE_STRING);
     }
 
     lv_subject_init_int(&s.count_subject, kPresetCount);
@@ -173,6 +198,19 @@ void refresh_subjects() {
         std::snprintf(s.temp_bufs[i].data(), s.temp_bufs[i].size(), "%s", temps.c_str());
         lv_subject_copy_string(&s.name_subjects[i], s.name_bufs[i].data());
         lv_subject_copy_string(&s.temp_subjects[i], s.temp_bufs[i].data());
+
+        const auto heater_temps = slot_temps(i);
+        if (heater_temps) {
+            std::snprintf(s.nozzle_temp_bufs[i].data(), s.nozzle_temp_bufs[i].size(), "%d°C",
+                          heater_temps->nozzle);
+            std::snprintf(s.bed_temp_bufs[i].data(), s.bed_temp_bufs[i].size(), "%d°C",
+                          heater_temps->bed);
+        } else {
+            std::snprintf(s.nozzle_temp_bufs[i].data(), s.nozzle_temp_bufs[i].size(), "---");
+            std::snprintf(s.bed_temp_bufs[i].data(), s.bed_temp_bufs[i].size(), "---");
+        }
+        lv_subject_copy_string(&s.nozzle_temp_subjects[i], s.nozzle_temp_bufs[i].data());
+        lv_subject_copy_string(&s.bed_temp_subjects[i], s.bed_temp_bufs[i].data());
     }
 }
 
