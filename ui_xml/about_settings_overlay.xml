@@ -110,6 +110,13 @@
       <text_tiny width="100%"
                  text="Space Debris mod by Markus 'Captain' Kaarlonen" style_text_color="#text_muted"
                  style_text_align="center" style_pad_top="#space_sm"/>
+      <!-- A to PC tag (Creator 5 port). Pre-rendered from the A to PC branding logo -->
+      <lv_obj width="100%"
+              height="content" flex_flow="column" style_flex_cross_place="center" style_pad_top="#space_sm"
+              style_pad_bottom="0" style_pad_left="0" style_pad_right="0" scrollable="false">
+        <!-- SIZE_OK: the bitmap is rendered at 96px wide -->
+        <lv_image width="96" height="content" src="A:assets/images/atpc-logo.bin" inner_align="contain"/>
+      </lv_obj>
       <!-- Bottom padding for scroll -->
       <lv_obj width="100%" height="#space_lg" scrollable="false"/>
     </lv_obj>
