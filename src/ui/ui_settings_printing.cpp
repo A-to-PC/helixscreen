@@ -165,7 +165,7 @@ void PrintingSettingsOverlay::register_callbacks() {
              const int mm = atoi(text);
              if (mm <= 0 || mm > 500) {
                  ToastManager::instance().show(ToastSeverity::WARNING,
-                                               lv_tr("Purge length must be 1-500 mm"), 3000);
+                                               lv_tr("Prime length must be 1-500 mm"), 3000);
                  return;
              }
              api->execute_gcode(fmt::format("SET_INITIAL_PURGE LENGTH={}", mm), nullptr, nullptr);
