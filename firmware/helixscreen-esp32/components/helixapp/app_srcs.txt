@@ -370,6 +370,7 @@ src/system/subject_debug_registry.cpp
 src/system/system_power.cpp
 src/system/system_settings_manager.cpp
 src/core/text_io.cpp
+src/system/firmware_info.cpp  # About Firmware gate: HELIX_FIRMWARE_INFO_FILE is never set on ESP32, so the row stays hidden
 src/system/helix_fs.cpp
 src/system/timezone_env.cpp
 src/system/tips_manager.cpp
@@ -685,6 +686,7 @@ src/ui/ui_pause_markers.cpp
 src/ui/ui_resume_dispatch.cpp
 src/ui/ui_runout_guidance_modal.cpp
 src/ui/ui_settings_about.cpp
+src/ui/ui_settings_about_firmware.cpp
 src/ui/ui_settings_appearance.cpp
 src/ui/ui_settings_display.cpp
 src/ui/ui_settings_fans.cpp

@@ -53,6 +53,7 @@
 #include "settings_root_status.h"
 #include "sound_manager.h"
 #include "standard_macros.h"
+#include "system/firmware_info.h"
 #include "system/telemetry_manager.h"
 #include "system/update_checker.h"
 #include "system_settings_manager.h"
@@ -158,6 +159,11 @@ void SettingsPanel::init_subjects() {
     // 0 until Application::init_plugins loads at least one plugin, so the row
     // stays hidden until there is something to show
     UI_MANAGED_SUBJECT_INT(plugins_available_subject_, 0, "settings_plugins_available", subjects_);
+
+    // About Firmware is offered only when the firmware names an info file.
+    UI_MANAGED_SUBJECT_INT(firmware_info_available_subject_,
+                           helix::firmware_info::current().available() ? 1 : 0,
+                           "settings_firmware_info_available", subjects_);
 
     // Live status line under each stateful root row; refresh_status_lines()
     // fills these in, first from setup() and then on every return to the root.

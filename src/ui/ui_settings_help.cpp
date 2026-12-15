@@ -14,6 +14,7 @@
 #include "ui_nav.h"
 #include "ui_next_tick.h"
 #include "ui_settings_about.h"
+#include "ui_settings_about_firmware.h"
 
 #include "first_run_tour.h"
 #include "helix_version.h"
@@ -82,6 +83,8 @@ void HelpSettingsOverlay::register_callbacks() {
          }},
         {"on_about_clicked",
          [](lv_event_t*) { get_about_settings_overlay().show(lv_screen_active()); }},
+        {"on_about_firmware_clicked",
+         [](lv_event_t*) { get_about_firmware_overlay().show(lv_screen_active()); }},
     });
 }
 

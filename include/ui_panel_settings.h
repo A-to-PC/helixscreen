@@ -182,6 +182,8 @@ class SettingsPanel : public PanelBase {
     char updates_fw_install_status_buf_[128];
     // 1 once a plugin host exists: unhides the Plugins row (settings_panel.xml)
     lv_subject_t plugins_available_subject_{};
+    // 1 when the firmware describes itself: unhides About Firmware (settings_help_overlay.xml)
+    lv_subject_t firmware_info_available_subject_{};
 
     // Live status line shown under each stateful root row (settings_panel.xml),
     // refreshed by refresh_status_lines().

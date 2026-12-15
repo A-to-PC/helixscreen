@@ -2329,6 +2329,41 @@ opens the Updates screen with the install confirm up. Each waiting count notifie
 also print `install: progress <step>/<total> <package>` per package, which fills a
 progress bar under the Install row (`src/system/firmware_update_watcher.cpp`).
 
+### `HELIX_FIRMWARE_INFO_FILE`
+
+Lets the firmware HelixScreen runs on describe itself. When set, Settings >
+Help & About gains an **About Firmware** row beside **About HelixScreen**, showing what
+the file says. Unset, the row stays hidden.
+
+| Property | Value |
+|----------|-------|
+| **Values** | Absolute path to a `key=value` text file. Surrounding whitespace trimmed. |
+| **Default** | Unset — no About Firmware row |
+| **File** | `src/system/firmware_info.cpp` (the reader), `src/ui/ui_settings_about_firmware.cpp` (the overlay), `src/ui/ui_panel_settings.cpp` (the row's gate subject) |
+
+```ini
+# One key per line; blank lines and lines starting with '#' are skipped.
+name=Example Firmware
+version=1.2.0
+build=20261216a
+maker=Example Maker
+url=https://example.com
+logo=branding/logo.bin
+tag=branding/tag.bin
+```
+
+`name` is required: a file without one counts as unset. Every other key is optional and
+shows a dash when absent. A value may be wrapped in single or double quotes, values are
+cut at 200 bytes, and unknown keys are ignored. `logo` and `tag` are LVGL images
+(pre-rendered `.bin` or a format the build decodes), relative paths resolve against the
+file's own folder, and an image whose file does not exist is dropped with one warning, so
+the screen never shows a broken picture. The file is read once and cached, so a change
+shows after the next restart.
+
+A firmware sets it in the service environment, not in `helixscreen.env`: the
+launcher's env-file allowlist leaves it out, as it does the directory keys, because the
+value is a path the app opens.
+
 ---
 
 ## Data Paths

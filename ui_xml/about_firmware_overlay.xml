@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!-- Copyright (C) 2025-2026 356C LLC -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- About Firmware Overlay Panel -->
+<!-- What the firmware under HelixScreen says about itself (HELIX_FIRMWARE_INFO_FILE) -->
+<component>
+  <view name="about_firmware_overlay" extends="overlay_panel" title="About Firmware" bg_color="#screen_bg">
+    <lv_obj name="overlay_content"
+            width="100%" flex_grow="1" style_pad_top="0" style_pad_left="#space_lg" style_pad_right="#space_lg"
+            style_pad_bottom="#space_lg" scrollable="true" flex_flow="column">
+      <!-- Firmware logo, when the firmware ships one -->
+      <lv_obj name="container_firmware_logo"
+              width="100%" height="content" flex_flow="column" style_flex_cross_place="center"
+              style_pad_top="0" style_pad_bottom="#space_md" style_pad_left="0" style_pad_right="0"
+              scrollable="false">
+        <bind_flag_if_eq subject="firmware_info_has_logo" flag="hidden" ref_value="0"/>
+        <!-- SIZE_OK: logo box matches HelixScreen's own About logo -->
+        <lv_image name="firmware_logo" width="120" height="content" inner_align="contain"
+                  bind_src="firmware_info_logo_src"/>
+      </lv_obj>
+      <setting_info_row name="row_firmware_name" label="Firmware" icon="code_tags" bind_value="firmware_info_name"/>
+      <setting_info_row name="row_firmware_version" label="Version" icon="info" bind_value="firmware_info_version"/>
+      <setting_info_row name="row_firmware_build" label="Build" icon="console" bind_value="firmware_info_build"/>
+      <setting_info_row name="row_firmware_maker" label="Made by" icon="wrench" bind_value="firmware_info_maker"/>
+      <setting_info_row name="row_firmware_url" label="Website" icon="link" bind_value="firmware_info_url"/>
+      <!-- Maker's tag, when the firmware ships one -->
+      <lv_obj name="container_firmware_tag"
+              width="100%" height="content" flex_flow="column" style_flex_cross_place="center"
+              style_pad_top="#space_lg" style_pad_bottom="0" style_pad_left="0" style_pad_right="0"
+              scrollable="false">
+        <bind_flag_if_eq subject="firmware_info_has_tag" flag="hidden" ref_value="0"/>
+        <!-- SIZE_OK: tag box width -->
+        <lv_image name="firmware_tag" width="96" height="content" inner_align="contain"
+                  bind_src="firmware_info_tag_src"/>
+      </lv_obj>
+      <!-- Bottom padding for scroll -->
+      <lv_obj width="100%" height="#space_lg" scrollable="false"/>
+    </lv_obj>
+  </view>
+</component>

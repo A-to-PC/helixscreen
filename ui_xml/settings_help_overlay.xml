@@ -28,7 +28,14 @@
                             label="User Guide" icon="book" description="Every screen and setting explained"
                             callback="on_user_guide_clicked"/>
         <setting_action_row name="row_about"
-                            label="About" icon="info" description="Version and printer info" callback="on_about_clicked"/>
+                            label="About HelixScreen" icon="info" description="Version and printer info"
+                            callback="on_about_clicked"/>
+        <!-- Shown only when the firmware describes itself (HELIX_FIRMWARE_INFO_FILE) -->
+        <setting_action_row name="row_about_firmware"
+                            label="About Firmware" icon="code_tags" description="The firmware this screen runs on"
+                            callback="on_about_firmware_clicked">
+          <bind_flag_if_eq subject="settings_firmware_info_available" flag="hidden" ref_value="0"/>
+        </setting_action_row>
       </setting_group>
     </lv_obj>
   </view>
