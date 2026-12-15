@@ -24,6 +24,8 @@
 #include "lvgl/lvgl.h"
 #include "overlay_base.h"
 
+#include <string>
+
 namespace helix::settings {
 
 class UpdatesSettingsOverlay : public OverlayBase {
@@ -35,8 +37,30 @@ class UpdatesSettingsOverlay : public OverlayBase {
         return "settings_updates_overlay";
     }
 
+    ~UpdatesSettingsOverlay() override;
+
     void register_callbacks() override;
     void on_activate() override;
+
+    /**
+     * @brief Send the firmware-declared update macro (check or install)
+     *
+     * The command comes from HELIX_FIRMWARE_UPDATE_CHECK_CMD /
+     * HELIX_FIRMWARE_UPDATE_INSTALL_CMD; a no-op when that command is empty.
+     * The firmware reports through the console ("check: ..." / "install: ..."
+     * lines), which land in the row's status subject. Install is refused while
+     * a print holds the machine. Main thread only.
+     */
+    void send_firmware_update_cmd(bool install);
+
+    /**
+     * @brief Set the firmware's automatic update check on or off
+     *
+     * Sends HELIX_FIRMWARE_UPDATE_AUTOCHECK_CMD with ENABLE=0/1 and keeps the
+     * toggle subject consistent with the switch the user just flipped; a send
+     * the printer refuses puts the switch back and toasts why. Main thread.
+     */
+    void send_firmware_autocheck(bool enabled);
 
     /**
      * @brief Point both Update Channel rows at the channel the updater is using
@@ -72,11 +96,23 @@ class UpdatesSettingsOverlay : public OverlayBase {
     /// (prestonbrown/helixscreen#1727).
     void on_download_status(int status);
 
+    /// Mirror the firmware's "check:" / "install:" console lines into the row
+    /// status subjects. Registered on the first send and kept while this object
+    /// lives: the firmware's updater reports asynchronously, after the macro's
+    /// own RPC has already succeeded, and an install's final line can arrive
+    /// after the user has navigated away.
+    void subscribe_firmware_console();
+    void unsubscribe_firmware_console();
+    /// Main thread. Strips Klipper's "// " / "echo: " prefixes and routes a
+    /// recognised status line to SettingsPanel::set_firmware_update_status().
+    void on_firmware_console_line(const std::string& raw);
+
     helix::ui::WidgetRef update_download_modal_;
     /// Set by hide_update_download_modal(): the user's own Cancel/Close, which
     /// an error arriving afterwards must not override.
     bool download_modal_closed_by_user_ = false;
     ObserverGuard download_status_observer_;
+    bool fw_console_subscribed_ = false;
 };
 
 inline UpdatesSettingsOverlay& get_updates_settings_overlay() {

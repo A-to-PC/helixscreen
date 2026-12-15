@@ -62,10 +62,47 @@
                               label="Install Update" icon="download" description="" description_tag=""
                               callback="on_about_install_update_clicked"/>
         </lv_obj>
+        <!-- Firmware-declared update commands: a firmware that manages updates
+             can name the macro a user runs to check or install
+             (HELIX_FIRMWARE_UPDATE_CHECK_CMD / _INSTALL_CMD), which turns the
+             static notice below into these working rows. The row description
+             mirrors the firmware's own "check:" / "install:" console lines, so
+             "6 package(s) waiting" and "power cycle to finish" land on screen. -->
+        <lv_obj name="container_fw_check_updates" width="100%" style_pad_all="0" scrollable="false">
+          <bind_flag_if_eq subject="updates_fw_check_available" flag="hidden" ref_value="0"/>
+          <setting_action_row name="row_fw_check_updates"
+                              label="Check for Updates" icon="refresh" bind_description="updates_fw_check_status"
+                              description_min_bp="0" callback="on_fw_check_updates_clicked"/>
+        </lv_obj>
+        <lv_obj name="container_fw_install_update" width="100%" style_pad_all="0" scrollable="false">
+          <bind_flag_if_eq subject="updates_fw_install_available" flag="hidden" ref_value="0"/>
+          <setting_action_row name="row_fw_install_update"
+                              label="Install Update" icon="download" bind_description="updates_fw_install_status"
+                              description_min_bp="0" callback="on_fw_install_update_clicked"/>
+        </lv_obj>
+        <!-- The firmware's periodic check, as a choice rather than a policy:
+             off means the printer never mentions updates until the user asks,
+             for the owner who reads release notes and decides. The firmware
+             owns the flag (HELIX_FIRMWARE_UPDATE_AUTOCHECK_CMD); the overlay
+             queries the real state on open and the toggle follows the
+             "autocheck:" console answers. Nothing ever installs on its own
+             either way. -->
+        <lv_obj name="container_fw_autocheck" width="100%" style_pad_all="0" scrollable="false">
+          <bind_flag_if_eq subject="updates_fw_autocheck_available" flag="hidden" ref_value="0"/>
+          <setting_toggle_row name="row_fw_autocheck"
+                              label="Check for Updates Automatically" icon="update"
+                              description="Mention waiting updates in the console. Nothing installs on its own."
+                              subject="updates_fw_autocheck_enabled" callback="on_fw_autocheck_toggled"/>
+        </lv_obj>
         <!-- Firmware-managed updates notice (replaces the check/install controls
-             when HELIX_DISABLE_AUTO_UPDATES is set — updates come from the firmware) -->
+             when HELIX_DISABLE_AUTO_UPDATES is set — updates come from the
+             firmware). Shown only when the firmware declared NO commands: with
+             working rows above, a notice saying the user cannot act is wrong.
+             ONE expression, not stacked bind_flag_if_eq (see
+             container_install_update above). -->
         <lv_obj name="container_updates_firmware_managed" width="100%" style_pad_all="0" scrollable="false">
-          <bind_flag_if_eq subject="updates_firmware_managed" flag="hidden" ref_value="0"/>
+          <bind_flag_if cond="updates_firmware_managed eq 1 and updates_fw_check_available eq 0 and updates_fw_install_available eq 0"
+                        flag="hidden" invert="true"/>
           <setting_info_row name="row_updates_firmware_managed" label="Software Updates" icon="info_outline">
             <text_muted name="value" text="Managed by your firmware"/>
           </setting_info_row>

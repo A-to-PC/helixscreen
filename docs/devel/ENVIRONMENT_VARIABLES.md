@@ -32,7 +32,8 @@ Only these keys are read; any other key is ignored with one logged warning per k
 `HELIX_ALSA_DEVICE`, `HELIX_AUTO_QUIT_MS`, `HELIX_AUTO_SCREENSHOT`, `HELIX_BACKLIGHT_DEVICE`,
 `HELIX_COLOR_SWAP_RB`, `HELIX_DEBUG`, `HELIX_DEBUG_TOUCH`, `HELIX_DIAGNOSTIC_UPLOADS`,
 `HELIX_DISABLE_AUTO_UPDATES`, `HELIX_DISPLAY_BACKEND`, `HELIX_DISPLAY_ROTATION`, `HELIX_DPI`,
-`HELIX_DRM_DEVICE`, `HELIX_FB_DEVICE`, `HELIX_GCODE_MODE`,
+`HELIX_DRM_DEVICE`, `HELIX_FB_DEVICE`, `HELIX_FIRMWARE_UPDATE_AUTOCHECK_CMD`,
+`HELIX_FIRMWARE_UPDATE_CHECK_CMD`, `HELIX_FIRMWARE_UPDATE_INSTALL_CMD`, `HELIX_GCODE_MODE`,
 `HELIX_GCODE_STREAMING`, `HELIX_KEYBOARD_DEVICE`, `HELIX_LOG_DEST`, `HELIX_LOG_FILE`,
 `HELIX_LOG_LEVEL`, `HELIX_MOUSE_DEVICE`, `HELIX_NICE`, `HELIX_NO_SPLASH`, `HELIX_PWM_SOUND`,
 `HELIX_REMOTE_CONTROL`, `HELIX_REMOTE_HTTP_TOKEN`, `HELIX_REMOTE_SOCKET`, `HELIX_REQUIRE_POINTER`, `HELIX_SCREEN_SIZE`, `HELIX_SCROLL_GUARD`,
@@ -2261,6 +2262,59 @@ The platform default lives in `helix::platform_defaults_to_external_updates()` (
 The result is cached in a function-local static on first call, so changing the environment mid-process has no effect.
 
 In-app updates are suppressed when *either* this flag is truthy *or* self-update is physically impossible (`self_update_supported()` tests write permission on the install root's parent, since the update renames the root). The whitespace trim exists because `helixscreen.env` values routinely carry a stray trailing space.
+
+### `HELIX_FIRMWARE_UPDATE_CHECK_CMD` / `HELIX_FIRMWARE_UPDATE_INSTALL_CMD`
+
+Give a firmware-managed install working update buttons. A firmware that owns updates
+(`updates_externally_managed()` true) usually leaves the Updates screen with only a
+"Managed by your firmware" notice; these name the G-code macro a user taps to check
+for, or install, the firmware's own update, and the notice becomes real
+**Check for Updates** / **Install Update** rows that send them.
+
+| Property | Value |
+|----------|-------|
+| **Values** | A G-code command, e.g. `CHECK_FIRMWARE_UPDATES` / `UPDATE_FIRMWARE`. Surrounding whitespace trimmed; empty or all-whitespace counts as unset. |
+| **Default** | Unset — the firmware-managed notice stays as it is |
+| **File** | `src/app_globals.cpp` (`firmware_update_check_cmd()` / `firmware_update_install_cmd()`), `src/ui/ui_settings_updates.cpp` (the rows), `src/ui/ui_panel_settings.cpp` (the gate subjects) |
+
+```bash
+# In helixscreen.env or the firmware's service environment:
+HELIX_DISABLE_AUTO_UPDATES=1
+HELIX_FIRMWARE_UPDATE_CHECK_CMD=CHECK_FIRMWARE_UPDATES
+HELIX_FIRMWARE_UPDATE_INSTALL_CMD=UPDATE_FIRMWARE
+HELIX_FIRMWARE_UPDATE_AUTOCHECK_CMD=SET_UPDATE_AUTOCHECK
+```
+
+**They arm UI only on an externally-managed install.** On a self-updating install the
+in-app updater owns those rows and these are ignored. Each row appears independently:
+a firmware can offer check without install.
+
+**The console carries the feedback.** The macro's G-code RPC only proves the send; the
+firmware reports progress by emitting Klipper console lines whose text (after Klipper's
+own `// ` / `echo: ` prefix) opens with `check:` or `install:` — for example
+`RESPOND MSG="check: 6 package(s) waiting"` or `M118 install: done -- power cycle the
+printer to finish`. HelixScreen mirrors the text after that prefix into the matching
+row's description, so the firmware's own words are what the user reads. Lines with any
+other shape are ignored. Install asks for confirmation first and is refused while a
+print holds the machine; the send uses the five-minute macro timeout, since an install
+downloads packages while Klipper's G-code lock is held.
+
+These are commands the printer will execute, but they grant nothing new: anyone who can
+write `helixscreen.env` through Moonraker's file manager can already send arbitrary
+G-code through Moonraker itself.
+
+**`HELIX_FIRMWARE_UPDATE_AUTOCHECK_CMD`** is the third, optional member of the family:
+the command that owns the firmware's *automatic* update check, for firmwares whose
+updater polls on a schedule. When set (again only on an externally-managed install),
+the Updates screen adds a "Check for Updates Automatically" toggle. The firmware holds
+the flag; HelixScreen never persists it. The contract: sent **bare**, the command
+reports the current state; sent with **` ENABLE=1`** or **` ENABLE=0`** appended, it
+sets it; either way the firmware answers with a console line reading `autocheck: on`
+or `autocheck: off` (after Klipper's own prefix), which is what the toggle follows.
+The overlay sends the bare form each time it opens, so the switch shows the printer's
+truth even when something else changed it. A send the printer refuses puts the switch
+back and toasts the error. Turning the toggle off silences only the schedule — the
+manual Check row keeps working, and nothing installs on its own in either state.
 
 ---
 

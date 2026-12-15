@@ -130,6 +130,28 @@ void SettingsPanel::init_subjects() {
                            (install_suppressed && !externally_managed) ? 1 : 0,
                            "updates_unavailable", subjects_);
 
+    // A firmware that manages updates can also declare the macro a user runs to
+    // check or install, which turns the static notice into working rows. Gated
+    // on the commands, not the HELIX_DISABLE_AUTO_UPDATES flag: external
+    // management can come from the platform default alone.
+    const bool fw_check = externally_managed && !firmware_update_check_cmd().empty();
+    const bool fw_install = externally_managed && !firmware_update_install_cmd().empty();
+    UI_MANAGED_SUBJECT_INT(updates_fw_check_available_subject_, fw_check ? 1 : 0,
+                           "updates_fw_check_available", subjects_);
+    UI_MANAGED_SUBJECT_INT(updates_fw_install_available_subject_, fw_install ? 1 : 0,
+                           "updates_fw_install_available", subjects_);
+    const bool fw_autocheck = externally_managed && !firmware_update_autocheck_cmd().empty();
+    UI_MANAGED_SUBJECT_INT(updates_fw_autocheck_available_subject_, fw_autocheck ? 1 : 0,
+                           "updates_fw_autocheck_available", subjects_);
+    // 1 until the firmware says otherwise: the overlay queries the real state
+    // when it opens, and shipped firmwares default the auto-check on.
+    UI_MANAGED_SUBJECT_INT(updates_fw_autocheck_enabled_subject_, 1,
+                           "updates_fw_autocheck_enabled", subjects_);
+    UI_MANAGED_SUBJECT_STRING(updates_fw_check_status_subject_, updates_fw_check_status_buf_, "",
+                              "updates_fw_check_status", subjects_);
+    UI_MANAGED_SUBJECT_STRING(updates_fw_install_status_subject_, updates_fw_install_status_buf_,
+                              "", "updates_fw_install_status", subjects_);
+
     // 0 until Application::init_plugins loads at least one plugin, so the row
     // stays hidden until there is something to show
     UI_MANAGED_SUBJECT_INT(plugins_available_subject_, 0, "settings_plugins_available", subjects_);
@@ -175,6 +197,22 @@ void SettingsPanel::deinit_subjects() {
 
     subjects_initialized_ = false;
     spdlog::debug("[{}] Subjects deinitialized", get_name());
+}
+
+void SettingsPanel::set_firmware_update_status(bool install, const char* text) {
+    if (!subjects_initialized_ || text == nullptr) {
+        return;
+    }
+    lv_subject_copy_string(install ? &updates_fw_install_status_subject_
+                                   : &updates_fw_check_status_subject_,
+                           text);
+}
+
+void SettingsPanel::set_firmware_autocheck_enabled(bool enabled) {
+    if (!subjects_initialized_) {
+        return;
+    }
+    lv_subject_set_int(&updates_fw_autocheck_enabled_subject_, enabled ? 1 : 0);
 }
 
 void SettingsPanel::setup(lv_obj_t* panel, lv_obj_t* parent_screen) {

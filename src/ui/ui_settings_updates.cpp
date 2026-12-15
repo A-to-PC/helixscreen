@@ -8,13 +8,20 @@
 #include "ui_modal.h"
 #include "ui_toast_manager.h"
 
+#include "app_globals.h"
+#include "core/text_io.h"
+#include "gcode_response_lines.h"
 #include "helix_version.h"
+#include "i_moonraker_api.h"
+#include "i_moonraker_client.h"
 #include "lvgl.h"
 #include "platform_info.h"
+#include "printer_state.h"
 #include "system/config_trust.h"
 #include "system/update_checker.h"
 #include "system_settings_manager.h"
 #include "ui/ui_widget_helpers.h"
+#include "ui_panel_settings.h"
 
 #include <spdlog/fmt/fmt.h>
 #include <spdlog/spdlog.h>
@@ -104,6 +111,31 @@ void UpdatesSettingsOverlay::register_callbacks() {
                  get_updates_settings_overlay().show_update_download_modal();
              }
          }},
+        {"on_fw_check_updates_clicked",
+         [](lv_event_t*) {
+             spdlog::info("[UpdatesSettings] Firmware update check requested");
+             get_updates_settings_overlay().send_firmware_update_cmd(false);
+         }},
+        {"on_fw_install_update_clicked",
+         [](lv_event_t*) {
+             spdlog::info("[UpdatesSettings] Firmware update install requested");
+             auto& self = get_updates_settings_overlay();
+             helix::ui::ConfirmOptions options;
+             options.owner_token = self.object_lifetime_.token();
+             helix::ui::modal_confirm(
+                 lv_tr("Install Update"),
+                 lv_tr("Download and install the waiting firmware update? The row "
+                       "below the button reports progress."),
+                 ModalSeverity::Warning, lv_tr("Install"),
+                 [] { get_updates_settings_overlay().send_firmware_update_cmd(true); }, options);
+         }},
+        {"on_fw_autocheck_toggled",
+         [](lv_event_t* e) {
+             const bool enabled = helix::ui::event_checked(e);
+             spdlog::info("[UpdatesSettings] Firmware auto-check toggled {}",
+                          enabled ? "on" : "off");
+             get_updates_settings_overlay().send_firmware_autocheck(enabled);
+         }},
         {"on_about_updates_unavailable_clicked",
          [](lv_event_t*) {
              spdlog::info("[UpdatesSettings] Updates-unavailable notice tapped");
@@ -149,6 +181,181 @@ void UpdatesSettingsOverlay::on_activate() {
     OverlayBase::on_activate();
     sync_update_channel_rows(overlay_root_,
                              static_cast<int>(UpdateChecker::instance().get_channel()));
+
+    // The firmware owns the auto-check flag, so ask for the real state each
+    // time this opens: the toggle must show what is true on the printer, not
+    // what this screen last sent. Sent bare, the command only reports. Errors
+    // are logged, nothing more — klippy being down just leaves the optimistic
+    // default showing, and the error router has nothing to add
+    // (caller_surfaces_errors=false).
+    if (updates_externally_managed() && !firmware_update_autocheck_cmd().empty()) {
+        if (auto* api = get_moonraker_api()) {
+            subscribe_firmware_console();
+            api->execute_gcode(
+                firmware_update_autocheck_cmd(),
+                object_lifetime_.bg_cb("UpdatesSettings::autocheck_query_ok",
+                                       [] {
+                                           // The "autocheck:" console line carries the answer.
+                                       }),
+                object_lifetime_.bg_cb(
+                    "UpdatesSettings::autocheck_query_err",
+                    [](const MoonrakerError& err) {
+                        spdlog::debug("[UpdatesSettings] Auto-check state query failed: {}",
+                                      err.message);
+                    }),
+                0, false, nullptr, /*caller_surfaces_errors=*/false);
+        }
+    }
+}
+
+namespace {
+/// One registration per process: a single lazy_global instance exists, and
+/// subscribe_firmware_console() guards re-registration, so a constant name is
+/// unambiguous. Unregistered in the destructor (printer switch).
+constexpr const char* kFwConsoleHandler = "UpdatesSettingsOverlay::fw_console";
+} // namespace
+
+UpdatesSettingsOverlay::~UpdatesSettingsOverlay() {
+    unsubscribe_firmware_console();
+}
+
+void UpdatesSettingsOverlay::send_firmware_update_cmd(bool install) {
+    const std::string& cmd = install ? firmware_update_install_cmd() : firmware_update_check_cmd();
+    if (cmd.empty()) {
+        return;
+    }
+    // A print can start while the confirm dialog is open, so gate at send time,
+    // not at row visibility. An update swaps the packages Klipper runs from.
+    if (install && lv_subject_get_int(get_printer_state()
+                                          .print_state()
+                                          .get_machine_motion_blocked_subject()) != 0) {
+        get_global_settings_panel().set_firmware_update_status(
+            true, lv_tr("Not available while printing"));
+        return;
+    }
+    auto* api = get_moonraker_api();
+    if (!api) {
+        spdlog::warn("[UpdatesSettings] Firmware update command with no API available");
+        return;
+    }
+    subscribe_firmware_console();
+    get_global_settings_panel().set_firmware_update_status(
+        install, install ? lv_tr("Installing...") : lv_tr("Checking..."));
+    spdlog::info("[UpdatesSettings] Sending firmware update {} command: {}",
+                 install ? "install" : "check", cmd);
+    // The macro timeout, not the default: an install downloads packages. The
+    // console listener carries the real outcome; on_error covers a send the
+    // printer refused outright (klippy down, shutdown state).
+    api->execute_gcode(
+        cmd,
+        object_lifetime_.bg_cb("UpdatesSettings::fw_cmd_ok",
+                               [] {
+                                   // The firmware's own console lines report the result.
+                               }),
+        object_lifetime_.bg_cb("UpdatesSettings::fw_cmd_err",
+                               [install](const MoonrakerError& err) {
+                                   get_global_settings_panel().set_firmware_update_status(
+                                       install, err.message.c_str());
+                               }),
+        IMoonrakerAPI::kMacroTimeoutMs);
+}
+
+void UpdatesSettingsOverlay::send_firmware_autocheck(bool enabled) {
+    const std::string& cmd = firmware_update_autocheck_cmd();
+    if (cmd.empty()) {
+        return;
+    }
+    auto* api = get_moonraker_api();
+    if (!api) {
+        return;
+    }
+    subscribe_firmware_console();
+    // Optimistic: the switch already shows the user's choice, so the subject
+    // follows it; a refused send below puts both back.
+    get_global_settings_panel().set_firmware_autocheck_enabled(enabled);
+    spdlog::info("[UpdatesSettings] Setting firmware auto-check {}", enabled ? "on" : "off");
+    api->execute_gcode(
+        fmt::format("{} ENABLE={}", cmd, enabled ? 1 : 0),
+        object_lifetime_.bg_cb("UpdatesSettings::autocheck_set_ok",
+                               [] {
+                                   // The "autocheck:" console line confirms the new state.
+                               }),
+        object_lifetime_.bg_cb("UpdatesSettings::autocheck_set_err",
+                               [enabled](const MoonrakerError& err) {
+                                   // The firmware never heard it: put the switch back and say why.
+                                   get_global_settings_panel().set_firmware_autocheck_enabled(
+                                       !enabled);
+                                   ToastManager::instance().show(ToastSeverity::WARNING,
+                                                                 err.message.c_str(), 3000);
+                               }));
+}
+
+void UpdatesSettingsOverlay::subscribe_firmware_console() {
+    if (fw_console_subscribed_) {
+        return;
+    }
+    auto* client = get_moonraker_client();
+    if (!client) {
+        return;
+    }
+    // WS thread -> bg_cb copies the frame and queues the body to the main
+    // thread. object_lifetime_, not lifetime_: the firmware's updater reports
+    // after its macro's RPC has returned, and an install's closing line
+    // ("power cycle to finish") must land even if the user navigated away.
+    client->register_method_callback(
+        "notify_gcode_response", kFwConsoleHandler,
+        object_lifetime_.bg_cb("UpdatesSettings::fw_console", [this](const nlohmann::json& msg) {
+            helix::for_each_gcode_response_line(
+                msg, [this](const std::string& line) { on_firmware_console_line(line); });
+        }));
+    fw_console_subscribed_ = true;
+}
+
+void UpdatesSettingsOverlay::unsubscribe_firmware_console() {
+    if (!fw_console_subscribed_) {
+        return;
+    }
+    if (auto* client = get_moonraker_client()) {
+        client->unregister_method_callback("notify_gcode_response", kFwConsoleHandler);
+    }
+    fw_console_subscribed_ = false;
+}
+
+void UpdatesSettingsOverlay::on_firmware_console_line(const std::string& raw) {
+    // The contract with the firmware (ENVIRONMENT_VARIABLES.md,
+    // HELIX_FIRMWARE_UPDATE_CHECK_CMD): status lines open with "check:" or
+    // "install:" under Klipper's own respond prefix. Everything else on the
+    // console broadcast is someone else's.
+    std::string line = raw;
+    if (line.rfind("// ", 0) == 0) {
+        line.erase(0, 3);
+    } else if (line.rfind("echo: ", 0) == 0) {
+        line.erase(0, 6);
+    }
+    if (line.rfind("autocheck:", 0) == 0) {
+        const std::string v(helix::text_io::trim(line.substr(10)));
+        if (v == "on" || v == "1") {
+            get_global_settings_panel().set_firmware_autocheck_enabled(true);
+        } else if (v == "off" || v == "0") {
+            get_global_settings_panel().set_firmware_autocheck_enabled(false);
+        }
+        return;
+    }
+    bool install = false;
+    std::size_t skip = 0;
+    if (line.rfind("check:", 0) == 0) {
+        skip = 6;
+    } else if (line.rfind("install:", 0) == 0) {
+        install = true;
+        skip = 8;
+    } else {
+        return;
+    }
+    const std::string status(helix::text_io::trim(line.substr(skip)));
+    if (status.empty()) {
+        return;
+    }
+    get_global_settings_panel().set_firmware_update_status(install, status.c_str());
 }
 
 void UpdatesSettingsOverlay::show_update_download_modal(bool start_immediately) {

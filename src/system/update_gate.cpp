@@ -5,6 +5,7 @@
 // app_globals.cpp, which the test link leaves out, so the tests exercise these bodies.
 
 #include "app_globals.h"
+#include "core/text_io.h"
 #include "env_knobs.h"
 #include "system/helix_paths.h"
 
@@ -85,4 +86,11 @@ bool compute_self_update_supported(const std::string& install_root, bool can_esc
 
 bool compute_update_install_suppressed(bool externally_managed, bool self_update_ok) {
     return externally_managed || !self_update_ok;
+}
+
+std::string normalize_firmware_update_cmd(const char* value) {
+    if (value == nullptr) {
+        return {};
+    }
+    return std::string(helix::text_io::trim(value));
 }

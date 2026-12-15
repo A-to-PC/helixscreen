@@ -525,6 +525,24 @@ bool updates_externally_managed() {
     return cached;
 }
 
+const std::string& firmware_update_check_cmd() {
+    static const std::string cached =
+        normalize_firmware_update_cmd(std::getenv("HELIX_FIRMWARE_UPDATE_CHECK_CMD"));
+    return cached;
+}
+
+const std::string& firmware_update_install_cmd() {
+    static const std::string cached =
+        normalize_firmware_update_cmd(std::getenv("HELIX_FIRMWARE_UPDATE_INSTALL_CMD"));
+    return cached;
+}
+
+const std::string& firmware_update_autocheck_cmd() {
+    static const std::string cached =
+        normalize_firmware_update_cmd(std::getenv("HELIX_FIRMWARE_UPDATE_AUTOCHECK_CMD"));
+    return cached;
+}
+
 // Run `sudo -n true` and report whether it exited 0. `-n` is non-interactive:
 // with NOPASSWD sudoers it succeeds immediately, otherwise it fails immediately
 // rather than prompting, which matches how install.sh runs (forked with no tty).

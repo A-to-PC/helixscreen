@@ -102,6 +102,28 @@ class SettingsPanel : public PanelBase {
         return parent_screen_;
     }
 
+    /**
+     * @brief Write the status line under a firmware-declared update row
+     *
+     * Feeds "updates_fw_check_status" / "updates_fw_install_status", which the
+     * Updates overlay binds as the row descriptions. Main thread only. A no-op
+     * before init_subjects().
+     *
+     * @param install true for the Install row, false for the Check row
+     * @param text    New status text; "" clears the line (the row hides it)
+     */
+    void set_firmware_update_status(bool install, const char* text);
+
+    /**
+     * @brief Reflect the firmware's automatic-update-check state
+     *
+     * Feeds "updates_fw_autocheck_enabled", which drives the Updates overlay's
+     * toggle. Called from the overlay when an "autocheck:" console line
+     * arrives, and optimistically when the user flips the switch. Main thread
+     * only. A no-op before init_subjects().
+     */
+    void set_firmware_autocheck_enabled(bool enabled);
+
     friend class SettingsPanelTestAccess;
 
   private:
@@ -134,6 +156,21 @@ class SettingsPanel : public PanelBase {
     // neutral "updates aren't available" notice, mutually exclusive with the
     // firmware-managed notice above.
     lv_subject_t updates_unavailable_subject_{};
+    // 1 when the firmware that manages updates also declares a macro for the
+    // user to run (HELIX_FIRMWARE_UPDATE_CHECK_CMD / _INSTALL_CMD): unhides the
+    // working Check / Install rows on an otherwise notice-only install.
+    lv_subject_t updates_fw_check_available_subject_{};
+    lv_subject_t updates_fw_install_available_subject_{};
+    lv_subject_t updates_fw_autocheck_available_subject_{};
+    // The firmware's auto-check flag as last reported ("autocheck:" console
+    // line) or optimistically set by the toggle; 1 until the firmware says.
+    lv_subject_t updates_fw_autocheck_enabled_subject_{};
+    // Status line under each firmware-declared row: what the firmware's own
+    // console output last said ("6 package(s) waiting", "done -- power cycle").
+    lv_subject_t updates_fw_check_status_subject_{};
+    lv_subject_t updates_fw_install_status_subject_{};
+    char updates_fw_check_status_buf_[128];
+    char updates_fw_install_status_buf_[128];
     // 1 once a plugin host exists: unhides the Plugins row (settings_panel.xml)
     lv_subject_t plugins_available_subject_{};
 

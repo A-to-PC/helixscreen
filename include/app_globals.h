@@ -519,6 +519,29 @@ bool compute_updates_externally_managed(const char* disable_auto_updates, bool p
 // the list). Read once and cached (like app_get_install_root()).
 bool updates_externally_managed();
 
+// The G-code command a firmware-managed install designates for a user-initiated
+// update check / install (HELIX_FIRMWARE_UPDATE_CHECK_CMD /
+// HELIX_FIRMWARE_UPDATE_INSTALL_CMD). Empty when the firmware declares none, in
+// which case the Updates screen shows the static "managed by your firmware"
+// notice instead of working rows. The commands only arm UI on an
+// externally-managed install: a self-updating install ignores them. Read once
+// and cached.
+const std::string& firmware_update_check_cmd();
+const std::string& firmware_update_install_cmd();
+
+// The G-code command that owns the firmware's automatic update check
+// (HELIX_FIRMWARE_UPDATE_AUTOCHECK_CMD). Sent bare it reports the current
+// state; with " ENABLE=0" / " ENABLE=1" appended it sets it. The firmware
+// answers through the console ("autocheck: on" / "autocheck: off"), which is
+// what keeps the Updates screen's toggle true to the printer rather than to
+// whatever this install last sent. Empty when the firmware declares none.
+const std::string& firmware_update_autocheck_cmd();
+
+// Pure half of the two accessors above, in update_gate.cpp so the test link
+// gets it: trims surrounding whitespace, and an unset or all-whitespace value
+// is the empty string (helixscreen.env values routinely carry a stray space).
+std::string normalize_firmware_update_cmd(const char* value);
+
 // Can this process obtain root for the install swap? True when already euid 0,
 // or when `sudo -n true` succeeds (passwordless sudo). This mirrors what
 // install.sh actually does: check_permissions() sets SUDO="sudo" on Pi-class
