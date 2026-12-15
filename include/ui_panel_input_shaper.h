@@ -570,6 +570,13 @@ class InputShaperPanel : public OverlayBase {
 // Defined out of line: the ESP32 build, which excludes this panel, supplies its own.
 InputShaperPanel& get_global_input_shaper_panel();
 
+namespace helix::ui {
+// Open the input shaper panel with its Moonraker API wired in, so the Calibrate
+// buttons have a calibrator. Both doors -- the Settings accelerometer chip and
+// the Advanced row -- go through here.
+void open_input_shaper_panel(lv_obj_t* parent_screen);
+} // namespace helix::ui
+
 /**
  * @brief Register XML event callbacks for input shaper panel
  *

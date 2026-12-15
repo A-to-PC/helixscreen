@@ -91,19 +91,30 @@ void init_input_shaper_row_handler() {
     spdlog::trace("[InputShaper] Row click callback registered");
 }
 
-/**
- * @brief Row click handler for opening input shaper from Advanced panel
- */
-static void on_input_shaper_row_clicked(lv_event_t* e) {
-    (void)e;
-    spdlog::debug("[InputShaper] Input Shaping row clicked");
+namespace helix::ui {
 
+// Open the input shaper panel with its Moonraker API wired in, so the Calibrate
+// buttons have a calibrator. Both doors -- the Settings accelerometer chip and
+// the Advanced row -- go through here.
+void open_input_shaper_panel(lv_obj_t* parent_screen) {
     auto& panel = get_global_input_shaper_panel();
-    // set_api() rebuilds the calibrator, which would drop an in-flight preflight.
+    // The calibrator is built in set_api(); without it the panel opens but every
+    // Calibrate button fails with "calibrator not available" and, being idle
+    // rather than measuring, swallows the error silently. Guard on the root so a
+    // reopen does not rebuild the calibrator and drop an in-flight preflight.
     if (!panel.get_root()) {
         panel.set_api(get_moonraker_client(), get_moonraker_api());
     }
-    panel.show(lv_display_get_screen_active(nullptr));
+    panel.show(parent_screen);
+}
+
+} // namespace helix::ui
+
+// Row click handler for opening the input shaper from the Advanced panel.
+static void on_input_shaper_row_clicked(lv_event_t* e) {
+    (void)e;
+    spdlog::debug("[InputShaper] Input Shaping row clicked");
+    helix::ui::open_input_shaper_panel(lv_display_get_screen_active(nullptr));
 }
 
 // ============================================================================
