@@ -74,11 +74,20 @@
                               label="Check for Updates" icon="refresh" bind_description="updates_fw_check_status"
                               description_min_bp="0" callback="on_fw_check_updates_clicked"/>
         </lv_obj>
-        <lv_obj name="container_fw_install_update" width="100%" style_pad_all="0" scrollable="false">
+        <lv_obj name="container_fw_install_update" width="100%" style_pad_all="0" scrollable="false"
+                flex_flow="column">
           <bind_flag_if_eq subject="updates_fw_install_available" flag="hidden" ref_value="0"/>
           <setting_action_row name="row_fw_install_update"
                               label="Install Update" icon="download" bind_description="updates_fw_install_status"
                               description_min_bp="0" callback="on_fw_install_update_clicked"/>
+          <!-- Fills one step per package while an install runs, from the
+               firmware's "install: progress <n>/<total>" lines; 0 hides it. -->
+          <lv_obj name="container_fw_install_progress" width="100%" scrollable="false"
+                  style_pad_all="0" style_pad_left="#space_md" style_pad_right="#space_md"
+                  style_pad_bottom="#space_sm">
+            <bind_flag_if_eq subject="updates_fw_install_progress" flag="hidden" ref_value="0"/>
+            <progress_bar name="fw_install_progress_bar" bind_value="updates_fw_install_progress"/>
+          </lv_obj>
         </lv_obj>
         <!-- The firmware's periodic check, as a choice rather than a policy:
              off means the printer never mentions updates until the user asks,

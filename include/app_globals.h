@@ -537,6 +537,14 @@ const std::string& firmware_update_install_cmd();
 // whatever this install last sent. Empty when the firmware declares none.
 const std::string& firmware_update_autocheck_cmd();
 
+// The G-code command that repeats the firmware's last update check result
+// without polling the network (HELIX_FIRMWARE_UPDATE_STATUS_CMD). It answers on
+// the console in the same "check: ..." form as the check command, and prints
+// nothing when no update is known to be waiting. Sent on every connect, so a
+// result the firmware's own timer found before the screen was up still reaches
+// the notification bell. Empty when the firmware declares none.
+const std::string& firmware_update_status_cmd();
+
 // Pure half of the two accessors above, in update_gate.cpp so the test link
 // gets it: trims surrounding whitespace, and an unset or all-whitespace value
 // is the empty string (helixscreen.env values routinely carry a stray space).

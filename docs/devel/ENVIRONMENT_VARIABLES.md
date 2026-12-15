@@ -33,7 +33,8 @@ Only these keys are read; any other key is ignored with one logged warning per k
 `HELIX_COLOR_SWAP_RB`, `HELIX_DEBUG`, `HELIX_DEBUG_TOUCH`, `HELIX_DIAGNOSTIC_UPLOADS`,
 `HELIX_DISABLE_AUTO_UPDATES`, `HELIX_DISPLAY_BACKEND`, `HELIX_DISPLAY_ROTATION`, `HELIX_DPI`,
 `HELIX_DRM_DEVICE`, `HELIX_FB_DEVICE`, `HELIX_FIRMWARE_UPDATE_AUTOCHECK_CMD`,
-`HELIX_FIRMWARE_UPDATE_CHECK_CMD`, `HELIX_FIRMWARE_UPDATE_INSTALL_CMD`, `HELIX_GCODE_MODE`,
+`HELIX_FIRMWARE_UPDATE_CHECK_CMD`, `HELIX_FIRMWARE_UPDATE_INSTALL_CMD`,
+`HELIX_FIRMWARE_UPDATE_STATUS_CMD`, `HELIX_GCODE_MODE`,
 `HELIX_GCODE_STREAMING`, `HELIX_KEYBOARD_DEVICE`, `HELIX_LOG_DEST`, `HELIX_LOG_FILE`,
 `HELIX_LOG_LEVEL`, `HELIX_MOUSE_DEVICE`, `HELIX_NICE`, `HELIX_NO_SPLASH`, `HELIX_PWM_SOUND`,
 `HELIX_REMOTE_CONTROL`, `HELIX_REMOTE_HTTP_TOKEN`, `HELIX_REMOTE_SOCKET`, `HELIX_REQUIRE_POINTER`, `HELIX_SCREEN_SIZE`, `HELIX_SCROLL_GUARD`,
@@ -2283,6 +2284,7 @@ HELIX_DISABLE_AUTO_UPDATES=1
 HELIX_FIRMWARE_UPDATE_CHECK_CMD=CHECK_FIRMWARE_UPDATES
 HELIX_FIRMWARE_UPDATE_INSTALL_CMD=UPDATE_FIRMWARE
 HELIX_FIRMWARE_UPDATE_AUTOCHECK_CMD=SET_UPDATE_AUTOCHECK
+HELIX_FIRMWARE_UPDATE_STATUS_CMD=_FIRMWARE_UPDATE_STATUS
 ```
 
 **They arm UI only on an externally-managed install.** On a self-updating install the
@@ -2315,6 +2317,17 @@ The overlay sends the bare form each time it opens, so the switch shows the prin
 truth even when something else changed it. A send the printer refuses puts the switch
 back and toasts the error. Turning the toggle off silences only the schedule — the
 manual Check row keeps working, and nothing installs on its own in either state.
+
+**`HELIX_FIRMWARE_UPDATE_STATUS_CMD`** is the fourth, optional member: a command that
+repeats the firmware's last check result without polling the network, answering with
+the same `check: <N> package(s) waiting ...` line (or nothing when none is known to be
+waiting). HelixScreen sends it on every connect and listens to the console from then
+on, so a result the firmware's own timer found, before or after the screen came up,
+lands on the notification bell as "N updates are waiting. Tap to install." Tapping it
+opens the Updates screen with the install confirm up. Each waiting count notifies once;
+`check: up to date` or `install: done` clears it. While an install runs, a firmware may
+also print `install: progress <step>/<total> <package>` per package, which fills a
+progress bar under the Install row (`src/system/firmware_update_watcher.cpp`).
 
 ---
 

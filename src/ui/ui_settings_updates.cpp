@@ -18,6 +18,7 @@
 #include "platform_info.h"
 #include "printer_state.h"
 #include "system/config_trust.h"
+#include "system/firmware_update_watcher.h"
 #include "system/update_checker.h"
 #include "system_settings_manager.h"
 #include "ui/ui_widget_helpers.h"
@@ -119,15 +120,7 @@ void UpdatesSettingsOverlay::register_callbacks() {
         {"on_fw_install_update_clicked",
          [](lv_event_t*) {
              spdlog::info("[UpdatesSettings] Firmware update install requested");
-             auto& self = get_updates_settings_overlay();
-             helix::ui::ConfirmOptions options;
-             options.owner_token = self.object_lifetime_.token();
-             helix::ui::modal_confirm(
-                 lv_tr("Install Update"),
-                 lv_tr("Download and install the waiting firmware update? The row "
-                       "below the button reports progress."),
-                 ModalSeverity::Warning, lv_tr("Install"),
-                 [] { get_updates_settings_overlay().send_firmware_update_cmd(true); }, options);
+             get_updates_settings_overlay().confirm_firmware_install();
          }},
         {"on_fw_autocheck_toggled",
          [](lv_event_t* e) {
@@ -217,6 +210,17 @@ constexpr const char* kFwConsoleHandler = "UpdatesSettingsOverlay::fw_console";
 
 UpdatesSettingsOverlay::~UpdatesSettingsOverlay() {
     unsubscribe_firmware_console();
+}
+
+void UpdatesSettingsOverlay::confirm_firmware_install() {
+    helix::ui::ConfirmOptions options;
+    options.owner_token = object_lifetime_.token();
+    helix::ui::modal_confirm(
+        lv_tr("Install Update"),
+        lv_tr("Download and install the waiting firmware update? The row "
+              "below the button reports progress."),
+        ModalSeverity::Warning, lv_tr("Install"),
+        [] { get_updates_settings_overlay().send_firmware_update_cmd(true); }, options);
 }
 
 void UpdatesSettingsOverlay::send_firmware_update_cmd(bool install) {
@@ -354,6 +358,20 @@ void UpdatesSettingsOverlay::on_firmware_console_line(const std::string& raw) {
     const std::string status(helix::text_io::trim(line.substr(skip)));
     if (status.empty()) {
         return;
+    }
+    if (install) {
+        // One line per package while it installs: a bar that fills, and a
+        // readable line instead of the raw step marker.
+        if (auto step = helix::parse_firmware_install_step(status)) {
+            get_global_settings_panel().set_firmware_install_progress(step->percent());
+            const std::string text =
+                fmt::format(lv_tr("Installing {} of {}: {}"), step->step, step->total,
+                            step->package);
+            get_global_settings_panel().set_firmware_update_status(true, text.c_str());
+            return;
+        }
+        // Any other install line ends the run (done, refused, failed, nothing to do).
+        get_global_settings_panel().set_firmware_install_progress(0);
     }
     get_global_settings_panel().set_firmware_update_status(install, status.c_str());
 }

@@ -151,6 +151,9 @@ void SettingsPanel::init_subjects() {
                               "updates_fw_check_status", subjects_);
     UI_MANAGED_SUBJECT_STRING(updates_fw_install_status_subject_, updates_fw_install_status_buf_,
                               "", "updates_fw_install_status", subjects_);
+    // 0 hides the bar: it only means something while an install is running.
+    UI_MANAGED_SUBJECT_INT(updates_fw_install_progress_subject_, 0, "updates_fw_install_progress",
+                           subjects_);
 
     // 0 until Application::init_plugins loads at least one plugin, so the row
     // stays hidden until there is something to show
@@ -206,6 +209,13 @@ void SettingsPanel::set_firmware_update_status(bool install, const char* text) {
     lv_subject_copy_string(install ? &updates_fw_install_status_subject_
                                    : &updates_fw_check_status_subject_,
                            text);
+}
+
+void SettingsPanel::set_firmware_install_progress(int percent) {
+    if (!subjects_initialized_) {
+        return;
+    }
+    lv_subject_set_int(&updates_fw_install_progress_subject_, std::clamp(percent, 0, 100));
 }
 
 void SettingsPanel::set_firmware_autocheck_enabled(bool enabled) {

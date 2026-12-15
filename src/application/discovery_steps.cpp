@@ -17,6 +17,7 @@
 #include "core/update_queue.h"
 #include "filament_temperature_source.h"
 #include "hardware_setup_prompter.h"
+#include "system/firmware_update_watcher.h"
 #include "power_device_state.h"
 #include "printer_state.h"
 #include "remote_screen_service.h"
@@ -125,6 +126,12 @@ void auto_update_check_step(DiscoveryContext&) {
     UpdateChecker::instance().start_auto_check();
 }
 
+// Firmware-managed updates: hear the firmware updater's result from connect, and put a
+// waiting update on the notification bell.
+void firmware_update_watch_step(DiscoveryContext& ctx) {
+    FirmwareUpdateWatcher::instance().attach(ctx.client, ctx.api);
+}
+
 // Bring moonraker.conf's update channel back in line with the app's. Every connect
 // runs it, so an install whose stanza drifted heals without a channel change.
 void moonraker_update_channel_step(DiscoveryContext&) {
@@ -179,6 +186,7 @@ constexpr DiscoveryStep kTailSteps[] = {
     {"telemetry", false, telemetry_step, "post_telemetry"},
     {"spoolman_sync", false, spoolman_sync_step, nullptr},
     {"auto_update_check", false, auto_update_check_step, nullptr},
+    {"firmware_update_watch", false, firmware_update_watch_step, nullptr},
     {"moonraker_update_channel", false, moonraker_update_channel_step, nullptr},
     {"filament_temperatures", false, filament_temperatures_step, nullptr},
     {"remote_screen_webcam", false, remote_screen_webcam_step, nullptr},

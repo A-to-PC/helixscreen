@@ -54,6 +54,14 @@ class UpdatesSettingsOverlay : public OverlayBase {
     void send_firmware_update_cmd(bool install);
 
     /**
+     * @brief Ask before installing the waiting firmware update
+     *
+     * The confirm the Install row raises, also reached from the notification
+     * bell; Install sends send_firmware_update_cmd(true). Main thread only.
+     */
+    void confirm_firmware_install();
+
+    /**
      * @brief Set the firmware's automatic update check on or off
      *
      * Sends HELIX_FIRMWARE_UPDATE_AUTOCHECK_CMD with ENABLE=0/1 and keeps the

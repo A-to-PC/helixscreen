@@ -115,6 +115,14 @@ class SettingsPanel : public PanelBase {
     void set_firmware_update_status(bool install, const char* text);
 
     /**
+     * @brief Fill the Install row's progress bar
+     *
+     * Feeds "updates_fw_install_progress" (0-100). The bar shows while it is
+     * above 0, so 0 hides it. Main thread only. A no-op before init_subjects().
+     */
+    void set_firmware_install_progress(int percent);
+
+    /**
      * @brief Reflect the firmware's automatic-update-check state
      *
      * Feeds "updates_fw_autocheck_enabled", which drives the Updates overlay's
@@ -169,6 +177,7 @@ class SettingsPanel : public PanelBase {
     // console output last said ("6 package(s) waiting", "done -- power cycle").
     lv_subject_t updates_fw_check_status_subject_{};
     lv_subject_t updates_fw_install_status_subject_{};
+    lv_subject_t updates_fw_install_progress_subject_{};
     char updates_fw_check_status_buf_[128];
     char updates_fw_install_status_buf_[128];
     // 1 once a plugin host exists: unhides the Plugins row (settings_panel.xml)

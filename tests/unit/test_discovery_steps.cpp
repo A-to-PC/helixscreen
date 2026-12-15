@@ -148,6 +148,7 @@ TEST_CASE("the tail discovery steps run in this order", "[discovery_steps]") {
         "telemetry",
         "spoolman_sync",
         "auto_update_check",
+        "firmware_update_watch",
         "moonraker_update_channel",
         "filament_temperatures",
         "remote_screen_webcam",
