@@ -131,7 +131,14 @@ std::vector<helix::AvailableSlot> AmsState::collect_available_slots() const {
                 as.material_required = slot_info.material_required;
                 as.is_empty = (slot_info.status == SlotStatus::EMPTY ||
                                slot_info.status == SlotStatus::UNKNOWN);
-                as.remaining_weight_g = slot_info.remaining_weight_g;
+                // AvailableSlot carries a remaining-weight figure only for a
+                // metered lane -- Spoolman-linked or hand-weighed -- and both of
+                // those also set a total. A lane with no total has no figure, so a
+                // 0 remaining from an un-metered bay is unknown, not empty; passing
+                // it through would make the print-start weight gate warn on a lane
+                // nobody has weighed.
+                as.remaining_weight_g =
+                    (slot_info.total_weight_g > 0.0f) ? slot_info.remaining_weight_g : -1.0f;
                 as.current_tool_mapping = slot_info.mapped_tool;
                 as.unit_index = unit.unit_index;
                 as.noun = backend->lane_noun();

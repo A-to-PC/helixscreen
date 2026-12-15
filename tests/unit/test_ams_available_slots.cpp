@@ -36,7 +36,12 @@ class AfcAvailableSlotsHelper : public AmsBackendAfc {
   public:
     AfcAvailableSlotsHelper() : AmsBackendAfc(nullptr, nullptr) {}
 
-    void seed_one_slot() {
+    void seed_one_slot() { seed_weighted_slot(0.0f, 0.0f); }
+
+    /// Seed a single AVAILABLE slot carrying the given weight figures, so the
+    /// SlotInfo -> AvailableSlot weight gate in collect_available_slots() has a
+    /// concrete lane to flatten.
+    void seed_weighted_slot(float total_weight_g, float remaining_weight_g) {
         AmsUnit unit;
         unit.unit_index = 0;
         unit.name = "Box Turtle 1";
@@ -47,6 +52,8 @@ class AfcAvailableSlotsHelper : public AmsBackendAfc {
         slot.slot_index = 0;
         slot.global_index = 0;
         slot.status = SlotStatus::AVAILABLE;
+        slot.total_weight_g = total_weight_g;
+        slot.remaining_weight_g = remaining_weight_g;
         unit.slots.push_back(slot);
 
         system_info_.units.push_back(unit);
@@ -96,6 +103,43 @@ TEST_CASE_METHOD(LVGLTestFixture,
     CHECK(found->color_rgb == 0x202020u);
 
     mock_ptr->stop();
+    ams.clear_backends();
+    ams.deinit_subjects();
+}
+
+TEST_CASE_METHOD(LVGLTestFixture,
+                 "collect_available_slots reports an un-metered lane's weight as -1, not 0",
+                 "[ams][ams_state][available_slots]") {
+    // AvailableSlot.remaining_weight_g is a "no opinion = -1, never 0" field
+    // (filament_mapper.h): only a Spoolman-linked or hand-weighed lane has a
+    // figure, and both of those also set a total. A coloured-but-unlinked AFC
+    // bay reports remaining 0 with no total — "unknown", not "empty". Passing a
+    // 0 straight through would make the print-start weight gate warn on a lane
+    // nobody has weighed, so the gate keys on total_weight_g > 0.
+    auto& ams = AmsState::instance();
+    ams.init_subjects(false);
+
+    auto afc = std::make_unique<AfcAvailableSlotsHelper>();
+    auto* afc_ptr = afc.get();
+
+    SECTION("no total -> no opinion") {
+        afc_ptr->seed_weighted_slot(/*total=*/0.0f, /*remaining=*/0.0f);
+        ams.set_backend(std::move(afc));
+
+        const auto slots = ams.collect_available_slots();
+        REQUIRE(slots.size() == 1);
+        CHECK(slots[0].remaining_weight_g == -1.0f);
+    }
+
+    SECTION("a metered lane keeps its figure") {
+        afc_ptr->seed_weighted_slot(/*total=*/1000.0f, /*remaining=*/250.0f);
+        ams.set_backend(std::move(afc));
+
+        const auto slots = ams.collect_available_slots();
+        REQUIRE(slots.size() == 1);
+        CHECK(slots[0].remaining_weight_g == 250.0f);
+    }
+
     ams.clear_backends();
     ams.deinit_subjects();
 }
