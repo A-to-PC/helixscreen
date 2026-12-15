@@ -1233,6 +1233,29 @@ std::string PrinterDetector::apply_preset_with_variants(helix::Config* config,
         return "";
     }
 
+    // A-to-PC custom variant. The stock preset is frozen — there is no stock
+    // machine left to re-derive it — so every A-to-PC change lives in
+    // <base>_custom.json and the stock base is kept only as a reference. These
+    // printers only ever run under the custom Klipper setup (Reforge / Rinkhals),
+    // so when a _custom variant ships for a preset it IS the live config and is
+    // preferred over the stock base (and over any _zmod firmware variant). The
+    // guard stops a doubled suffix if a saved _custom preset re-enters here.
+    {
+        constexpr const char* kCustomSuffix = "_custom";
+        const size_t clen = std::string(kCustomSuffix).size();
+        const bool already_custom =
+            preset.size() > clen && preset.compare(preset.size() - clen, clen, kCustomSuffix) == 0;
+        if (!already_custom) {
+            const std::string custom_preset = preset + kCustomSuffix;
+            if (config->apply_preset_file(custom_preset)) {
+                spdlog::info("[PrinterDetector] A-to-PC custom preset applied: '{}'", custom_preset);
+                config->set_preset(custom_preset);
+                helix::reload_settings_after_preset();
+                return custom_preset;
+            }
+        }
+    }
+
     // Firmware-variant detection: ZMOD renames standard Klipper objects
     // (e.g. "fan" → "fan_generic fanM106"). Probe for the variant signature
     // and prefer the "_zmod" preset when present.

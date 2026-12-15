@@ -1299,6 +1299,16 @@ json MoonrakerDiscoverySequence::build_subscription_objects(const PrinterDiscove
         json::array({"live_position", "live_velocity", "live_extruder_velocity"});
     subscription_objects["display_status"] = json::array({"message", "progress"});
 
+    // Initial-purge setting (FlashForge Creator 5 / Pro). The Printing-settings
+    // toggle mirrors the firmware's SET_INITIAL_PURGE value, so subscribe to the
+    // macro's live variables and the persisted save_variables copy. Guarded on
+    // the macro so nothing is subscribed on printers without the feature.
+    if (hw.has_macro("_FF_FILAMENT")) {
+        subscription_objects["gcode_macro _FF_FILAMENT"] =
+            json::array({"initial_purge", "purge_length"});
+        subscription_objects["save_variables"] = json::array({"variables"});
+    }
+
     // system_stats was previously subscribed with nullptr but no parser ever
     // reads it — drop the subscription entirely. (idle_timeout IS subscribed
     // below with a narrowed ["state"] field; PrinterCalibrationState reads it.)

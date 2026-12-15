@@ -41,6 +41,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <cmath>
 #include <cstring>
 
 // ============================================================================
@@ -252,6 +253,13 @@ void PrinterState::init_subjects(bool register_xml) {
     // Multi-printer subjects (owned directly by PrinterState)
     INIT_SUBJECT_STRING(active_printer_name, "", subjects_, register_xml);
 
+    // Initial-purge setting (FlashForge Creator 5 / Pro). Mirrors the firmware's
+    // SET_INITIAL_PURGE / save_variables value; the Printing-settings rows bind
+    // these. Default off/0 and hidden until the firmware reports the feature.
+    INIT_SUBJECT_INT(initial_purge_available, 0, subjects_, register_xml);
+    INIT_SUBJECT_INT(initial_purge_on, 0, subjects_, register_xml);
+    INIT_SUBJECT_INT(initial_purge_length, 0, subjects_, register_xml);
+
     spdlog::trace("[PrinterState] Registered {} subjects with SubjectManager", subjects_.count());
 
     // All component subjects handle their own XML registration in init_subjects(register_xml)
@@ -342,6 +350,43 @@ void PrinterState::update_from_status(const json& state, double eventtime,
     // the toggles show. Silent on printers that store none.
     merge_firmware_option_defaults(
         helix::preprint_prefs::read_persisted_defaults(discovery_, state));
+
+    // Initial-purge setting (FlashForge Creator 5 / Pro). The firmware owns the
+    // value: the _FF_FILAMENT macro carries the live variables and
+    // save_variables the persisted copy that survives restarts. Absence is
+    // silence — a delta frame that omits either source leaves the last value
+    // standing rather than resetting it.
+    {
+        auto macro = state.find("gcode_macro _FF_FILAMENT");
+        if (macro != state.end() && macro->is_object()) {
+            lv_subject_set_int(&initial_purge_available_, 1);
+            if (auto it = macro->find("initial_purge");
+                it != macro->end() && it->is_number()) {
+                lv_subject_set_int(&initial_purge_on_, it->get<double>() != 0.0 ? 1 : 0);
+            }
+            if (auto it = macro->find("purge_length");
+                it != macro->end() && it->is_number()) {
+                lv_subject_set_int(&initial_purge_length_,
+                                   static_cast<int>(std::lround(it->get<double>())));
+            }
+        }
+        if (auto sv = state.find("save_variables");
+            sv != state.end() && sv->is_object()) {
+            if (auto vars = sv->find("variables");
+                vars != sv->end() && vars->is_object()) {
+                if (auto it = vars->find("initial_purge");
+                    it != vars->end() && it->is_number()) {
+                    lv_subject_set_int(&initial_purge_available_, 1);
+                    lv_subject_set_int(&initial_purge_on_, it->get<double>() != 0.0 ? 1 : 0);
+                }
+                if (auto it = vars->find("purge_length");
+                    it != vars->end() && it->is_number()) {
+                    lv_subject_set_int(&initial_purge_length_,
+                                       static_cast<int>(std::lround(it->get<double>())));
+                }
+            }
+        }
+    }
 
     // A removable enclosure top can come and go while connected; a frame that
     // does not mention it keeps the last report.

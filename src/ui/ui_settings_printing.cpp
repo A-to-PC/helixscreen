@@ -8,6 +8,7 @@
 
 #include "ui_settings_printing.h"
 
+#include "ui/ui_widget_helpers.h"
 #include "ui_ams_device_operations_overlay.h"
 #include "ui_callback_helpers.h"
 #include "ui_emergency_stop.h"
@@ -30,6 +31,11 @@
 #include "settings_manager.h"
 
 #include <spdlog/spdlog.h>
+
+#include <cstdio>
+#include <cstdlib>
+
+#include <spdlog/fmt/fmt.h>
 
 namespace helix::settings {
 
@@ -132,6 +138,38 @@ void PrintingSettingsOverlay::register_callbacks() {
          [](lv_event_t* e) {
              SafetySettingsManager::instance().set_allow_cold_extrude(event_checked(e));
          }},
+        // Initial purge (FlashForge Creator 5 / Pro). The firmware owns the
+        // value; the toggle just sends SET_INITIAL_PURGE, which persists it and
+        // publishes it back through the mirrored subjects.
+        {"on_initial_purge_changed",
+         [](lv_event_t* e) {
+             IMoonrakerAPI* api = get_moonraker_api();
+             if (api == nullptr) {
+                 return;
+             }
+             api->execute_gcode(
+                 fmt::format("SET_INITIAL_PURGE ENABLE={}", event_checked(e) ? 1 : 0), nullptr,
+                 nullptr);
+         }},
+        {"on_initial_purge_length_changed",
+         [](lv_event_t* e) {
+             IMoonrakerAPI* api = get_moonraker_api();
+             if (api == nullptr) {
+                 return;
+             }
+             auto* input = static_cast<lv_obj_t*>(lv_event_get_target(e));
+             const char* text = input ? lv_textarea_get_text(input) : nullptr;
+             if (text == nullptr || text[0] == '\0') {
+                 return;
+             }
+             const int mm = atoi(text);
+             if (mm <= 0 || mm > 500) {
+                 ToastManager::instance().show(ToastSeverity::WARNING,
+                                               lv_tr("Purge length must be 1-500 mm"), 3000);
+                 return;
+             }
+             api->execute_gcode(fmt::format("SET_INITIAL_PURGE LENGTH={}", mm), nullptr, nullptr);
+         }},
         {"on_filament_auto_cooldown_changed",
          [](lv_event_t* e) {
              const bool enabled = event_checked(e);
@@ -209,6 +247,21 @@ void PrintingSettingsOverlay::register_callbacks() {
 void PrintingSettingsOverlay::on_activate() {
     OverlayBase::on_activate();
     query_plr_mesh_include();
+
+    // Reflect the firmware's current purge length in the editable field each
+    // time the page opens (the text row cannot live-bind a subject).
+    if (lv_obj_t* root = get_root()) {
+        if (lv_obj_t* row = helix::ui::find_optional(root, "row_initial_purge_length")) {
+            if (lv_obj_t* input = helix::ui::find_optional(row, "value_input")) {
+                const int mm = get_printer_state().initial_purge_length_value();
+                if (mm > 0) {
+                    char buf[16];
+                    snprintf(buf, sizeof(buf), "%d", mm);
+                    lv_textarea_set_text(input, buf);
+                }
+            }
+        }
+    }
 }
 
 } // namespace helix::settings

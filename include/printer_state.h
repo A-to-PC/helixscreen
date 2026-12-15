@@ -854,6 +854,24 @@ class PrinterState {
         return &active_printer_name_;
     }
 
+    // ---- Initial-purge setting (FlashForge Creator 5 / Pro) ----------------
+    // The firmware's SET_INITIAL_PURGE macro + save_variables own the value;
+    // these subjects only MIRROR it so the Printing-settings toggle reflects
+    // the single source of truth and the screen stays a remote.
+    lv_subject_t* get_initial_purge_available_subject() {
+        return &initial_purge_available_;
+    }
+    lv_subject_t* get_initial_purge_on_subject() {
+        return &initial_purge_on_;
+    }
+    lv_subject_t* get_initial_purge_length_subject() {
+        return &initial_purge_length_;
+    }
+    /// Current purge length in mm as last reported by the firmware (0 if unknown).
+    int initial_purge_length_value() {
+        return lv_subject_get_int(&initial_purge_length_);
+    }
+
     /**
      * @brief Set the active printer display name
      *
@@ -922,6 +940,13 @@ class PrinterState {
     // Multi-printer subjects (owned directly by PrinterState)
     lv_subject_t active_printer_name_{};
     char active_printer_name_buf_[128];
+
+    // Initial-purge setting mirror (FlashForge Creator 5 / Pro). See the
+    // getters above; fed by update_from_status() from the _FF_FILAMENT macro
+    // variables and the persisted save_variables copy.
+    lv_subject_t initial_purge_available_{}; ///< 1 when this firmware exposes it
+    lv_subject_t initial_purge_on_{};        ///< 0/1 current enable state
+    lv_subject_t initial_purge_length_{};    ///< current purge length, mm
 
     // Initialization guard to prevent multiple subject initializations
     bool subjects_initialized_ = false;

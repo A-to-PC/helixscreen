@@ -30,11 +30,12 @@ namespace {
 constexpr const char* kDbPath = "assets/config/printer_database.json";
 constexpr const char* kPresetDir = "assets/config/presets";
 
-// Runtime firmware-variant suffix. apply_preset_with_variants() probes the live
-// printer objects and appends this to the database-resolved base preset, so
-// `<base>_zmod.json` is reachable without a database entry of its own — but only
-// if the base itself is referenced.
-constexpr const char* kVariantSuffix = "_zmod";
+// Runtime variant suffixes. apply_preset_with_variants() appends one of these to
+// the database-resolved base preset, so `<base>_zmod.json` / `<base>_custom.json`
+// is reachable without a database entry of its own — but only if the base itself
+// is referenced. `_zmod` is firmware-object detection; `_custom` is A-to-PC's
+// frozen-stock / live-custom split (always preferred when it ships).
+constexpr const char* kVariantSuffixes[] = {"_zmod", "_custom"};
 
 json load_json(const std::string& path) {
     INFO("reading " << path << " (tests must run from the repo root)");
@@ -113,11 +114,18 @@ TEST_CASE("every shipped preset is reachable from printer_database.json",
 
         // Not named directly — the only other reachable shape is a runtime
         // firmware variant whose base preset IS named.
-        if (ends_with(stem, kVariantSuffix)) {
-            std::string base = stem.substr(0, stem.size() - std::string(kVariantSuffix).size());
-            CAPTURE(base);
-            INFO("'" << stem << "' is a firmware variant, so its base preset must be in the DB");
-            CHECK(refs.count(base) > 0);
+        bool matched_variant = false;
+        for (const char* suffix : kVariantSuffixes) {
+            if (ends_with(stem, suffix)) {
+                std::string base = stem.substr(0, stem.size() - std::string(suffix).size());
+                CAPTURE(base);
+                INFO("'" << stem << "' is a runtime variant, so its base preset must be in the DB");
+                CHECK(refs.count(base) > 0);
+                matched_variant = true;
+                break;
+            }
+        }
+        if (matched_variant) {
             continue;
         }
 

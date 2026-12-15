@@ -50,6 +50,20 @@
         <setting_action_row name="row_material_temps"
                             label="Material Temperatures" icon="thermometer" description="Customize preset temperatures"
                             callback="on_material_temps_clicked"/>
+        <!-- INITIAL PURGE (FlashForge Creator 5 / Pro): mirrors the firmware's
+             SET_INITIAL_PURGE value. Both rows hide unless the firmware reports it. -->
+        <setting_toggle_row name="row_initial_purge"
+                            label="Initial purge" icon="filament"
+                            description="Purge each nozzle before a print. Saved in the printer and shared with every app."
+                            subject="initial_purge_on" callback="on_initial_purge_changed">
+          <bind_flag_if_eq subject="initial_purge_available" flag="hidden" ref_value="0"/>
+        </setting_toggle_row>
+        <setting_text_row name="row_initial_purge_length"
+                          label="Purge length (mm)"
+                          description="How much filament each nozzle purges before a print"
+                          placeholder="mm" callback="on_initial_purge_length_changed">
+          <bind_flag_if_eq subject="initial_purge_available" flag="hidden" ref_value="0"/>
+        </setting_text_row>
         <setting_toggle_row name="row_allow_cold_extrude"
                             label="Allow cold load/unload" icon="cooldown"
                             description="Run filament load/unload even when the nozzle is cold (for macros that heat the nozzle themselves)"
