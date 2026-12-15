@@ -93,6 +93,11 @@ COPY fetch.sh /usr/local/bin/fetch
 RUN mkdir -p "$HOME/src" && \
     { fetch https://musl.libc.org/releases/musl-1.2.4.tar.gz "$HOME/src/musl-1.2.4.tar.gz" || \
       fetch https://sources.buildroot.net/musl/musl-1.2.4.tar.gz "$HOME/src/musl-1.2.4.tar.gz"; }
+# isl 0.26 (ct-ng 1.26.0 default companion lib) download from libisl.sourceforge.io
+# fails often enough to kill the toolchain build, same as musl. Pre-fetch it into
+# ct-ng's local tarball dir from the reliable buildroot mirror, sourceforge as fallback.
+RUN { fetch https://sources.buildroot.net/isl/isl-0.26.tar.xz "$HOME/src/isl-0.26.tar.xz" || \
+      fetch https://libisl.sourceforge.io/isl-0.26.tar.xz "$HOME/src/isl-0.26.tar.xz"; }
 RUN ct-ng olddefconfig && \
     ct-ng build
 
