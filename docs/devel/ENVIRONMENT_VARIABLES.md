@@ -2364,6 +2364,46 @@ A firmware sets it in the service environment, not in `helixscreen.env`: the
 launcher's env-file allowlist leaves it out, as it does the directory keys, because the
 value is a path the app opens.
 
+### `HELIX_OBICO_LINK_CMD` / `HELIX_OBICO_UNLINK_CMD` / `HELIX_OBICO_STATUS_CMD`
+
+For a firmware that runs the Obico agent (moonraker-obico) on the printer. When all
+three are set, Settings > Connection gains an **Obico** row: a screen where the user
+types the Obico server's address and the 6-digit code the server shows under *Link New
+Printer*, then taps **Link**. **Unlink** appears once the printer is linked. Any one
+unset and the row stays hidden.
+
+| Property | Value |
+|----------|-------|
+| **Values** | G-code commands, e.g. `OBICO_LINK` / `OBICO_UNLINK` / `_OBICO_STATUS`. Surrounding whitespace trimmed; empty or all-whitespace counts as unset. |
+| **Default** | Unset — no Obico row |
+| **File** | `src/app_globals.cpp` (`obico_link_cmd()` and the other two), `src/system/obico_link.cpp` (the console contract), `src/ui/ui_settings_obico.cpp` (the screen), `src/ui/ui_panel_settings.cpp` (the row's gate subject) |
+
+```bash
+# In the firmware's service environment:
+HELIX_OBICO_LINK_CMD=OBICO_LINK
+HELIX_OBICO_UNLINK_CMD=OBICO_UNLINK
+HELIX_OBICO_STATUS_CMD=_OBICO_STATUS
+```
+
+**What is sent.** The link command goes out as `<cmd> SERVER=<address> CODE=<code>`,
+only after the screen has checked that the address is one word with none of `; # * " =`
+in it and the code is six digits. Whether the address is a usable Obico server is the
+firmware's to decide. Unlink and status are sent bare; status goes out each time the
+screen opens.
+
+**The console carries the answer.** Each command reports with console lines whose text,
+after Klipper's own `// ` / `echo: ` prefix, starts with `obico: `:
+
+| Line | The screen shows |
+|------|------------------|
+| `obico: linked to <url>` (anything may follow the URL) | Status "Linked to `<url>`", the Unlink button, and the code field cleared |
+| `obico: not linked` / `obico: not linked (last server <url>)` | Status "Not linked"; an empty server field is filled with the last server, so relinking needs only a new code |
+| `obico: linking to <url> ...` | Status "Linking to `<url>`" |
+| `obico: link failed: <reason>` | The reason, in the firmware's own words, under the buttons |
+
+Other lines are ignored. The send uses the five-minute macro timeout, since the link
+command waits on the Obico server.
+
 ---
 
 ## Data Paths

@@ -42,6 +42,20 @@ bool update_checks_suppressed() {
     return true;
 }
 
+// Obico link commands (app_globals.cpp on Linux, from HELIX_OBICO_*_CMD). An
+// ESP32 screen runs no Obico agent, so none is declared and Settings > Obico
+// stays hidden.
+const std::string& obico_link_cmd() {
+    static const std::string none;
+    return none;
+}
+const std::string& obico_unlink_cmd() {
+    return obico_link_cmd();
+}
+const std::string& obico_status_cmd() {
+    return obico_link_cmd();
+}
+
 // --- crash_handler seam (Task 2 bucket D: ucontext.h) ----------------------
 // Signal-context register dumps are the Linux crash pipeline; ESP32 gets
 // esp coredump instead. UpdateQueue/observer code registers diagnostic tag

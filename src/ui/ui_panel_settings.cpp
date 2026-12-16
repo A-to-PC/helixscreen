@@ -165,6 +165,14 @@ void SettingsPanel::init_subjects() {
                            helix::firmware_info::current().available() ? 1 : 0,
                            "settings_firmware_info_available", subjects_);
 
+    // Obico is offered only when the firmware declares all three link commands.
+    UI_MANAGED_SUBJECT_INT(obico_available_subject_,
+                           (!obico_link_cmd().empty() && !obico_unlink_cmd().empty() &&
+                            !obico_status_cmd().empty())
+                               ? 1
+                               : 0,
+                           "settings_obico_available", subjects_);
+
     // Live status line under each stateful root row; refresh_status_lines()
     // fills these in, first from setup() and then on every return to the root.
     UI_MANAGED_SUBJECT_STRING(settings_status_display_subject_, settings_status_display_buf_, "",

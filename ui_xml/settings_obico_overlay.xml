@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!-- Copyright (C) 2025-2026 356C LLC -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Obico Settings Overlay -->
+<!-- Link the printer's Obico agent to an Obico server with the 6-digit code the server shows, or unlink it -->
+<component>
+  <view name="settings_obico_overlay" extends="overlay_panel" title="Obico" bg_color="#screen_bg">
+    <lv_obj name="overlay_content"
+            width="100%" flex_grow="1" style_pad_top="0" style_pad_left="0" style_pad_right="0"
+            style_pad_bottom="#space_lg" scrollable="true" flex_flow="column">
+      <setting_group name="group_obico_status">
+        <setting_info_row name="row_obico_status" label="Status" icon="link" bind_value="obico_status"/>
+      </setting_group>
+      <setting_group name="group_obico_link">
+        <lv_obj name="obico_form"
+                width="100%" height="content" flex_flow="column" style_pad_left="#space_lg" style_pad_right="#space_lg"
+                style_pad_top="#space_md" style_pad_bottom="#space_md" style_pad_gap="#space_sm" style_bg_opa="0"
+                style_border_width="0" scrollable="false">
+          <text_small name="obico_help"
+                      width="100%" long_mode="wrap" style_text_color="#text_muted"
+                      text="On your Obico server choose Link New Printer, then enter the server's address and the 6-digit code it shows."/>
+          <text_body width="100%" text="Server"/>
+          <text_input name="obico_server_input"
+                      width="100%" bind_text="obico_server" placeholder_text="192.168.1.20:3334"
+                      placeholder_tag="192.168.1.20:3334"/>
+          <text_body width="100%" text="Code"/>
+          <text_input name="obico_code_input"
+                      width="100%" bind_text="obico_code" placeholder_text="123456" placeholder_tag="123456"
+                      keyboard_hint="numeric"/>
+          <lv_obj width="100%"
+                  height="content" style_pad_all="0" style_pad_gap="#space_md" flex_flow="row" style_flex_main_place="start"
+                  style_flex_cross_place="center" style_bg_opa="0" style_border_width="0" scrollable="false">
+            <ui_button name="btn_obico_link" width="160" text="Link" variant="primary">
+              <bind_state_if_eq subject="obico_busy" state="disabled" ref_value="1"/>
+              <event_cb trigger="clicked" callback="on_obico_link_clicked"/>
+            </ui_button>
+            <ui_button name="btn_obico_unlink" width="160" text="Unlink" variant="danger">
+              <bind_flag_if_eq subject="obico_linked" flag="hidden" ref_value="0"/>
+              <bind_state_if_eq subject="obico_busy" state="disabled" ref_value="1"/>
+              <event_cb trigger="clicked" callback="on_obico_unlink_clicked"/>
+            </ui_button>
+          </lv_obj>
+          <text_body name="obico_message" width="100%" bind_text="obico_message" long_mode="wrap"/>
+        </lv_obj>
+      </setting_group>
+    </lv_obj>
+  </view>
+</component>

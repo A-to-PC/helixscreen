@@ -7,6 +7,7 @@
 #include "ui_change_host_modal.h"
 #include "ui_overlay_network_settings.h"
 #include "ui_printer_list_overlay.h"
+#include "ui_settings_obico.h"
 #include "ui_settings_screen_sharing.h"
 
 #include "config.h"
@@ -79,6 +80,10 @@ void ConnectionSettingsOverlay::register_callbacks() {
          [](lv_event_t*) {
              get_screen_sharing_settings_overlay().show(
                  get_connection_settings_overlay().parent_screen_);
+         }},
+        {"on_obico_clicked",
+         [](lv_event_t*) {
+             get_obico_settings_overlay().show(get_connection_settings_overlay().parent_screen_);
          }},
     });
 }

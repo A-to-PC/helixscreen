@@ -549,6 +549,24 @@ const std::string& firmware_update_status_cmd() {
     return cached;
 }
 
+const std::string& obico_link_cmd() {
+    static const std::string cached =
+        normalize_firmware_update_cmd(std::getenv("HELIX_OBICO_LINK_CMD"));
+    return cached;
+}
+
+const std::string& obico_unlink_cmd() {
+    static const std::string cached =
+        normalize_firmware_update_cmd(std::getenv("HELIX_OBICO_UNLINK_CMD"));
+    return cached;
+}
+
+const std::string& obico_status_cmd() {
+    static const std::string cached =
+        normalize_firmware_update_cmd(std::getenv("HELIX_OBICO_STATUS_CMD"));
+    return cached;
+}
+
 // Run `sudo -n true` and report whether it exited 0. `-n` is non-interactive:
 // with NOPASSWD sudoers it succeeds immediately, otherwise it fails immediately
 // rather than prompting, which matches how install.sh runs (forked with no tty).

@@ -184,6 +184,9 @@ class SettingsPanel : public PanelBase {
     lv_subject_t plugins_available_subject_{};
     // 1 when the firmware describes itself: unhides About Firmware (settings_help_overlay.xml)
     lv_subject_t firmware_info_available_subject_{};
+    // 1 when the firmware declares its Obico link commands: unhides Obico
+    // (settings_connection_overlay.xml)
+    lv_subject_t obico_available_subject_{};
 
     // Live status line shown under each stateful root row (settings_panel.xml),
     // refreshed by refresh_status_lines().

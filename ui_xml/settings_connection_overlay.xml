@@ -47,6 +47,15 @@
                               description="Watch and control this screen from a browser"
                               callback="on_screen_sharing_clicked"/>
         </lv_obj>
+        <!-- ================================================================== -->
+        <!-- OBICO (only when the firmware runs the Obico agent and declares its link commands) -->
+        <!-- ================================================================== -->
+        <lv_obj name="container_obico" width="100%" style_pad_all="0" scrollable="false">
+          <bind_flag_if_eq subject="settings_obico_available" flag="hidden" ref_value="0"/>
+          <setting_action_row name="row_obico"
+                              label="Obico" icon="link" description="Link this printer to an Obico server"
+                              callback="on_obico_clicked"/>
+        </lv_obj>
       </setting_group>
     </lv_obj>
   </view>

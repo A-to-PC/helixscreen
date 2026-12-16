@@ -545,6 +545,16 @@ const std::string& firmware_update_autocheck_cmd();
 // the notification bell. Empty when the firmware declares none.
 const std::string& firmware_update_status_cmd();
 
+// The G-code commands a firmware that runs the Obico agent on the printer
+// declares for linking it to an Obico server (HELIX_OBICO_LINK_CMD, sent as
+// "<cmd> SERVER=<address> CODE=<6 digits>"), unlinking it (HELIX_OBICO_UNLINK_CMD)
+// and reporting the link (HELIX_OBICO_STATUS_CMD). Each answers on the console
+// with "obico: ..." lines (system/obico_link.h). Settings > Obico appears only
+// when all three are declared. Read once and cached.
+const std::string& obico_link_cmd();
+const std::string& obico_unlink_cmd();
+const std::string& obico_status_cmd();
+
 // Pure half of the two accessors above, in update_gate.cpp so the test link
 // gets it: trims surrounding whitespace, and an unset or all-whitespace value
 // is the empty string (helixscreen.env values routinely carry a stray space).

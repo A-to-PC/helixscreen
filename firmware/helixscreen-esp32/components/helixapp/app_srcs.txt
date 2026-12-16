@@ -371,6 +371,7 @@ src/system/system_power.cpp
 src/system/system_settings_manager.cpp
 src/core/text_io.cpp
 src/system/firmware_info.cpp  # About Firmware gate: HELIX_FIRMWARE_INFO_FILE is never set on ESP32, so the row stays hidden
+src/system/obico_link.cpp  # Obico console contract; the HELIX_OBICO_*_CMD accessors are stubbed empty on ESP32, so the row stays hidden
 src/system/helix_fs.cpp
 src/system/timezone_env.cpp
 src/system/tips_manager.cpp
@@ -708,6 +709,7 @@ src/ui/ui_settings_touch.cpp
 src/ui/ui_settings_system.cpp
 src/ui/ui_settings_storage.cpp
 src/ui/ui_settings_connection.cpp
+src/ui/ui_settings_obico.cpp
 src/ui/ui_settings_screen_sharing.cpp
 src/ui/ui_settings_updates.cpp
 src/ui/ui_severity_card.cpp
