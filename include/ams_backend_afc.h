@@ -17,6 +17,7 @@
 #include <chrono>
 #include <cstdint>
 #include <deque>
+#include <map>
 #include <memory>
 #include <mutex>
 #include <optional>
@@ -153,6 +154,19 @@ struct AfcUnitInfo {
     /// true = lane routes through hub, false = direct to extruder.
     std::vector<bool> lane_is_hub_routed;
 };
+
+/// The config files that define AFC's own sections. AFC's installer puts them in
+/// AFC/AFC.cfg and AFC/AFC_Macro_Vars.cfg, but a firmware may declare [AFC] in a
+/// file of its own, so the owners are read off printer.cfg's include graph.
+struct AfcConfigFiles {
+    std::string afc;        ///< file defining [AFC]; empty when none does
+    std::string macro_vars; ///< file defining [gcode_macro AFC_MacroVars]; empty when none does
+};
+
+/// @param section_files section name -> the file that defines it, in Klipper's
+///        read order (KlipperConfigEditor::resolve_includes). Matched without case.
+[[nodiscard]] AfcConfigFiles
+locate_afc_config_files(const std::map<std::string, std::string>& section_files);
 
 class AmsBackendAfc : public AmsSubscriptionBackend {
   public:
@@ -466,7 +480,7 @@ class AmsBackendAfc : public AmsSubscriptionBackend {
     /// false lanes). See AmsBackend::printer_retains_spool_info().
     [[nodiscard]] bool printer_retains_spool_info() const override;
 
-    /// [AFC] auto_home from AFC.cfg — true only once afc_config_ has landed
+    /// [AFC] auto_home from its config file — true only once afc_config_ has landed
     /// (see AmsBackend::delegates_homing_to_printer()).
     [[nodiscard]] bool delegates_homing_to_printer() const override {
         return afc_config_ && afc_config_->is_loaded() &&
@@ -1547,14 +1561,17 @@ class AmsBackendAfc : public AmsSubscriptionBackend {
     PathSegment error_segment_{PathSegment::NONE}; ///< Inferred error location
 
     // helix::Config file managers (lazy-loaded on first device action access)
-    std::unique_ptr<AfcConfigManager> afc_config_;        ///< AFC/AFC.cfg
-    std::unique_ptr<AfcConfigManager> macro_vars_config_; ///< AFC/AFC_Macro_Vars.cfg
+    std::unique_ptr<AfcConfigManager> afc_config_;        ///< the file defining [AFC]
+    std::unique_ptr<AfcConfigManager> macro_vars_config_; ///< the file defining AFC_MacroVars
     std::atomic<bool> configs_loading_{false};            ///< Currently loading config files
     std::atomic<bool> configs_loaded_{
         false}; ///< helix::Config files have been loaded (acquire/release barrier)
 
     /// Load AFC config files from printer
     void load_afc_configs();
+
+    /// Main thread: mark the load finished (with or without files) and apply it.
+    void finish_afc_config_load();
 
     /// Detect tip method (cut vs tip-form) from loaded AFC config.
     /// Temporary: will be replaced by direct Moonraker status query when AFC

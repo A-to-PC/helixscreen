@@ -19,6 +19,7 @@
 #include "core/update_queue.h"
 #include "humidity_sensor_types.h"
 #include "i_moonraker_api.h"
+#include "klipper_config_editor.h"
 #include "lane_legacy_migration.h"
 #include "lane_source_store.h"
 #include "lane_translation.h"
@@ -5650,51 +5651,80 @@ void AmsBackendAfc::load_afc_configs() {
         macro_vars_config_ = std::make_unique<AfcConfigManager>(api_, lifetime_.token());
     }
 
-    // Track completion of both loads
-    auto loads_remaining = std::make_shared<std::atomic<int>>(2);
-
-    // Callbacks from download_file run on the libhv background thread.
-    // configs_loaded_ is std::atomic<bool> — the store (release) after both loads complete
-    // synchronizes-with the load (acquire) in get_device_actions() on the main thread,
-    // ensuring all parser writes are visible before the main thread reads them.
+    // The files are whichever ones define the sections, found the way Klipper
+    // reads them: printer.cfg and everything it includes, globs included.
+    // The editor's callbacks run on the libhv background thread, which reads
+    // only the editor it owns; every member write happens in the deferred
+    // block on the main thread.
+    auto editor = std::make_shared<helix::system::KlipperConfigEditor>();
     auto token = lifetime_.token();
-    auto check_done = [this, token, loads_remaining]() {
-        // L081 Mechanism C: download_file callbacks run on libhv bg thread.
-        // Decrement the atomic on bg (it's a shared_ptr, safe), but marshal
-        // the member writes + update_tip_method_from_config() + event emit to main.
-        if (loads_remaining->fetch_sub(1) != 1) {
-            return;
-        }
-        token.defer("AmsBackendAfc::load_afc_configs_done", [this]() {
-            // Both loads complete — release barrier ensures parser state is visible
-            configs_loading_.store(false, std::memory_order_relaxed);
-            configs_loaded_.store(true, std::memory_order_release);
-            spdlog::info("[AMS AFC] Config files loaded");
-
-            // Detect tip method from AFC config.
-            // MARKER(AFCProject/AFC-Klipper-Add-On#863): parse configs until
-            // upstream exposes tool_cut/form_tip in get_status(), then read
-            // the status field instead.
-            update_tip_method_from_config();
-
-            emit_event(EVENT_STATE_CHANGED);
-        });
-    };
-
-    afc_config_->load("AFC/AFC.cfg", [check_done](bool ok, const std::string& err) {
-        if (!ok) {
-            spdlog::warn("[AMS AFC] Failed to load AFC.cfg: {}", err);
-        }
-        check_done();
-    });
-
-    macro_vars_config_->load(
-        "AFC/AFC_Macro_Vars.cfg", [check_done](bool ok, const std::string& err) {
-            if (!ok) {
-                spdlog::warn("[AMS AFC] Failed to load AFC_Macro_Vars.cfg: {}", err);
+    editor->load_config_files(
+        *api_,
+        [this, token, editor](std::map<std::string, helix::system::SectionLocation> sections) {
+            std::map<std::string, std::string> owners;
+            for (const auto& [name, location] : sections) {
+                owners[name] = location.file_path;
             }
-            check_done();
+            const AfcConfigFiles files = locate_afc_config_files(owners);
+            auto afc_text =
+                files.afc.empty() ? std::nullopt : editor->get_cached_file(files.afc);
+            auto macro_text = files.macro_vars.empty()
+                                  ? std::nullopt
+                                  : editor->get_cached_file(files.macro_vars);
+            token.defer("AmsBackendAfc::load_afc_configs_done",
+                        [this, files, afc_text, macro_text]() {
+                            if (afc_text) {
+                                afc_config_->load_from_string(*afc_text, files.afc);
+                                spdlog::info("[AMS AFC] [AFC] is defined in {}", files.afc);
+                            } else {
+                                spdlog::info("[AMS AFC] No config file defines [AFC]");
+                            }
+                            if (macro_text) {
+                                macro_vars_config_->load_from_string(*macro_text,
+                                                                     files.macro_vars);
+                            } else {
+                                spdlog::debug("[AMS AFC] No config file defines AFC_MacroVars");
+                            }
+                            finish_afc_config_load();
+                        });
+        },
+        [this, token](const std::string& err) {
+            spdlog::warn("[AMS AFC] Could not read the printer's config files: {}", err);
+            token.defer("AmsBackendAfc::load_afc_configs_failed",
+                        [this]() { finish_afc_config_load(); });
         });
+}
+
+void AmsBackendAfc::finish_afc_config_load() {
+    // The release store pairs with the acquire in get_device_actions(), so the
+    // parser state written above is visible to whoever sees configs_loaded_.
+    configs_loading_.store(false, std::memory_order_relaxed);
+    configs_loaded_.store(true, std::memory_order_release);
+
+    // MARKER(AFCProject/AFC-Klipper-Add-On#863): parse configs until
+    // upstream exposes tool_cut/form_tip in get_status(), then read
+    // the status field instead.
+    update_tip_method_from_config();
+
+    emit_event(EVENT_STATE_CHANGED);
+}
+
+AfcConfigFiles locate_afc_config_files(const std::map<std::string, std::string>& section_files) {
+    auto lower = [](std::string s) {
+        std::transform(s.begin(), s.end(), s.begin(),
+                       [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+        return s;
+    };
+    AfcConfigFiles files;
+    for (const auto& [section, file] : section_files) {
+        const std::string name = lower(section);
+        if (name == "afc") {
+            files.afc = file;
+        } else if (name == "gcode_macro afc_macrovars") {
+            files.macro_vars = file;
+        }
+    }
+    return files;
 }
 
 float AmsBackendAfc::get_macro_var_float(const std::string& key, float default_val) const {
@@ -5965,12 +5995,14 @@ std::vector<helix::printer::DeviceAction> AmsBackendAfc::get_device_actions() co
 
     // ---- Overlay dynamic values from config onto default actions ----
 
-    // Acquire barrier pairs with release in load_afc_configs() to ensure
-    // parser state written on bg thread is visible here on the main thread.
+    // Acquire barrier pairs with release in finish_afc_config_load().
     bool loaded = configs_loaded_.load(std::memory_order_acquire);
     bool cfg_ready = loaded && afc_config_ && afc_config_->is_loaded();
     bool macro_ready = loaded && macro_vars_config_ && macro_vars_config_->is_loaded();
-    std::string not_loaded_reason = TR_NOOP("Loading configuration...");
+    // Once the load has finished, a setting still unavailable is one this
+    // printer's config does not have, and will not arrive by waiting.
+    std::string not_loaded_reason =
+        loaded ? TR_NOOP("Configuration not available") : TR_NOOP("Loading configuration...");
 
     // Find first AFC_hub section from config (for hub actions)
     std::string hub_section;
@@ -6331,9 +6363,18 @@ AmsError AmsBackendAfc::do_execute_device_action(const std::string& action_id,
         if (!value_err) {
             return value_err;
         }
+        // Saved only into a file that already has the section: the upload
+        // replaces the whole file, so a file without [AFC_poop] would be
+        // rewritten for nothing.
+        if (afc_config_->parser().get_sections_matching("AFC_poop").empty()) {
+            return AmsError(AmsResult::WRONG_STATE,
+                            "No [AFC_poop] section in " + afc_config_->loaded_filename(),
+                            lv_tr("Configuration not available"),
+                            lv_tr("Check AFC configuration"));
+        }
         afc_config_->parser().set("AFC_poop", "purge_length", fmt::format("{:g}", val));
         afc_config_->mark_dirty();
-        afc_config_->save("AFC/AFC.cfg", [](bool ok, const std::string& err) {
+        afc_config_->save(afc_config_->loaded_filename(), [](bool ok, const std::string& err) {
             if (!ok)
                 spdlog::error("[AMS AFC] Failed to save purge_length: {}", err);
         });

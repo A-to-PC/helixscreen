@@ -554,6 +554,48 @@ TEST_CASE("Config actions fail gracefully when config not loaded",
     }
 }
 
+TEST_CASE("AFC config files are the ones that define its sections",
+          "[ams][afc][device_actions][config]") {
+    SECTION("AFC's installer layout") {
+        auto files = locate_afc_config_files({{"AFC", "AFC/AFC.cfg"},
+                                              {"AFC_hub Turtle_1", "AFC/AFC_Hardware.cfg"},
+                                              {"gcode_macro AFC_MacroVars",
+                                               "AFC/AFC_Macro_Vars.cfg"}});
+        CHECK(files.afc == "AFC/AFC.cfg");
+        CHECK(files.macro_vars == "AFC/AFC_Macro_Vars.cfg");
+    }
+    SECTION("a firmware that declares [AFC] in its own file, with no macro vars") {
+        auto files = locate_afc_config_files(
+            {{"AFC", "ff-afc.cfg"}, {"AFC_extruder e0", "ff-afc.cfg"}, {"printer", "printer.cfg"}});
+        CHECK(files.afc == "ff-afc.cfg");
+        CHECK(files.macro_vars.empty());
+    }
+    SECTION("section names match without case") {
+        auto files = locate_afc_config_files({{"gcode_macro afc_macrovars", "x.cfg"}});
+        CHECK(files.macro_vars == "x.cfg");
+        CHECK(files.afc.empty());
+    }
+}
+
+TEST_CASE("A finished load without a setting's section says it is not available",
+          "[ams][afc][device_actions][config]") {
+    AmsBackendAfc backend(nullptr, nullptr);
+    AmsBackendAfcConfigHelper::create_configs(backend);
+    AmsBackendAfcConfigHelper::get_afc_config(backend)->load_from_string(
+        "[AFC]\nVarFile: AFC/AFC.var\n\n[AFC_extruder e0]\npin_tool_start: PA0\n", "ff-afc.cfg");
+    AmsBackendAfcConfigHelper::set_configs_loaded(backend, true);
+
+    const auto actions = backend.get_device_actions();
+    auto* hub = find_action(actions, "hub_cut_enabled");
+    REQUIRE(hub != nullptr);
+    CHECK(hub->enabled == false);
+    CHECK(hub->disable_reason == "Configuration not available");
+
+    auto result = backend.execute_device_action("purge_length", std::any(50.0f));
+    CHECK_FALSE(result.success());
+    CHECK_FALSE(AmsBackendAfcConfigHelper::get_afc_config(backend)->has_unsaved_changes());
+}
+
 TEST_CASE("Hub slider action modifies config", "[ams][afc][device_actions][config]") {
     AmsBackendAfc backend(nullptr, nullptr);
     AmsBackendAfcConfigHelper::load_test_configs(backend);
