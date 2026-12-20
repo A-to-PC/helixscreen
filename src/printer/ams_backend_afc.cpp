@@ -15,6 +15,7 @@
 #include "ams_fault_event.h"
 #include "ams_status_json.h"
 #include "config.h"
+#include "strata_load_length.h"
 #include "core/text_io.h"
 #include "core/update_queue.h"
 #include "humidity_sensor_types.h"
@@ -4439,6 +4440,7 @@ AmsError AmsBackendAfc::execute_gcode_notify(const std::string& gcode,
 
 AmsError AmsBackendAfc::do_load_filament(int slot_index) {
     std::string lane_name;
+    int strata_head = -1;
     {
         std::lock_guard<std::mutex> lock(mutex_);
 
@@ -4447,17 +4449,35 @@ AmsError AmsBackendAfc::do_load_filament(int slot_index) {
             return gate_valid;
         }
 
-        // Check if lane has filament available
-        const auto* entry = slots_.get(slot_index);
-        if (entry && entry->info.status == SlotStatus::EMPTY) {
-            return AmsErrorHelper::slot_not_available(lane_noun(), slot_index);
-        }
-
         lane_name = slots_.name_of(slot_index);
         if (lane_name.empty()) {
             return AmsErrorHelper::invalid_slot(lane_noun(), slot_index,
                                                 system_info_.total_slots - 1);
         }
+
+        // Strata (Creator 5 / 5 Pro): one lane per head, named e<n> for head n (ff-afc.cfg). The heads have no
+        // unload: you cut the old filament, feed the new one in and press Load, which pushes it through, as on
+        // the stock screen. So Load runs the head's own load whatever AFC records for the lane (AFC's
+        // CHANGE_TOOL does nothing for the lane it counts as current, and a lane it calls empty is refused).
+        if (compute_topology_unlocked() == PathTopology::PARALLEL && lane_name.size() == 2 && lane_name[0] == 'e' &&
+            lane_name[1] >= '0' && lane_name[1] <= '3') {
+            strata_head = lane_name[1] - '0';
+        } else {
+            // Check if lane has filament available
+            const auto* entry = slots_.get(slot_index);
+            if (entry && entry->info.status == SlotStatus::EMPTY) {
+                return AmsErrorHelper::slot_not_available(lane_noun(), slot_index);
+            }
+        }
+    }
+
+    if (strata_head >= 0) {
+        // LENGTH is the Load length typed on the Filament page.
+        const int length_mm = helix::strata::load_length();
+        std::string cmd = "LOAD_FILAMENT TOOL=" + std::to_string(strata_head) + " LENGTH=" + std::to_string(length_mm);
+        spdlog::info("[AMS AFC] Loading head {} (lane {}, slot {}), {} mm", strata_head, lane_name, slot_index,
+                     length_mm);
+        return dispatch_operation(cmd, AmsAction::LOADING);
     }
 
     // CHANGE_TOOL LANE={name} on every topology. AFC resolves the lane's own

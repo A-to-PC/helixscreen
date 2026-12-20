@@ -1549,7 +1549,8 @@ void AmsOperationSidebar::refresh_button_gating() {
     s_gating_owner = this;
     const helix::ui::FilamentActionSet actions = read_filament_actions();
     lv_subject_set_int(&s_load_hidden, actions.load.visible ? 0 : 1);
-    lv_subject_set_int(&s_load_disabled, actions.load.enabled ? 0 : 1);
+    // Strata: Load is never greyed (Jason, 20/12/2026); a press that cannot run says why.
+    lv_subject_set_int(&s_load_disabled, 0);
     lv_subject_set_int(&s_unload_hidden, actions.unload.visible ? 0 : 1);
     lv_subject_set_int(&s_unload_disabled, actions.unload.enabled ? 0 : 1);
     lv_subject_set_int(&s_unload_picks, actions.unload_opens_picker ? 1 : 0);

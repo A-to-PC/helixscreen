@@ -24,6 +24,7 @@
 #include "app_constants.h"
 #include "app_globals.h"
 #include "config.h"
+#include "strata_load_length.h"
 #include "core/observer_factory.h"
 #include "core/static_panel_registry.h"
 #include "core/text_io.h"
@@ -141,6 +142,26 @@ FilamentPanel::FilamentPanel(PrinterState& printer_state, IMoonrakerAPI* api)
              helix::ui::get_materials_overlay().show(lv_display_get_screen_active(nullptr));
          }},
         {"on_filament_load", [](lv_event_t*) { get_global_filament_panel().handle_load_button(); }},
+        // Load length typed on the Filament page, kept in the screen's settings; Load sends it as LENGTH=.
+        {"on_filament_load_length_changed",
+         [](lv_event_t* e) {
+             auto* input = static_cast<lv_obj_t*>(lv_event_get_target(e));
+             const char* text = input ? lv_textarea_get_text(input) : nullptr;
+             if (text == nullptr || text[0] == '\0') {
+                 return;
+             }
+             const int mm = atoi(text);
+             if (!helix::strata::load_length_valid(mm)) {
+                 NOTIFY_WARNING(lv_tr("Load length must be 1-500 mm"));
+                 // DECLARATIVE_OK: a text field holds its own text; put the saved length back.
+                 lv_textarea_set_text(input, std::to_string(helix::strata::load_length()).c_str());
+                 return;
+             }
+             if (mm != helix::strata::load_length()) {
+                 helix::strata::set_load_length(mm);
+                 spdlog::info("[FilamentPanel] Load length set to {} mm", mm);
+             }
+         }},
         {"on_filament_unload",
          [](lv_event_t*) { get_global_filament_panel().handle_unload_button(); }},
         {"on_filament_extrude",
@@ -988,6 +1009,13 @@ void FilamentPanel::open_tool_dialog(int tool) {
     show_temperature_sheet(helix::HeaterType::Nozzle, tool, /*open_dialog=*/false);
     tool_dialog_.open(parent_screen_, std::string(lv_tr("Filament")) + " · " +
                                           tools[static_cast<size_t>(tool)].name);
+    // The overlay is rebuilt on every open: show the saved Load length in its field.
+    if (lv_obj_t* root = tool_dialog_.get_root()) {
+        if (lv_obj_t* load_length_input = lv_obj_find_by_name(root, "load_length_input")) {
+            // DECLARATIVE_OK: a text field holds its own text; it starts at the saved length.
+            lv_textarea_set_text(load_length_input, std::to_string(helix::strata::load_length()).c_str());
+        }
+    }
     update_all_temps();
 }
 
