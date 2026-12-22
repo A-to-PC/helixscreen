@@ -132,6 +132,16 @@ class SettingsPanel : public PanelBase {
      */
     void set_firmware_autocheck_enabled(bool enabled);
 
+    /**
+     * @brief Show or hide the Updates overlay's Restart Printer row
+     *
+     * Feeds "updates_strata_restart_available": 1 when Moonraker can restart
+     * the printer through a network power switch (Strata's strata_power).
+     * Called from the overlay when it opens. Main thread only. A no-op before
+     * init_subjects().
+     */
+    void set_strata_restart_available(bool available);
+
     friend class SettingsPanelTestAccess;
 
   private:
@@ -173,6 +183,9 @@ class SettingsPanel : public PanelBase {
     // The firmware's auto-check flag as last reported ("autocheck:" console
     // line) or optimistically set by the toggle; 1 until the firmware says.
     lv_subject_t updates_fw_autocheck_enabled_subject_{};
+    // 1 when Moonraker can power-cycle the printer through a network switch
+    // (Strata's strata_power): unhides the Updates overlay's Restart Printer row.
+    lv_subject_t updates_strata_restart_available_subject_{};
     // Status line under each firmware-declared row: what the firmware's own
     // console output last said ("6 package(s) waiting", "done -- power cycle").
     lv_subject_t updates_fw_check_status_subject_{};

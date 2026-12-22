@@ -48,6 +48,11 @@ class StorageSettingsOverlay : public OverlayBase {
     /// The Clean up button of consumer @p index: confirm, then clean.
     void confirm_cleanup(std::size_t index);
 
+    /// Strata's auto-delete switch (strata_autodelete): ask the printer for its
+    /// state, and set it. The row shows only where the printer has it.
+    void fetch_autodelete();
+    void set_autodelete(bool enabled);
+
   private:
     void run_cleanup(std::size_t index);
 
@@ -57,6 +62,8 @@ class StorageSettingsOverlay : public OverlayBase {
     lv_subject_t volume_text_{};
     char volume_buf_[96] = {};
     lv_subject_t source_text_{};
+    lv_subject_t autodelete_on_{};
+    lv_subject_t autodelete_available_{};
     char source_buf_[160] = {};
 
     std::array<lv_subject_t, storage::kConsumerCount> value_{};

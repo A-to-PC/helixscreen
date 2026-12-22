@@ -51,6 +51,15 @@
                                    description="Once a day, deletes print copies older than a week and logs older than a month. Your files, photos and timelapse videos are kept."
                                    subject="plugin_feature_on_storage_auto_cleanup"
                                    callback="on_plugin_feature_switch_changed"/>
+        <!-- Strata's strata_autodelete Moonraker component, OFF until turned on.
+             Shown while storage_strata_autodelete_available is 1 (the printer has it). -->
+        <lv_obj name="container_strata_autodelete" width="100%" style_pad_all="0" scrollable="false">
+          <bind_flag_if_eq subject="storage_strata_autodelete_available" flag="hidden" ref_value="0"/>
+          <setting_toggle_row name="row_strata_autodelete"
+                              label="Delete unprinted files" icon="delete"
+                              description="Once a day, deletes files you uploaded and never printed once they are 30 days old."
+                              subject="storage_strata_autodelete_on" callback="on_strata_autodelete_toggled"/>
+        </lv_obj>
       </setting_group>
     </lv_obj>
   </view>

@@ -9,6 +9,7 @@
 
 #include "async_lifetime_guard.h"
 #include "i_moonraker_api.h" // Need full definition for PowerDevice
+#include "strata_power.h"
 #include "subject_managed_panel.h"
 
 #include <map>
@@ -100,6 +101,13 @@ class PowerPanel : public PanelBase {
 
     // Chip selector widgets
     lv_obj_t* chip_container_ = nullptr;
+
+    // Printer power through a network switch (Strata's strata_power): which
+    // device is the printer's own; "power_strata_restart_available" shows the
+    // Restart group when it is set up.
+    helix::strata_power::Info strata_power_;
+    lv_subject_t restart_available_{};
+    void fetch_strata_power();
 
     /// Drop every cached pointer into the widget tree (called when it is deleted)
     void forget_widget_tree();

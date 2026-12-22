@@ -488,6 +488,7 @@ src/ui/setting_group.cpp
 src/ui/settings_root_status.cpp
 src/ui/shared_font_style.cpp
 src/ui/text_metrics.cpp
+src/ui/strata_power.cpp
 src/ui/style_configs.cpp
 src/ui/temp_graph_controller.cpp
 src/ui/print/print_progress_text.cpp

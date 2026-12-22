@@ -169,6 +169,8 @@
   <translation tag="A print is in progress - restart still pending" pt="Uma impressão está em andamento - reinício pendente"/>
   <translation tag="A print is running on this gate. HelixScreen cleared its own copy; clear it again once the print finishes." pt="Uma impressão está em andamento neste gate. O HelixScreen limpou a própria cópia; limpe-o novamente quando a impressão terminar."/>
   <translation tag="A print is running. Apply the result after it ends." pt="Há uma impressão em andamento. Aplique o resultado quando ela terminar."/>
+  <translation tag="A print is running. Restarting turns the printer off and stops the print; power-loss recovery offers to resume it when the printer is back on." pt="Há uma impressão em andamento. Reiniciar desliga a impressora e interrompe a impressão; a recuperação após queda de energia oferecerá retomá-la quando a impressora ligar novamente."/>
+  <translation tag="A print is running. Turning the printer off stops the print; power-loss recovery offers to resume it when the printer is back on." pt="Há uma impressão em andamento. Desligar a impressora interrompe a impressão; a recuperação após queda de energia oferecerá retomá-la quando a impressora ligar novamente."/>
   <translation tag="A print started" pt="Uma impressão foi iniciada"/>
   <translation tag="A print started while spools are marked as on the bed. If they are still there, stop the printer now with the E-stop." pt="Uma impressão começou com carretéis marcados como na mesa. Se ainda estiverem lá, pare a impressora agora com a Parada de Emergência."/>
   <translation tag="A restart is already in progress" pt="Já há uma reinicialização em andamento"/>
@@ -889,6 +891,7 @@
   <translation tag="Could not add to queue" pt="Não foi possível adicionar à fila"/>
   <translation tag="Could not analyze PRINT_START macro. Some print options may be unavailable." pt="Não foi possível analisar a macro PRINT_START. Algumas opções de impressão podem estar indisponíveis."/>
   <translation tag="Could not answer the connection request" pt="Não foi possível responder à solicitação de conexão"/>
+  <translation tag="Could not change automatic deletion" pt="Não foi possível alterar a exclusão automática"/>
   <translation tag="Could not change keep dry: {}" pt="Não foi possível alterar manter seco: {}"/>
   <translation tag="Could not change printer.cfg" pt="Não foi possível alterar printer.cfg"/>
   <translation tag="Could not change the dryer sound: {}" pt="Não foi possível alterar o som do secador: {}"/>
@@ -1018,6 +1021,7 @@
   <translation tag="Delete the history record for {}?" pt="Excluir o registro do histórico de {}?"/>
   <translation tag="Delete the layer indexes? Previews read each file again until it is analyzed again." pt="Excluir os índices de camadas? As pré-visualizações leem cada arquivo de novo até ele ser analisado novamente."/>
   <translation tag="Delete the rotated logs? The logs in use are kept, and debug bundles still work." pt="Excluir os registros antigos? Os registros em uso são mantidos e os bundles de debug continuam funcionando."/>
+  <translation tag="Delete unprinted files" pt="Excluir arquivos não impressos"/>
   <translation tag="Delete {}?" pt="Excluir {}?"/>
   <translation tag="Delta:" pt="Delta:"/>
   <translation tag="Density" pt="Densidade"/>
@@ -2558,6 +2562,7 @@
   <translation tag="On/Off" pt="Liga/Desliga"/>
   <translation tag="On/Off (state-aware)" pt="Ligar/Desligar (com estado)"/>
   <translation tag="On:" pt="Ligado:"/>
+  <translation tag="Once a day, deletes files you uploaded and never printed once they are 30 days old." pt="Uma vez por dia, exclui os arquivos enviados e nunca impressos quando completam 30 dias."/>
   <translation tag="Once a day, deletes print copies older than a week and logs older than a month. Your files, photos and timelapse videos are kept." pt="Uma vez por dia, exclui cópias de impressão com mais de uma semana e registros com mais de um mês. Seus arquivos, fotos e vídeos de timelapse são mantidos."/>
   <translation tag="One tap runs this macro. Dangerous macros still ask." pt="Um toque executa esta macro. Macros perigosas ainda pedem confirmação."/>
   <translation tag="Only on {0}: {1} Hz" pt="Somente em {0}: {1} Hz"/>
@@ -2612,6 +2617,7 @@
   <translation tag="POWER" pt="ENERGIA"/>
   <translation tag="PRINT OPTIONS" pt="OPÇÕES DE IMPRESSÃO"/>
   <translation tag="PRINTER" pt="IMPRESSORA"/>
+  <translation tag="PRINTER POWER" pt="ENERGIA DA IMPRESSORA"/>
   <translation tag="PRINTER VISUALS" pt="VISUAIS DA IMPRESSORA"/>
   <translation tag="PRINTERS" pt="IMPRESSORAS"/>
   <translation tag="PRINTING" pt="IMPRESSÃO"/>
@@ -2717,6 +2723,8 @@
   <translation tag="Post-Sensor Clear" pt="Avanço após o sensor"/>
   <translation tag="Power" pt="Energia"/>
   <translation tag="Power Devices" pt="Dispositivos de energia"/>
+  <translation tag="Power Off" pt="Desligar"/>
+  <translation tag="Power Off During Print?" pt="Desligar durante a impressão?"/>
   <translation tag="Power devices Moonraker can switch. Turn them on and off on the Power screen." pt="Dispositivos de energia que o Moonraker pode comutar. Ligue e desligue na tela Energia."/>
   <translation tag="Power off the printer or screen" pt="Desligar a impressora ou a tela"/>
   <translation tag="Power was lost about {} hours ago." pt="A energia caiu há cerca de {} horas."/>
@@ -3132,6 +3140,7 @@
   <translation tag="Restart Moonraker" pt="Reiniciar Moonraker"/>
   <translation tag="Restart Moonraker to finish the plugin change" pt="Reinicie o Moonraker para concluir a alteração do plugin"/>
   <translation tag="Restart Now" pt="Reiniciar Agora"/>
+  <translation tag="Restart Printer" pt="Reiniciar impressora"/>
   <translation tag="Restart Required" pt="Reinício Necessário"/>
   <translation tag="Restart failed: not connected" pt="Reinício falhou: não conectado"/>
   <translation tag="Restart failed: {}" pt="Falha ao reiniciar: {}"/>
@@ -3145,6 +3154,7 @@
   <translation tag="Restarting Moonraker..." pt="Reiniciando Moonraker..."/>
   <translation tag="Restarting printer..." pt="Reiniciando impressora..."/>
   <translation tag="Restarting screen..." pt="Reiniciando tela..."/>
+  <translation tag="Restarting the printer..." pt="Reiniciando a impressora..."/>
   <translation tag="Restarting with the new version..." pt="Reiniciando com a nova versão..."/>
   <translation tag="Restarting..." pt="Reiniciando..."/>
   <translation tag="Restore Defaults" pt="Restaurar Padrões"/>
@@ -3830,6 +3840,7 @@
   <translation tag="The plugin can&apos;t reach the camera, so this screen takes the photos." pt="O plugin não alcança a câmera, então esta tela tira as fotos."/>
   <translation tag="The plugin can&apos;t save its recovery data to disk." pt="O plugin não consegue salvar seus dados de recuperação."/>
   <translation tag="The plugin is turned off in moonraker.conf." pt="O plugin está desligado no moonraker.conf."/>
+  <translation tag="The power switch did not take the restart" pt="O interruptor de energia não aceitou a reinicialização"/>
   <translation tag="The print ended before any layer was printed. Nothing was changed." pt="A impressão terminou antes de qualquer camada ser impressa. Nada foi alterado."/>
   <translation tag="The print is canceled and you pick the best band from what has printed so far." pt="A impressão é cancelada e você escolhe a melhor faixa do que foi impresso até agora."/>
   <translation tag="The print is on its last layer." pt="A impressão está na última camada."/>
@@ -3876,6 +3887,7 @@
   <translation tag="The printer reports no lane record, so only clearing the extruder can unload it." pt="A impressora não informa nenhum registro de lane, então só esvaziar o extrusor pode descarregar."/>
   <translation tag="The printer stops reporting to the Obico server until it is linked again with a new code." pt="A impressora para de se comunicar com o servidor Obico até ser vinculada novamente com um novo código."/>
   <translation tag="The printer swaps between several toolheads. Manage the tools on the filament system screen." pt="A impressora alterna entre vários cabeçotes. Gerencie as ferramentas na tela do sistema de filamento."/>
+  <translation tag="The printer turns off and comes back on by itself." pt="A impressora desliga e liga novamente sozinha."/>
   <translation tag="The printer&apos;s firmware chooses where to switch on runout" pt="O firmware da impressora escolhe para onde trocar ao acabar"/>
   <translation tag="The requested position is outside the printer&apos;s bounds" pt="A posição solicitada está fora dos limites da impressora"/>
   <translation tag="The right RFID reader in this CFS unit may need service" pt="O leitor RFID direito desta unidade CFS pode precisar de manutenção"/>
@@ -4114,6 +4126,7 @@
   <translation tag="Turn the extruder heater off after a load or unload finishes" pt="Desliga o aquecedor do extrusor ao concluir um carregamento ou descarregamento"/>
   <translation tag="Turn the nozzle heater off first" pt="Desligue primeiro o aquecedor do bico"/>
   <translation tag="Turn the picture to match how the screen is mounted. Applies after restart." pt="Gira a imagem para corresponder à montagem da tela. Aplicado após reiniciar."/>
+  <translation tag="Turn the printer off and back on by itself" pt="Desligar a impressora e ligá-la novamente sozinha"/>
   <translation tag="Turn the printer&apos;s lights on or off" pt="Ligar ou desligar as luzes"/>
   <translation tag="Type" pt="Tipo"/>
   <translation tag="Type to preview input field..." pt="Digite para visualizar o campo de entrada..."/>

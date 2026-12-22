@@ -169,6 +169,8 @@
   <translation tag="A print is in progress - restart still pending" en="A print is in progress - restart still pending"/>
   <translation tag="A print is running on this gate. HelixScreen cleared its own copy; clear it again once the print finishes." en="A print is running on this gate. HelixScreen cleared its own copy; clear it again once the print finishes."/>
   <translation tag="A print is running. Apply the result after it ends." en="A print is running. Apply the result after it ends."/>
+  <translation tag="A print is running. Restarting turns the printer off and stops the print; power-loss recovery offers to resume it when the printer is back on." en="A print is running. Restarting turns the printer off and stops the print; power-loss recovery offers to resume it when the printer is back on."/>
+  <translation tag="A print is running. Turning the printer off stops the print; power-loss recovery offers to resume it when the printer is back on." en="A print is running. Turning the printer off stops the print; power-loss recovery offers to resume it when the printer is back on."/>
   <translation tag="A print started" en="A print started"/>
   <translation tag="A print started while spools are marked as on the bed. If they are still there, stop the printer now with the E-stop." en="A print started while spools are marked as on the bed. If they are still there, stop the printer now with the E-stop."/>
   <translation tag="A restart is already in progress" en="A restart is already in progress"/>
@@ -889,6 +891,7 @@
   <translation tag="Could not add to queue" en="Could not add to queue"/>
   <translation tag="Could not analyze PRINT_START macro. Some print options may be unavailable." en="Could not analyze PRINT_START macro. Some print options may be unavailable."/>
   <translation tag="Could not answer the connection request" en="Could not answer the connection request"/>
+  <translation tag="Could not change automatic deletion" en="Could not change automatic deletion"/>
   <translation tag="Could not change keep dry: {}" en="Could not change keep dry: {}"/>
   <translation tag="Could not change printer.cfg" en="Could not change printer.cfg"/>
   <translation tag="Could not change the dryer sound: {}" en="Could not change the dryer sound: {}"/>
@@ -1018,6 +1021,7 @@
   <translation tag="Delete the history record for {}?" en="Delete the history record for {}?"/>
   <translation tag="Delete the layer indexes? Previews read each file again until it is analyzed again." en="Delete the layer indexes? Previews read each file again until it is analyzed again."/>
   <translation tag="Delete the rotated logs? The logs in use are kept, and debug bundles still work." en="Delete the rotated logs? The logs in use are kept, and debug bundles still work."/>
+  <translation tag="Delete unprinted files" en="Delete unprinted files"/>
   <translation tag="Delete {}?" en="Delete {}?"/>
   <translation tag="Delta:" en="Delta:"/>
   <translation tag="Density" en="Density"/>
@@ -2558,6 +2562,7 @@
   <translation tag="On/Off" en="On/Off"/>
   <translation tag="On/Off (state-aware)" en="On/Off (state-aware)"/>
   <translation tag="On:" en="On:"/>
+  <translation tag="Once a day, deletes files you uploaded and never printed once they are 30 days old." en="Once a day, deletes files you uploaded and never printed once they are 30 days old."/>
   <translation tag="Once a day, deletes print copies older than a week and logs older than a month. Your files, photos and timelapse videos are kept." en="Once a day, deletes print copies older than a week and logs older than a month. Your files, photos and timelapse videos are kept."/>
   <translation tag="One tap runs this macro. Dangerous macros still ask." en="One tap runs this macro. Dangerous macros still ask."/>
   <translation tag="Only on {0}: {1} Hz" en="Only on {0}: {1} Hz"/>
@@ -2612,6 +2617,7 @@
   <translation tag="POWER" en="POWER"/>
   <translation tag="PRINT OPTIONS" en="PRINT OPTIONS"/>
   <translation tag="PRINTER" en="PRINTER"/>
+  <translation tag="PRINTER POWER" en="PRINTER POWER"/>
   <translation tag="PRINTER VISUALS" en="PRINTER VISUALS"/>
   <translation tag="PRINTERS" en="PRINTERS"/>
   <translation tag="PRINTING" en="PRINTING"/>
@@ -2717,6 +2723,8 @@
   <translation tag="Post-Sensor Clear" en="Post-Sensor Clear"/>
   <translation tag="Power" en="Power"/>
   <translation tag="Power Devices" en="Power Devices"/>
+  <translation tag="Power Off" en="Power Off"/>
+  <translation tag="Power Off During Print?" en="Power Off During Print?"/>
   <translation tag="Power devices Moonraker can switch. Turn them on and off on the Power screen." en="Power devices Moonraker can switch. Turn them on and off on the Power screen."/>
   <translation tag="Power off the printer or screen" en="Power off the printer or screen"/>
   <translation tag="Power was lost about {} hours ago." en="Power was lost about {} hours ago."/>
@@ -3132,6 +3140,7 @@
   <translation tag="Restart Moonraker" en="Restart Moonraker"/>
   <translation tag="Restart Moonraker to finish the plugin change" en="Restart Moonraker to finish the plugin change"/>
   <translation tag="Restart Now" en="Restart Now"/>
+  <translation tag="Restart Printer" en="Restart Printer"/>
   <translation tag="Restart Required" en="Restart Required"/>
   <translation tag="Restart failed: not connected" en="Restart failed: not connected"/>
   <translation tag="Restart failed: {}" en="Restart failed: {}"/>
@@ -3145,6 +3154,7 @@
   <translation tag="Restarting Moonraker..." en="Restarting Moonraker..."/>
   <translation tag="Restarting printer..." en="Restarting printer..."/>
   <translation tag="Restarting screen..." en="Restarting screen..."/>
+  <translation tag="Restarting the printer..." en="Restarting the printer..."/>
   <translation tag="Restarting with the new version..." en="Restarting with the new version..."/>
   <translation tag="Restarting..." en="Restarting..."/>
   <translation tag="Restore Defaults" en="Restore Defaults"/>
@@ -3830,6 +3840,7 @@
   <translation tag="The plugin can&apos;t reach the camera, so this screen takes the photos." en="The plugin can&apos;t reach the camera, so this screen takes the photos."/>
   <translation tag="The plugin can&apos;t save its recovery data to disk." en="The plugin can&apos;t save its recovery data to disk."/>
   <translation tag="The plugin is turned off in moonraker.conf." en="The plugin is turned off in moonraker.conf."/>
+  <translation tag="The power switch did not take the restart" en="The power switch did not take the restart"/>
   <translation tag="The print ended before any layer was printed. Nothing was changed." en="The print ended before any layer was printed. Nothing was changed."/>
   <translation tag="The print is canceled and you pick the best band from what has printed so far." en="The print is canceled and you pick the best band from what has printed so far."/>
   <translation tag="The print is on its last layer." en="The print is on its last layer."/>
@@ -3876,6 +3887,7 @@
   <translation tag="The printer reports no lane record, so only clearing the extruder can unload it." en="The printer reports no lane record, so only clearing the extruder can unload it."/>
   <translation tag="The printer stops reporting to the Obico server until it is linked again with a new code." en="The printer stops reporting to the Obico server until it is linked again with a new code."/>
   <translation tag="The printer swaps between several toolheads. Manage the tools on the filament system screen." en="The printer swaps between several toolheads. Manage the tools on the filament system screen."/>
+  <translation tag="The printer turns off and comes back on by itself." en="The printer turns off and comes back on by itself."/>
   <translation tag="The printer&apos;s firmware chooses where to switch on runout" en="The printer&apos;s firmware chooses where to switch on runout"/>
   <translation tag="The requested position is outside the printer&apos;s bounds" en="The requested position is outside the printer&apos;s bounds"/>
   <translation tag="The right RFID reader in this CFS unit may need service" en="The right RFID reader in this CFS unit may need service"/>
@@ -4114,6 +4126,7 @@
   <translation tag="Turn the extruder heater off after a load or unload finishes" en="Turn the extruder heater off after a load or unload finishes"/>
   <translation tag="Turn the nozzle heater off first" en="Turn the nozzle heater off first"/>
   <translation tag="Turn the picture to match how the screen is mounted. Applies after restart." en="Turn the picture to match how the screen is mounted. Applies after restart."/>
+  <translation tag="Turn the printer off and back on by itself" en="Turn the printer off and back on by itself"/>
   <translation tag="Turn the printer&apos;s lights on or off" en="Turn the printer&apos;s lights on or off"/>
   <translation tag="Type" en="Type"/>
   <translation tag="Type to preview input field..." en="Type to preview input field..."/>

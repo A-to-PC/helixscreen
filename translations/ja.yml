@@ -172,6 +172,8 @@ translations:
   A print is in progress - restart still pending: '印刷中です - 再起動は保留中'
   A print is running on this gate. HelixScreen cleared its own copy; clear it again once the print finishes.: このゲートで印刷中です。HelixScreen 側のコピーはクリアしました。印刷終了後に再度クリアしてください。
   A print is running. Apply the result after it ends.: 印刷中です。終了後に結果を適用してください。
+  'A print is running. Restarting turns the printer off and stops the print; power-loss recovery offers to resume it when the printer is back on.': '印刷中です。再起動するとプリンターの電源が切れ、印刷は止まります。プリンターが再び起動すると、停電からの復帰で再開できます。'
+  'A print is running. Turning the printer off stops the print; power-loss recovery offers to resume it when the printer is back on.': '印刷中です。プリンターの電源を切ると印刷は止まります。プリンターが再び起動すると、停電からの復帰で再開できます。'
   A print started: '印刷が開始されました'
   A print started while spools are marked as on the bed. If they are still there, stop the printer now with the E-stop.: "スプールがベッド上にあるとされている状態で印刷が開始されました。まだ置かれている場合は、今すぐ緊急停止でプリンターを止めてください。"
   A restart is already in progress: 再起動はすでに進行中です
@@ -928,6 +930,7 @@ translations:
   Unload stopped: 'アンロードを停止しました'
   "User Guide": "ユーザーガイド"
   '{} could not be checked from Home - review it and tap Print': '{} をホームから確認できませんでした – 内容を確認して印刷をタップしてください'
+  'Could not change automatic deletion': '自動削除を変更できませんでした'
   'Could not change keep dry: {}': '乾燥保持を変更できませんでした: {}'
   Could not change printer.cfg: printer.cfg を変更できませんでした
   'Could not change the dryer sound: {}': 'ドライヤーのサウンドを変更できませんでした: {}'
@@ -1058,6 +1061,7 @@ translations:
   Delete the history record for {}?: '{} の履歴記録を削除しますか？'
   Delete the layer indexes? Previews read each file again until it is analyzed again.: 'レイヤーインデックスを削除しますか？再解析されるまで、プレビューは各ファイルを読み直します。'
   Delete the rotated logs? The logs in use are kept, and debug bundles still work.: '古いログを削除しますか？使用中のログは残り、デバッグバンドルは引き続き使えます。'
+  'Delete unprinted files': '未印刷のファイルを削除'
   Delete {}?: '{} を削除しますか?'
   'Delta:': '差分:'
   Density: 密度
@@ -2655,6 +2659,7 @@ translations:
   On/Off: オン/オフ
   On/Off (state-aware): オン/オフ（状態追跡）
   'On:': 'オン:'
+  'Once a day, deletes files you uploaded and never printed once they are 30 days old.': 'アップロードして一度も印刷していないファイルを、30日たったら1日1回削除します。'
   ? Once a day, deletes print copies older than a week and logs older than a month. Your files, photos and timelapse videos are kept.
   : '1日1回、1週間より古い印刷コピーと1か月より古いログを削除します。ファイル、写真、タイムラプス動画は残ります。'
   One tap runs this macro. Dangerous macros still ask.: 'ワンタップでこのマクロを実行します。危険なマクロは確認を求めます。'
@@ -2714,6 +2719,7 @@ translations:
   POWER: 電源
   PRINT OPTIONS: 印刷オプション
   PRINTER: プリンター
+  'PRINTER POWER': 'プリンター電源'
   PRINTER VISUALS: プリンター表示
   PRINTERS: プリンター
   PRINTING: '印刷'
@@ -2826,6 +2832,8 @@ translations:
   Post-Sensor Clear: 'センサー通過後の追加移動'
   Power: 電源
   Power Devices: 電源デバイス
+  'Power Off': '電源オフ'
+  'Power Off During Print?': '印刷中に電源を切りますか？'
   Power devices Moonraker can switch. Turn them on and off on the Power screen.: 'Moonrakerが切り替えられる電源デバイス。電源画面でオン/オフできます。'
   Power off the printer or screen: プリンターまたは画面の電源をオフにします
   Power was lost about {} hours ago.: 約{}時間前に停電しました。
@@ -3244,6 +3252,7 @@ translations:
   Restart Moonraker: Moonraker を再起動
   Restart Moonraker to finish the plugin change: プラグインの変更を完了するには Moonraker を再起動してください
   Restart Now: 今すぐ再起動
+  'Restart Printer': 'プリンターを再起動'
   Restart Required: 再起動が必要です
   'Restart failed: not connected': '再起動に失敗: 未接続'
   'Restart failed: {}': '再起動に失敗しました: {}'
@@ -3257,6 +3266,7 @@ translations:
   Restarting Moonraker...: Moonrakerを再起動中...
   Restarting printer...: プリンターを再起動中...
   Restarting screen...: 画面を再起動中...
+  'Restarting the printer...': 'プリンターを再起動しています...'
   Restarting with the new version...: 新しいバージョンで再起動中...
   Restarting...: 再起動中...
   Restore Defaults: デフォルトに戻す
@@ -3982,6 +3992,7 @@ translations:
   The plugin can't reach the camera, so this screen takes the photos.: "プラグインがカメラに接続できないため、この画面が写真を撮ります。"
   The plugin can't save its recovery data to disk.: "プラグインが復帰データを保存できません。"
   The plugin is turned off in moonraker.conf.: "プラグインはmoonraker.confでオフになっています。"
+  'The power switch did not take the restart': '電源スイッチが再起動を受け付けませんでした'
   The print ended before any layer was printed. Nothing was changed.: レイヤーが印刷される前に印刷が終了しました。何も変更されていません。
   The print is canceled and you pick the best band from what has printed so far.: 印刷をキャンセルし、ここまで印刷された中から最適な区間を選びます。
   The print is on its last layer.: '最後のレイヤーを印刷中です。'
@@ -4034,6 +4045,7 @@ translations:
   The printer reports no lane record, so only clearing the extruder can unload it.: 'プリンターにレーン記録がないため、取り出すにはエクストルーダーを空にするしかありません。'
   'The printer stops reporting to the Obico server until it is linked again with a new code.': '新しいコードで再度リンクするまで、プリンターは Obico サーバーへの報告を停止します。'
   The printer swaps between several toolheads. Manage the tools on the filament system screen.: 'プリンターは複数のツールヘッドを切り替えます。ツールはフィラメントシステム画面で管理できます。'
+  'The printer turns off and comes back on by itself.': 'プリンターの電源が切れ、自動的に再び入ります。'
   The printer's firmware chooses where to switch on runout: フィラメント切れ時の切り替え先はプリンターのファームウェアが選びます
   The requested position is outside the printer's bounds: '指定された位置はプリンターの可動範囲外です'
   The right RFID reader in this CFS unit may need service: この CFS ユニットの右側 RFID リーダーは修理が必要な可能性があります
@@ -4296,6 +4308,7 @@ translations:
   Turn the extruder heater off after a load or unload finishes: 装填または排出の完了後にエクストルーダーヒーターをオフにします
   Turn the nozzle heater off first: 先にノズルヒーターをオフにしてください
   Turn the picture to match how the screen is mounted. Applies after restart.: 画面の取り付け向きに合わせて表示を回転します。再起動後に適用されます。
+  'Turn the printer off and back on by itself': 'プリンターの電源を切り、自動的に再び入れる'
   Turn the printer's lights on or off: プリンターのライトをオン/オフ
   Type: タイプ
   Type to preview input field...: 入力フィールドをプレビューするには入力してください...

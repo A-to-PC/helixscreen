@@ -202,6 +202,8 @@
   <translation tag="A print is in progress - restart still pending" ru="Идёт печать - перезапуск ещё отложен"/>
   <translation tag="A print is running on this gate. HelixScreen cleared its own copy; clear it again once the print finishes." ru="На этом шлюзе идёт печать. HelixScreen очистил свою копию; после окончания печати очистите его снова."/>
   <translation tag="A print is running. Apply the result after it ends." ru="Идёт печать. Примените результат после её завершения."/>
+  <translation tag="A print is running. Restarting turns the printer off and stops the print; power-loss recovery offers to resume it when the printer is back on." ru="Идёт печать. Перезапуск выключит принтер и остановит печать; восстановление после отключения питания предложит продолжить её, когда принтер снова включится."/>
+  <translation tag="A print is running. Turning the printer off stops the print; power-loss recovery offers to resume it when the printer is back on." ru="Идёт печать. Выключение принтера остановит печать; восстановление после отключения питания предложит продолжить её, когда принтер снова включится."/>
   <translation tag="A print started" ru="Началась печать"/>
   <translation tag="A print started while spools are marked as on the bed. If they are still there, stop the printer now with the E-stop." ru="Печать началась, когда катушки отмечены как лежащие на столе. Если они всё ещё там, немедленно остановите принтер аварийной остановкой."/>
   <translation tag="A restart is already in progress" ru="Перезапуск уже выполняется"/>
@@ -931,6 +933,7 @@
   <translation tag="Could not add to queue" ru="Не удалось добавить в очередь"/>
   <translation tag="Could not analyze PRINT_START macro. Some print options may be unavailable." ru="Не удалось проанализировать макрос PRINT_START. Некоторые параметры печати могут быть недоступны."/>
   <translation tag="Could not answer the connection request" ru="Не удалось ответить на запрос подключения"/>
+  <translation tag="Could not change automatic deletion" ru="Не удалось изменить автоматическое удаление"/>
   <translation tag="Could not change keep dry: {}" ru="Не удалось изменить поддержание сухости: {}"/>
   <translation tag="Could not change printer.cfg" ru="Не удалось изменить printer.cfg"/>
   <translation tag="Could not change the dryer sound: {}" ru="Не удалось изменить звук сушилки: {}"/>
@@ -1060,6 +1063,7 @@
   <translation tag="Delete the history record for {}?" ru="Удалить запись истории для {}?"/>
   <translation tag="Delete the layer indexes? Previews read each file again until it is analyzed again." ru="Удалить индексы слоёв? Предпросмотр будет заново читать каждый файл, пока он не будет проанализирован снова."/>
   <translation tag="Delete the rotated logs? The logs in use are kept, and debug bundles still work." ru="Удалить старые журналы? Используемые журналы сохранятся, пакеты диагностики продолжат работать."/>
+  <translation tag="Delete unprinted files" ru="Удалять ненапечатанные файлы"/>
   <translation tag="Delete {}?" ru="Удалить {}?"/>
   <translation tag="Delta:" ru="Дельта:"/>
   <translation tag="Density" ru="Плотность"/>
@@ -2603,6 +2607,7 @@
   <translation tag="On/Off" ru="Вкл/Выкл"/>
   <translation tag="On/Off (state-aware)" ru="Вкл/Выкл (с отслеживанием)"/>
   <translation tag="On:" ru="Вкл:"/>
+  <translation tag="Once a day, deletes files you uploaded and never printed once they are 30 days old." ru="Раз в день удаляет загруженные и ни разу не напечатанные файлы, когда им исполняется 30 дней."/>
   <translation tag="Once a day, deletes print copies older than a week and logs older than a month. Your files, photos and timelapse videos are kept." ru="Раз в день удаляет копии для печати старше недели и журналы старше месяца. Ваши файлы, фото и видео таймлапса сохраняются."/>
   <translation tag="One tap runs this macro. Dangerous macros still ask." ru="Один тап запускает этот макрос. Опасные макросы всё равно запрашивают подтверждение."/>
   <translation tag="Only on {0}: {1} Hz" ru="Только {0}: {1} Гц"/>
@@ -2657,6 +2662,7 @@
   <translation tag="POWER" ru="ПИТАНИЕ"/>
   <translation tag="PRINT OPTIONS" ru="ПАРАМЕТРЫ ПЕЧАТИ"/>
   <translation tag="PRINTER" ru="ПРИНТЕР"/>
+  <translation tag="PRINTER POWER" ru="ПИТАНИЕ ПРИНТЕРА"/>
   <translation tag="PRINTER VISUALS" ru="ВНЕШНИЙ ВИД ПРИНТЕРА"/>
   <translation tag="PRINTERS" ru="ПРИНТЕРЫ"/>
   <translation tag="PRINTING" ru="ПЕЧАТЬ"/>
@@ -2762,6 +2768,8 @@
   <translation tag="Post-Sensor Clear" ru="Догон после датчика"/>
   <translation tag="Power" ru="Питание"/>
   <translation tag="Power Devices" ru="Устройства питания"/>
+  <translation tag="Power Off" ru="Выключить"/>
+  <translation tag="Power Off During Print?" ru="Выключить во время печати?"/>
   <translation tag="Power devices Moonraker can switch. Turn them on and off on the Power screen." ru="Устройства питания, которые может переключать Moonraker. Включаются и выключаются на экране «Питание»."/>
   <translation tag="Power off the printer or screen" ru="Выключить принтер или экран"/>
   <translation tag="Power was lost about {} hours ago." ru="Питание пропало примерно {} ч назад."/>
@@ -3186,6 +3194,7 @@
   <translation tag="Restart Moonraker" ru="Перезапустить Moonraker"/>
   <translation tag="Restart Moonraker to finish the plugin change" ru="Перезапустите Moonraker, чтобы завершить изменение плагина"/>
   <translation tag="Restart Now" ru="Перезапустить сейчас"/>
+  <translation tag="Restart Printer" ru="Перезапустить принтер"/>
   <translation tag="Restart Required" ru="Требуется перезапуск"/>
   <translation tag="Restart failed: not connected" ru="Перезапуск не удался: нет подключения"/>
   <translation tag="Restart failed: {}" ru="Ошибка перезапуска: {}"/>
@@ -3199,6 +3208,7 @@
   <translation tag="Restarting Moonraker..." ru="Перезапуск Moonraker..."/>
   <translation tag="Restarting printer..." ru="Перезапуск принтера..."/>
   <translation tag="Restarting screen..." ru="Перезапуск экрана..."/>
+  <translation tag="Restarting the printer..." ru="Перезапуск принтера..."/>
   <translation tag="Restarting with the new version..." ru="Перезапуск с новой версией..."/>
   <translation tag="Restarting..." ru="Перезапуск..."/>
   <translation tag="Restore Defaults" ru="Восстановить по умолчанию"/>
@@ -3890,6 +3900,7 @@
   <translation tag="The plugin can&apos;t reach the camera, so this screen takes the photos." ru="Плагин не может подключиться к камере, поэтому фотографирует этот экран."/>
   <translation tag="The plugin can&apos;t save its recovery data to disk." ru="Плагин не может сохранить данные для восстановления."/>
   <translation tag="The plugin is turned off in moonraker.conf." ru="Плагин выключен в moonraker.conf."/>
+  <translation tag="The power switch did not take the restart" ru="Сетевой выключатель не принял перезапуск"/>
   <translation tag="The print ended before any layer was printed. Nothing was changed." ru="Печать завершилась до первого слоя. Ничего не изменено."/>
   <translation tag="The print is canceled and you pick the best band from what has printed so far." ru="Печать будет отменена, и вы выберете лучшую полосу из уже напечатанного."/>
   <translation tag="The print is on its last layer." ru="Печатается последний слой."/>
@@ -3936,6 +3947,7 @@
   <translation tag="The printer reports no lane record, so only clearing the extruder can unload it." ru="Принтер не сообщает запись канала, поэтому выгрузить можно только очисткой экструдера."/>
   <translation tag="The printer stops reporting to the Obico server until it is linked again with a new code." ru="Принтер перестанет отправлять данные на сервер Obico, пока его снова не свяжут с новым кодом."/>
   <translation tag="The printer swaps between several toolheads. Manage the tools on the filament system screen." ru="Принтер переключается между несколькими печатающими головками. Инструментами можно управлять на экране системы филамента."/>
+  <translation tag="The printer turns off and comes back on by itself." ru="Принтер выключится и снова включится сам."/>
   <translation tag="The printer&apos;s firmware chooses where to switch on runout" ru="Прошивка принтера сама выбирает, на что переключиться при обрыве"/>
   <translation tag="The requested position is outside the printer&apos;s bounds" ru="Запрошенная позиция находится за пределами рабочей области принтера"/>
   <translation tag="The right RFID reader in this CFS unit may need service" ru="Правому RFID-считывателю этого блока CFS может требоваться обслуживание"/>
@@ -4174,6 +4186,7 @@
   <translation tag="Turn the extruder heater off after a load or unload finishes" ru="Выключать нагреватель экструдера после загрузки или выгрузки"/>
   <translation tag="Turn the nozzle heater off first" ru="Сначала выключите нагреватель сопла"/>
   <translation tag="Turn the picture to match how the screen is mounted. Applies after restart." ru="Поворачивает изображение в соответствии с положением экрана. Применяется после перезапуска."/>
+  <translation tag="Turn the printer off and back on by itself" ru="Выключить принтер и включить его снова автоматически"/>
   <translation tag="Turn the printer&apos;s lights on or off" ru="Включить или выключить подсветку"/>
   <translation tag="Type" ru="Тип"/>
   <translation tag="Type to preview input field..." ru="Введите для предпросмотра поля ввода..."/>

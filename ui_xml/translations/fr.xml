@@ -169,6 +169,8 @@
   <translation tag="A print is in progress - restart still pending" fr="Une impression est en cours - redémarrage en attente"/>
   <translation tag="A print is running on this gate. HelixScreen cleared its own copy; clear it again once the print finishes." fr="Une impression est en cours sur ce gate. HelixScreen a effacé sa propre copie ; effacez-le à nouveau une fois l&apos;impression terminée."/>
   <translation tag="A print is running. Apply the result after it ends." fr="Une impression est en cours. Appliquez le résultat quand elle sera terminée."/>
+  <translation tag="A print is running. Restarting turns the printer off and stops the print; power-loss recovery offers to resume it when the printer is back on." fr="Une impression est en cours. Redémarrer éteint l&apos;imprimante et arrête l&apos;impression ; la reprise après coupure de courant proposera de la reprendre une fois l&apos;imprimante rallumée."/>
+  <translation tag="A print is running. Turning the printer off stops the print; power-loss recovery offers to resume it when the printer is back on." fr="Une impression est en cours. Éteindre l&apos;imprimante arrête l&apos;impression ; la reprise après coupure de courant proposera de la reprendre une fois l&apos;imprimante rallumée."/>
   <translation tag="A print started" fr="Une impression a démarré"/>
   <translation tag="A print started while spools are marked as on the bed. If they are still there, stop the printer now with the E-stop." fr="Une impression a démarré alors que des bobines sont signalées sur le plateau. Si elles y sont encore, arrêtez l&apos;imprimante maintenant avec l&apos;arrêt d&apos;urgence."/>
   <translation tag="A restart is already in progress" fr="Un redémarrage est déjà en cours"/>
@@ -889,6 +891,7 @@
   <translation tag="Could not add to queue" fr="Impossible d&apos;ajouter à la file"/>
   <translation tag="Could not analyze PRINT_START macro. Some print options may be unavailable." fr="Impossible d&apos;analyser la macro PRINT_START. Certaines options d&apos;impression peuvent être indisponibles."/>
   <translation tag="Could not answer the connection request" fr="Impossible de répondre à la demande de connexion"/>
+  <translation tag="Could not change automatic deletion" fr="Impossible de modifier la suppression automatique"/>
   <translation tag="Could not change keep dry: {}" fr="Impossible de modifier le maintien au sec : {}"/>
   <translation tag="Could not change printer.cfg" fr="Impossible de modifier printer.cfg"/>
   <translation tag="Could not change the dryer sound: {}" fr="Impossible de modifier le son du sécheur : {}"/>
@@ -1018,6 +1021,7 @@
   <translation tag="Delete the history record for {}?" fr="Supprimer l&apos;entrée d&apos;historique de {} ?"/>
   <translation tag="Delete the layer indexes? Previews read each file again until it is analyzed again." fr="Supprimer les index de couches ? Les aperçus relisent chaque fichier jusqu&apos;à sa prochaine analyse."/>
   <translation tag="Delete the rotated logs? The logs in use are kept, and debug bundles still work." fr="Supprimer les anciens journaux ? Les journaux en cours sont conservés et les bundles de débogage fonctionnent toujours."/>
+  <translation tag="Delete unprinted files" fr="Supprimer les fichiers non imprimés"/>
   <translation tag="Delete {}?" fr="Supprimer {} ?"/>
   <translation tag="Delta:" fr="Delta :"/>
   <translation tag="Density" fr="Densité"/>
@@ -2558,6 +2562,7 @@
   <translation tag="On/Off" fr="Marche/Arrêt"/>
   <translation tag="On/Off (state-aware)" fr="On/Off (avec suivi d&apos;état)"/>
   <translation tag="On:" fr="Marche :"/>
+  <translation tag="Once a day, deletes files you uploaded and never printed once they are 30 days old." fr="Une fois par jour, supprime les fichiers envoyés et jamais imprimés dès qu&apos;ils ont 30 jours."/>
   <translation tag="Once a day, deletes print copies older than a week and logs older than a month. Your files, photos and timelapse videos are kept." fr="Une fois par jour, supprime les copies d&apos;impression de plus d&apos;une semaine et les journaux de plus d&apos;un mois. Vos fichiers, photos et vidéos timelapse sont conservés."/>
   <translation tag="One tap runs this macro. Dangerous macros still ask." fr="Un appui exécute cette macro. Les macros dangereuses demandent toujours confirmation."/>
   <translation tag="Only on {0}: {1} Hz" fr="Seulement sur {0} : {1} Hz"/>
@@ -2612,6 +2617,7 @@
   <translation tag="POWER" fr="ALIMENTATION"/>
   <translation tag="PRINT OPTIONS" fr="OPTIONS D&apos;IMPRESSION"/>
   <translation tag="PRINTER" fr="IMPRIMANTE"/>
+  <translation tag="PRINTER POWER" fr="ALIMENTATION DE L&apos;IMPRIMANTE"/>
   <translation tag="PRINTER VISUALS" fr="VISUELS DE L&apos;IMPRIMANTE"/>
   <translation tag="PRINTERS" fr="IMPRIMANTES"/>
   <translation tag="PRINTING" fr="IMPRESSION"/>
@@ -2717,6 +2723,8 @@
   <translation tag="Post-Sensor Clear" fr="Dégagement après capteur"/>
   <translation tag="Power" fr="Alimentation"/>
   <translation tag="Power Devices" fr="Appareils électriques"/>
+  <translation tag="Power Off" fr="Éteindre"/>
+  <translation tag="Power Off During Print?" fr="Éteindre pendant l&apos;impression ?"/>
   <translation tag="Power devices Moonraker can switch. Turn them on and off on the Power screen." fr="Appareils d&apos;alimentation que Moonraker peut commuter. Allumez-les et éteignez-les sur l&apos;écran Alimentation."/>
   <translation tag="Power off the printer or screen" fr="Éteindre l&apos;imprimante ou l&apos;écran"/>
   <translation tag="Power was lost about {} hours ago." fr="Coupure de courant il y a environ {} heures."/>
@@ -3132,6 +3140,7 @@
   <translation tag="Restart Moonraker" fr="Redémarrer Moonraker"/>
   <translation tag="Restart Moonraker to finish the plugin change" fr="Redémarrez Moonraker pour terminer la modification du plugin"/>
   <translation tag="Restart Now" fr="Redémarrer maintenant"/>
+  <translation tag="Restart Printer" fr="Redémarrer l&apos;imprimante"/>
   <translation tag="Restart Required" fr="Redémarrage requis"/>
   <translation tag="Restart failed: not connected" fr="Échec du redémarrage : non connecté"/>
   <translation tag="Restart failed: {}" fr="Échec du redémarrage : {}"/>
@@ -3145,6 +3154,7 @@
   <translation tag="Restarting Moonraker..." fr="Redémarrage de Moonraker..."/>
   <translation tag="Restarting printer..." fr="Redémarrage de l&apos;imprimante..."/>
   <translation tag="Restarting screen..." fr="Redémarrage de l&apos;écran..."/>
+  <translation tag="Restarting the printer..." fr="Redémarrage de l&apos;imprimante..."/>
   <translation tag="Restarting with the new version..." fr="Redémarrage avec la nouvelle version..."/>
   <translation tag="Restarting..." fr="Redémarrage..."/>
   <translation tag="Restore Defaults" fr="Restaurer les valeurs par défaut"/>
@@ -3830,6 +3840,7 @@
   <translation tag="The plugin can&apos;t reach the camera, so this screen takes the photos." fr="Le plugin n&apos;atteint pas la caméra, cet écran prend donc les photos."/>
   <translation tag="The plugin can&apos;t save its recovery data to disk." fr="Le plugin ne peut pas enregistrer ses données de reprise."/>
   <translation tag="The plugin is turned off in moonraker.conf." fr="Le plugin est désactivé dans moonraker.conf."/>
+  <translation tag="The power switch did not take the restart" fr="L&apos;interrupteur d&apos;alimentation n&apos;a pas accepté le redémarrage"/>
   <translation tag="The print ended before any layer was printed. Nothing was changed." fr="L&apos;impression s&apos;est terminée avant la première couche. Rien n&apos;a été modifié."/>
   <translation tag="The print is canceled and you pick the best band from what has printed so far." fr="L&apos;impression est annulée et vous choisissez la meilleure bande parmi ce qui a été imprimé."/>
   <translation tag="The print is on its last layer." fr="L&apos;impression en est à sa dernière couche."/>
@@ -3876,6 +3887,7 @@
   <translation tag="The printer reports no lane record, so only clearing the extruder can unload it." fr="L&apos;imprimante n&apos;indique aucun enregistrement de voie, donc seul le vidage de l&apos;extrudeur peut décharger."/>
   <translation tag="The printer stops reporting to the Obico server until it is linked again with a new code." fr="L&apos;imprimante cesse de communiquer avec le serveur Obico jusqu&apos;à ce qu&apos;elle soit à nouveau liée avec un nouveau code."/>
   <translation tag="The printer swaps between several toolheads. Manage the tools on the filament system screen." fr="L&apos;imprimante change entre plusieurs têtes d&apos;outil. Gérez les outils sur l&apos;écran du système de filament."/>
+  <translation tag="The printer turns off and comes back on by itself." fr="L&apos;imprimante s&apos;éteint puis se rallume d&apos;elle-même."/>
   <translation tag="The printer&apos;s firmware chooses where to switch on runout" fr="Le firmware de l&apos;imprimante choisit lui-même vers où basculer en fin de filament"/>
   <translation tag="The requested position is outside the printer&apos;s bounds" fr="La position demandée est en dehors des limites de l&apos;imprimante"/>
   <translation tag="The right RFID reader in this CFS unit may need service" fr="Le lecteur RFID droit de cette unité CFS nécessite peut-être une intervention"/>
@@ -4114,6 +4126,7 @@
   <translation tag="Turn the extruder heater off after a load or unload finishes" fr="Éteindre le chauffage de l&apos;extrudeur après un chargement ou un déchargement"/>
   <translation tag="Turn the nozzle heater off first" fr="Éteignez d&apos;abord le chauffage de la buse"/>
   <translation tag="Turn the picture to match how the screen is mounted. Applies after restart." fr="Fait pivoter l&apos;image selon l&apos;orientation de montage de l&apos;écran. Prend effet après redémarrage."/>
+  <translation tag="Turn the printer off and back on by itself" fr="Éteindre l&apos;imprimante et la rallumer automatiquement"/>
   <translation tag="Turn the printer&apos;s lights on or off" fr="Allumer ou éteindre les lumières"/>
   <translation tag="Type" fr="Type"/>
   <translation tag="Type to preview input field..." fr="Tapez pour prévisualiser le champ de saisie..."/>

@@ -2,6 +2,7 @@
 
 #include "ui_settings_storage.h"
 
+#include "ui_callback_helpers.h"
 #include "ui_event_safety.h"
 #include "ui_format_utils.h"
 #include "ui_modal.h"
@@ -9,8 +10,10 @@
 
 #include "app_globals.h"
 #include "helix-xml/src/xml/lv_xml.h"
+#include "i_moonraker_client.h"
 #include "lvgl.h"
 #include "printer_state.h"
+#include "strata_autodelete.h"
 
 #include <spdlog/fmt/fmt.h>
 #include <spdlog/spdlog.h>
@@ -60,6 +63,9 @@ void StorageSettingsOverlay::init_subjects() {
         UI_MANAGED_SUBJECT_INT(used_pct_, 0, "storage_used_pct", subjects_);
         UI_MANAGED_SUBJECT_STRING(volume_text_, volume_buf_, "", "storage_volume_text", subjects_);
         UI_MANAGED_SUBJECT_STRING(source_text_, source_buf_, "", "storage_source_text", subjects_);
+        UI_MANAGED_SUBJECT_INT(autodelete_on_, 0, "storage_strata_autodelete_on", subjects_);
+        UI_MANAGED_SUBJECT_INT(autodelete_available_, 0, "storage_strata_autodelete_available",
+                               subjects_);
         for (std::size_t i = 0; i < storage::kConsumerCount; ++i) {
             const std::string key = storage::kConsumers[i].key;
             names_[i] = {"storage_" + key + "_value", "storage_" + key + "_shown",
@@ -74,6 +80,9 @@ void StorageSettingsOverlay::init_subjects() {
 
 void StorageSettingsOverlay::register_callbacks() {
     lv_xml_register_event_cb(nullptr, "on_storage_clean_clicked", on_clean_clicked);
+    lv_xml_register_event_cb(nullptr, "on_strata_autodelete_toggled", [](lv_event_t* e) {
+        get_storage_settings_overlay().set_autodelete(helix::ui::event_checked(e));
+    });
 }
 
 void StorageSettingsOverlay::on_activate() {
@@ -86,6 +95,58 @@ void StorageSettingsOverlay::on_activate() {
     if (!busy_) {
         refresh();
     }
+    fetch_autodelete();
+}
+
+void StorageSettingsOverlay::fetch_autodelete() {
+    IMoonrakerClient* client = get_moonraker_client();
+    if (!client) {
+        return;
+    }
+    auto token = object_lifetime_.token();
+    auto show = [this, token](helix::strata_autodelete::Status st) {
+        token.defer("StorageSettings::autodelete_status", [this, st]() {
+            lv_subject_set_int(&autodelete_available_, st.available ? 1 : 0);
+            lv_subject_set_int(&autodelete_on_, st.enabled ? 1 : 0);
+        });
+    };
+    // silent: a printer without the component answers "not found", which only
+    // means there is no switch to show.
+    client->send_jsonrpc(
+        "server.strata_autodelete.status", nlohmann::json::object(),
+        [show](const nlohmann::json& resp) { show(helix::strata_autodelete::parse_status(resp)); },
+        [show](const MoonrakerError&) { show(helix::strata_autodelete::Status{}); }, 0,
+        /*silent=*/true);
+}
+
+void StorageSettingsOverlay::set_autodelete(bool enabled) {
+    IMoonrakerClient* client = get_moonraker_client();
+    if (!client) {
+        lv_subject_set_int(&autodelete_on_, enabled ? 0 : 1);
+        return;
+    }
+    spdlog::info("[{}] Auto-delete {}", get_name(), enabled ? "on" : "off");
+    lv_subject_set_int(&autodelete_on_, enabled ? 1 : 0);
+    auto token = object_lifetime_.token();
+    client->send_jsonrpc(
+        "server.strata_autodelete.settings", {{"enabled", enabled}},
+        [this, token](const nlohmann::json& resp) {
+            const auto st = helix::strata_autodelete::parse_status(resp);
+            token.defer("StorageSettings::autodelete_set", [this, st]() {
+                if (st.available) {
+                    lv_subject_set_int(&autodelete_on_, st.enabled ? 1 : 0);
+                }
+            });
+        },
+        [this, token, enabled](const MoonrakerError& err) {
+            spdlog::warn("[StorageSettingsOverlay] Auto-delete not changed: {}", err.message);
+            token.defer("StorageSettings::autodelete_failed", [this, enabled]() {
+                lv_subject_set_int(&autodelete_on_, enabled ? 0 : 1);
+                ToastManager::instance().show(ToastSeverity::WARNING,
+                                              lv_tr("Could not change automatic deletion"), 3000);
+            });
+        },
+        0, /*silent=*/true);
 }
 
 void StorageSettingsOverlay::refresh() {

@@ -169,6 +169,8 @@
   <translation tag="A print is in progress - restart still pending" ja="印刷中です - 再起動は保留中"/>
   <translation tag="A print is running on this gate. HelixScreen cleared its own copy; clear it again once the print finishes." ja="このゲートで印刷中です。HelixScreen 側のコピーはクリアしました。印刷終了後に再度クリアしてください。"/>
   <translation tag="A print is running. Apply the result after it ends." ja="印刷中です。終了後に結果を適用してください。"/>
+  <translation tag="A print is running. Restarting turns the printer off and stops the print; power-loss recovery offers to resume it when the printer is back on." ja="印刷中です。再起動するとプリンターの電源が切れ、印刷は止まります。プリンターが再び起動すると、停電からの復帰で再開できます。"/>
+  <translation tag="A print is running. Turning the printer off stops the print; power-loss recovery offers to resume it when the printer is back on." ja="印刷中です。プリンターの電源を切ると印刷は止まります。プリンターが再び起動すると、停電からの復帰で再開できます。"/>
   <translation tag="A print started" ja="印刷が開始されました"/>
   <translation tag="A print started while spools are marked as on the bed. If they are still there, stop the printer now with the E-stop." ja="スプールがベッド上にあるとされている状態で印刷が開始されました。まだ置かれている場合は、今すぐ緊急停止でプリンターを止めてください。"/>
   <translation tag="A restart is already in progress" ja="再起動はすでに進行中です"/>
@@ -889,6 +891,7 @@
   <translation tag="Could not add to queue" ja="キューに追加できませんでした"/>
   <translation tag="Could not analyze PRINT_START macro. Some print options may be unavailable." ja="PRINT_START マクロを分析できませんでした。一部の印刷オプションが利用できない場合があります。"/>
   <translation tag="Could not answer the connection request" ja="接続リクエストに応答できませんでした"/>
+  <translation tag="Could not change automatic deletion" ja="自動削除を変更できませんでした"/>
   <translation tag="Could not change keep dry: {}" ja="乾燥保持を変更できませんでした: {}"/>
   <translation tag="Could not change printer.cfg" ja="printer.cfg を変更できませんでした"/>
   <translation tag="Could not change the dryer sound: {}" ja="ドライヤーのサウンドを変更できませんでした: {}"/>
@@ -1018,6 +1021,7 @@
   <translation tag="Delete the history record for {}?" ja="{} の履歴記録を削除しますか？"/>
   <translation tag="Delete the layer indexes? Previews read each file again until it is analyzed again." ja="レイヤーインデックスを削除しますか？再解析されるまで、プレビューは各ファイルを読み直します。"/>
   <translation tag="Delete the rotated logs? The logs in use are kept, and debug bundles still work." ja="古いログを削除しますか？使用中のログは残り、デバッグバンドルは引き続き使えます。"/>
+  <translation tag="Delete unprinted files" ja="未印刷のファイルを削除"/>
   <translation tag="Delete {}?" ja="{} を削除しますか?"/>
   <translation tag="Delta:" ja="差分:"/>
   <translation tag="Density" ja="密度"/>
@@ -2558,6 +2562,7 @@
   <translation tag="On/Off" ja="オン/オフ"/>
   <translation tag="On/Off (state-aware)" ja="オン/オフ（状態追跡）"/>
   <translation tag="On:" ja="オン:"/>
+  <translation tag="Once a day, deletes files you uploaded and never printed once they are 30 days old." ja="アップロードして一度も印刷していないファイルを、30日たったら1日1回削除します。"/>
   <translation tag="Once a day, deletes print copies older than a week and logs older than a month. Your files, photos and timelapse videos are kept." ja="1日1回、1週間より古い印刷コピーと1か月より古いログを削除します。ファイル、写真、タイムラプス動画は残ります。"/>
   <translation tag="One tap runs this macro. Dangerous macros still ask." ja="ワンタップでこのマクロを実行します。危険なマクロは確認を求めます。"/>
   <translation tag="Only on {0}: {1} Hz" ja="{0}のみ: {1} Hz"/>
@@ -2612,6 +2617,7 @@
   <translation tag="POWER" ja="電源"/>
   <translation tag="PRINT OPTIONS" ja="印刷オプション"/>
   <translation tag="PRINTER" ja="プリンター"/>
+  <translation tag="PRINTER POWER" ja="プリンター電源"/>
   <translation tag="PRINTER VISUALS" ja="プリンター表示"/>
   <translation tag="PRINTERS" ja="プリンター"/>
   <translation tag="PRINTING" ja="印刷"/>
@@ -2717,6 +2723,8 @@
   <translation tag="Post-Sensor Clear" ja="センサー通過後の追加移動"/>
   <translation tag="Power" ja="電源"/>
   <translation tag="Power Devices" ja="電源デバイス"/>
+  <translation tag="Power Off" ja="電源オフ"/>
+  <translation tag="Power Off During Print?" ja="印刷中に電源を切りますか？"/>
   <translation tag="Power devices Moonraker can switch. Turn them on and off on the Power screen." ja="Moonrakerが切り替えられる電源デバイス。電源画面でオン/オフできます。"/>
   <translation tag="Power off the printer or screen" ja="プリンターまたは画面の電源をオフにします"/>
   <translation tag="Power was lost about {} hours ago." ja="約{}時間前に停電しました。"/>
@@ -3132,6 +3140,7 @@
   <translation tag="Restart Moonraker" ja="Moonraker を再起動"/>
   <translation tag="Restart Moonraker to finish the plugin change" ja="プラグインの変更を完了するには Moonraker を再起動してください"/>
   <translation tag="Restart Now" ja="今すぐ再起動"/>
+  <translation tag="Restart Printer" ja="プリンターを再起動"/>
   <translation tag="Restart Required" ja="再起動が必要です"/>
   <translation tag="Restart failed: not connected" ja="再起動に失敗: 未接続"/>
   <translation tag="Restart failed: {}" ja="再起動に失敗しました: {}"/>
@@ -3145,6 +3154,7 @@
   <translation tag="Restarting Moonraker..." ja="Moonrakerを再起動中..."/>
   <translation tag="Restarting printer..." ja="プリンターを再起動中..."/>
   <translation tag="Restarting screen..." ja="画面を再起動中..."/>
+  <translation tag="Restarting the printer..." ja="プリンターを再起動しています..."/>
   <translation tag="Restarting with the new version..." ja="新しいバージョンで再起動中..."/>
   <translation tag="Restarting..." ja="再起動中..."/>
   <translation tag="Restore Defaults" ja="デフォルトに戻す"/>
@@ -3830,6 +3840,7 @@
   <translation tag="The plugin can&apos;t reach the camera, so this screen takes the photos." ja="プラグインがカメラに接続できないため、この画面が写真を撮ります。"/>
   <translation tag="The plugin can&apos;t save its recovery data to disk." ja="プラグインが復帰データを保存できません。"/>
   <translation tag="The plugin is turned off in moonraker.conf." ja="プラグインはmoonraker.confでオフになっています。"/>
+  <translation tag="The power switch did not take the restart" ja="電源スイッチが再起動を受け付けませんでした"/>
   <translation tag="The print ended before any layer was printed. Nothing was changed." ja="レイヤーが印刷される前に印刷が終了しました。何も変更されていません。"/>
   <translation tag="The print is canceled and you pick the best band from what has printed so far." ja="印刷をキャンセルし、ここまで印刷された中から最適な区間を選びます。"/>
   <translation tag="The print is on its last layer." ja="最後のレイヤーを印刷中です。"/>
@@ -3876,6 +3887,7 @@
   <translation tag="The printer reports no lane record, so only clearing the extruder can unload it." ja="プリンターにレーン記録がないため、取り出すにはエクストルーダーを空にするしかありません。"/>
   <translation tag="The printer stops reporting to the Obico server until it is linked again with a new code." ja="新しいコードで再度リンクするまで、プリンターは Obico サーバーへの報告を停止します。"/>
   <translation tag="The printer swaps between several toolheads. Manage the tools on the filament system screen." ja="プリンターは複数のツールヘッドを切り替えます。ツールはフィラメントシステム画面で管理できます。"/>
+  <translation tag="The printer turns off and comes back on by itself." ja="プリンターの電源が切れ、自動的に再び入ります。"/>
   <translation tag="The printer&apos;s firmware chooses where to switch on runout" ja="フィラメント切れ時の切り替え先はプリンターのファームウェアが選びます"/>
   <translation tag="The requested position is outside the printer&apos;s bounds" ja="指定された位置はプリンターの可動範囲外です"/>
   <translation tag="The right RFID reader in this CFS unit may need service" ja="この CFS ユニットの右側 RFID リーダーは修理が必要な可能性があります"/>
@@ -4114,6 +4126,7 @@
   <translation tag="Turn the extruder heater off after a load or unload finishes" ja="装填または排出の完了後にエクストルーダーヒーターをオフにします"/>
   <translation tag="Turn the nozzle heater off first" ja="先にノズルヒーターをオフにしてください"/>
   <translation tag="Turn the picture to match how the screen is mounted. Applies after restart." ja="画面の取り付け向きに合わせて表示を回転します。再起動後に適用されます。"/>
+  <translation tag="Turn the printer off and back on by itself" ja="プリンターの電源を切り、自動的に再び入れる"/>
   <translation tag="Turn the printer&apos;s lights on or off" ja="プリンターのライトをオン/オフ"/>
   <translation tag="Type" ja="タイプ"/>
   <translation tag="Type to preview input field..." ja="入力フィールドをプレビューするには入力してください..."/>

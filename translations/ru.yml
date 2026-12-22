@@ -219,6 +219,8 @@ translations:
   A print is in progress - restart still pending: 'Идёт печать - перезапуск ещё отложен'
   A print is running on this gate. HelixScreen cleared its own copy; clear it again once the print finishes.: На этом шлюзе идёт печать. HelixScreen очистил свою копию; после окончания печати очистите его снова.
   A print is running. Apply the result after it ends.: Идёт печать. Примените результат после её завершения.
+  'A print is running. Restarting turns the printer off and stops the print; power-loss recovery offers to resume it when the printer is back on.': 'Идёт печать. Перезапуск выключит принтер и остановит печать; восстановление после отключения питания предложит продолжить её, когда принтер снова включится.'
+  'A print is running. Turning the printer off stops the print; power-loss recovery offers to resume it when the printer is back on.': 'Идёт печать. Выключение принтера остановит печать; восстановление после отключения питания предложит продолжить её, когда принтер снова включится.'
   A print started: 'Началась печать'
   A print started while spools are marked as on the bed. If they are still there, stop the printer now with the E-stop.: "Печать началась, когда катушки отмечены как лежащие на столе. Если они всё ещё там, немедленно остановите принтер аварийной остановкой."
   A restart is already in progress: Перезапуск уже выполняется
@@ -1039,6 +1041,7 @@ translations:
   Unload stopped: 'Выгрузка остановлена'
   "User Guide": "Руководство пользователя"
   '{} could not be checked from Home - review it and tap Print': 'Не удалось проверить {} с главного экрана – проверьте файл и нажмите «Печать»'
+  'Could not change automatic deletion': 'Не удалось изменить автоматическое удаление'
   'Could not change keep dry: {}': 'Не удалось изменить поддержание сухости: {}'
   Could not change printer.cfg: Не удалось изменить printer.cfg
   'Could not change the dryer sound: {}': 'Не удалось изменить звук сушилки: {}'
@@ -1169,6 +1172,7 @@ translations:
   Delete the history record for {}?: 'Удалить запись истории для {}?'
   Delete the layer indexes? Previews read each file again until it is analyzed again.: 'Удалить индексы слоёв? Предпросмотр будет заново читать каждый файл, пока он не будет проанализирован снова.'
   Delete the rotated logs? The logs in use are kept, and debug bundles still work.: 'Удалить старые журналы? Используемые журналы сохранятся, пакеты диагностики продолжат работать.'
+  'Delete unprinted files': 'Удалять ненапечатанные файлы'
   Delete {}?: Удалить {}?
   'Delta:': 'Дельта:'
   Density: Плотность
@@ -2828,6 +2832,7 @@ translations:
   On/Off: Вкл/Выкл
   On/Off (state-aware): Вкл/Выкл (с отслеживанием)
   'On:': 'Вкл:'
+  'Once a day, deletes files you uploaded and never printed once they are 30 days old.': 'Раз в день удаляет загруженные и ни разу не напечатанные файлы, когда им исполняется 30 дней.'
   ? Once a day, deletes print copies older than a week and logs older than a month. Your files, photos and timelapse videos are kept.
   : 'Раз в день удаляет копии для печати старше недели и журналы старше месяца. Ваши файлы, фото и видео таймлапса сохраняются.'
   One tap runs this macro. Dangerous macros still ask.: 'Один тап запускает этот макрос. Опасные макросы всё равно запрашивают подтверждение.'
@@ -2888,6 +2893,7 @@ translations:
   POWER: ПИТАНИЕ
   PRINT OPTIONS: ПАРАМЕТРЫ ПЕЧАТИ
   PRINTER: ПРИНТЕР
+  'PRINTER POWER': 'ПИТАНИЕ ПРИНТЕРА'
   PRINTER VISUALS: ВНЕШНИЙ ВИД ПРИНТЕРА
   PRINTERS: ПРИНТЕРЫ
   PRINTING: 'ПЕЧАТЬ'
@@ -3004,6 +3010,8 @@ translations:
   Post-Sensor Clear: 'Догон после датчика'
   Power: Питание
   Power Devices: Устройства питания
+  'Power Off': 'Выключить'
+  'Power Off During Print?': 'Выключить во время печати?'
   Power devices Moonraker can switch. Turn them on and off on the Power screen.: 'Устройства питания, которые может переключать Moonraker. Включаются и выключаются на экране «Питание».'
   Power off the printer or screen: Выключить принтер или экран
   Power was lost about {} hours ago.: Питание пропало примерно {} ч назад.
@@ -3450,6 +3458,7 @@ translations:
   Restart Moonraker: Перезапустить Moonraker
   Restart Moonraker to finish the plugin change: Перезапустите Moonraker, чтобы завершить изменение плагина
   Restart Now: Перезапустить сейчас
+  'Restart Printer': 'Перезапустить принтер'
   Restart Required: Требуется перезапуск
   'Restart failed: not connected': 'Перезапуск не удался: нет подключения'
   'Restart failed: {}': 'Ошибка перезапуска: {}'
@@ -3463,6 +3472,7 @@ translations:
   Restarting Moonraker...: Перезапуск Moonraker...
   Restarting printer...: Перезапуск принтера...
   Restarting screen...: Перезапуск экрана...
+  'Restarting the printer...': 'Перезапуск принтера...'
   Restarting with the new version...: Перезапуск с новой версией...
   Restarting...: Перезапуск...
   Restore Defaults: Восстановить по умолчанию
@@ -4240,6 +4250,7 @@ translations:
   The plugin can't reach the camera, so this screen takes the photos.: "Плагин не может подключиться к камере, поэтому фотографирует этот экран."
   The plugin can't save its recovery data to disk.: "Плагин не может сохранить данные для восстановления."
   The plugin is turned off in moonraker.conf.: "Плагин выключен в moonraker.conf."
+  'The power switch did not take the restart': 'Сетевой выключатель не принял перезапуск'
   The print ended before any layer was printed. Nothing was changed.: Печать завершилась до первого слоя. Ничего не изменено.
   The print is canceled and you pick the best band from what has printed so far.: Печать будет отменена, и вы выберете лучшую полосу из уже напечатанного.
   The print is on its last layer.: 'Печатается последний слой.'
@@ -4294,6 +4305,7 @@ translations:
   The printer reports no lane record, so only clearing the extruder can unload it.: 'Принтер не сообщает запись канала, поэтому выгрузить можно только очисткой экструдера.'
   'The printer stops reporting to the Obico server until it is linked again with a new code.': 'Принтер перестанет отправлять данные на сервер Obico, пока его снова не свяжут с новым кодом.'
   The printer swaps between several toolheads. Manage the tools on the filament system screen.: 'Принтер переключается между несколькими печатающими головками. Инструментами можно управлять на экране системы филамента.'
+  'The printer turns off and comes back on by itself.': 'Принтер выключится и снова включится сам.'
   The printer's firmware chooses where to switch on runout: Прошивка принтера сама выбирает, на что переключиться при обрыве
   The requested position is outside the printer's bounds: 'Запрошенная позиция находится за пределами рабочей области принтера'
   The right RFID reader in this CFS unit may need service: Правому RFID-считывателю этого блока CFS может требоваться обслуживание
@@ -4575,6 +4587,7 @@ translations:
   Turn the extruder heater off after a load or unload finishes: Выключать нагреватель экструдера после загрузки или выгрузки
   Turn the nozzle heater off first: Сначала выключите нагреватель сопла
   Turn the picture to match how the screen is mounted. Applies after restart.: Поворачивает изображение в соответствии с положением экрана. Применяется после перезапуска.
+  'Turn the printer off and back on by itself': 'Выключить принтер и включить его снова автоматически'
   Turn the printer's lights on or off: Включить или выключить подсветку
   Type: Тип
   Type to preview input field...: Введите для предпросмотра поля ввода...

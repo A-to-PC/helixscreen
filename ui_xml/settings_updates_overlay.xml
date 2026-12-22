@@ -102,6 +102,16 @@
                               description="Mention waiting updates in the console. Nothing installs on its own."
                               subject="updates_fw_autocheck_enabled" callback="on_fw_autocheck_toggled"/>
         </lv_obj>
+        <!-- Restart through the network power switch (Strata's strata_power
+             Moonraker component), for the power cycle an install asks for.
+             Shown while updates_strata_restart_available is 1 (set when the overlay opens). -->
+        <lv_obj name="container_power_restart" width="100%" style_pad_all="0" scrollable="false">
+          <bind_flag_if_eq subject="updates_strata_restart_available" flag="hidden" ref_value="0"/>
+          <setting_action_row name="row_power_restart_updates"
+                              label="Restart Printer" icon="restart"
+                              description="Turn the printer off and back on by itself" description_min_bp="0"
+                              callback="on_updates_power_restart_clicked"/>
+        </lv_obj>
         <!-- Firmware-managed updates notice (replaces the check/install controls
              when HELIX_DISABLE_AUTO_UPDATES is set — updates come from the
              firmware). Shown only when the firmware declared NO commands: with

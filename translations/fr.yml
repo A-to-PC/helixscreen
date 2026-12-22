@@ -178,6 +178,8 @@ translations:
   A print is in progress - restart still pending: 'Une impression est en cours - redémarrage en attente'
   A print is running on this gate. HelixScreen cleared its own copy; clear it again once the print finishes.: Une impression est en cours sur ce gate. HelixScreen a effacé sa propre copie ; effacez-le à nouveau une fois l'impression terminée.
   A print is running. Apply the result after it ends.: Une impression est en cours. Appliquez le résultat quand elle sera terminée.
+  'A print is running. Restarting turns the printer off and stops the print; power-loss recovery offers to resume it when the printer is back on.': 'Une impression est en cours. Redémarrer éteint l''imprimante et arrête l''impression ; la reprise après coupure de courant proposera de la reprendre une fois l''imprimante rallumée.'
+  'A print is running. Turning the printer off stops the print; power-loss recovery offers to resume it when the printer is back on.': 'Une impression est en cours. Éteindre l''imprimante arrête l''impression ; la reprise après coupure de courant proposera de la reprendre une fois l''imprimante rallumée.'
   A print started: 'Une impression a démarré'
   A print started while spools are marked as on the bed. If they are still there, stop the printer now with the E-stop.: "Une impression a démarré alors que des bobines sont signalées sur le plateau. Si elles y sont encore, arrêtez l'imprimante maintenant avec l'arrêt d'urgence."
   A restart is already in progress: Un redémarrage est déjà en cours
@@ -1000,6 +1002,7 @@ translations:
   Unload stopped: 'Déchargement arrêté'
   "User Guide": "Guide d'utilisation"
   '{} could not be checked from Home - review it and tap Print': '{} n''a pas pu être vérifié depuis l''accueil – vérifiez-le et touchez Imprimer'
+  'Could not change automatic deletion': 'Impossible de modifier la suppression automatique'
   'Could not change keep dry: {}': 'Impossible de modifier le maintien au sec : {}'
   Could not change printer.cfg: Impossible de modifier printer.cfg
   'Could not change the dryer sound: {}': 'Impossible de modifier le son du sécheur : {}'
@@ -1131,6 +1134,7 @@ translations:
   Delete the history record for {}?: 'Supprimer l''entrée d''historique de {} ?'
   Delete the layer indexes? Previews read each file again until it is analyzed again.: 'Supprimer les index de couches ? Les aperçus relisent chaque fichier jusqu''à sa prochaine analyse.'
   Delete the rotated logs? The logs in use are kept, and debug bundles still work.: 'Supprimer les anciens journaux ? Les journaux en cours sont conservés et les bundles de débogage fonctionnent toujours.'
+  'Delete unprinted files': 'Supprimer les fichiers non imprimés'
   Delete {}?: Supprimer {} ?
   'Delta:': 'Delta :'
   Density: Densité
@@ -2804,6 +2808,7 @@ translations:
   On/Off: Marche/Arrêt
   On/Off (state-aware): On/Off (avec suivi d'état)
   'On:': 'Marche :'
+  'Once a day, deletes files you uploaded and never printed once they are 30 days old.': 'Une fois par jour, supprime les fichiers envoyés et jamais imprimés dès qu''ils ont 30 jours.'
   ? Once a day, deletes print copies older than a week and logs older than a month. Your files, photos and timelapse videos are kept.
   : 'Une fois par jour, supprime les copies d''impression de plus d''une semaine et les journaux de plus d''un mois. Vos fichiers, photos et vidéos timelapse sont conservés.'
   One tap runs this macro. Dangerous macros still ask.: 'Un appui exécute cette macro. Les macros dangereuses demandent toujours confirmation.'
@@ -2865,6 +2870,7 @@ translations:
   POWER: ALIMENTATION
   PRINT OPTIONS: OPTIONS D'IMPRESSION
   PRINTER: IMPRIMANTE
+  'PRINTER POWER': 'ALIMENTATION DE L''IMPRIMANTE'
   PRINTER VISUALS: 'VISUELS DE L''IMPRIMANTE'
   PRINTERS: IMPRIMANTES
   PRINTING: 'IMPRESSION'
@@ -2983,6 +2989,8 @@ translations:
   Post-Sensor Clear: 'Dégagement après capteur'
   Power: Alimentation
   Power Devices: Appareils électriques
+  'Power Off': 'Éteindre'
+  'Power Off During Print?': 'Éteindre pendant l''impression ?'
   Power devices Moonraker can switch. Turn them on and off on the Power screen.: 'Appareils d''alimentation que Moonraker peut commuter. Allumez-les et éteignez-les sur l''écran Alimentation.'
   Power off the printer or screen: Éteindre l'imprimante ou l'écran
   Power was lost about {} hours ago.: Coupure de courant il y a environ {} heures.
@@ -3423,6 +3431,7 @@ translations:
   Restart Moonraker: Redémarrer Moonraker
   Restart Moonraker to finish the plugin change: Redémarrez Moonraker pour terminer la modification du plugin
   Restart Now: Redémarrer maintenant
+  'Restart Printer': 'Redémarrer l''imprimante'
   Restart Required: Redémarrage requis
   'Restart failed: not connected': 'Échec du redémarrage : non connecté'
   'Restart failed: {}': 'Échec du redémarrage : {}'
@@ -3436,6 +3445,7 @@ translations:
   Restarting Moonraker...: Redémarrage de Moonraker...
   Restarting printer...: Redémarrage de l'imprimante...
   Restarting screen...: Redémarrage de l'écran...
+  'Restarting the printer...': 'Redémarrage de l''imprimante...'
   Restarting with the new version...: Redémarrage avec la nouvelle version...
   Restarting...: Redémarrage...
   Restore Defaults: Restaurer les valeurs par défaut
@@ -4216,6 +4226,7 @@ translations:
   The plugin can't reach the camera, so this screen takes the photos.: "Le plugin n'atteint pas la caméra, cet écran prend donc les photos."
   The plugin can't save its recovery data to disk.: "Le plugin ne peut pas enregistrer ses données de reprise."
   The plugin is turned off in moonraker.conf.: "Le plugin est désactivé dans moonraker.conf."
+  'The power switch did not take the restart': 'L''interrupteur d''alimentation n''a pas accepté le redémarrage'
   The print ended before any layer was printed. Nothing was changed.: L'impression s'est terminée avant la première couche. Rien n'a été modifié.
   The print is canceled and you pick the best band from what has printed so far.: L'impression est annulée et vous choisissez la meilleure bande parmi ce qui a été imprimé.
   The print is on its last layer.: 'L''impression en est à sa dernière couche.'
@@ -4275,6 +4286,7 @@ translations:
   The printer reports no lane record, so only clearing the extruder can unload it.: 'L''imprimante n''indique aucun enregistrement de voie, donc seul le vidage de l''extrudeur peut décharger.'
   'The printer stops reporting to the Obico server until it is linked again with a new code.': 'L''imprimante cesse de communiquer avec le serveur Obico jusqu''à ce qu''elle soit à nouveau liée avec un nouveau code.'
   The printer swaps between several toolheads. Manage the tools on the filament system screen.: 'L''imprimante change entre plusieurs têtes d''outil. Gérez les outils sur l''écran du système de filament.'
+  'The printer turns off and comes back on by itself.': 'L''imprimante s''éteint puis se rallume d''elle-même.'
   The printer's firmware chooses where to switch on runout: Le firmware de l'imprimante choisit lui-même vers où basculer en fin de filament
   The requested position is outside the printer's bounds: 'La position demandée est en dehors des limites de l''imprimante'
   The right RFID reader in this CFS unit may need service: Le lecteur RFID droit de cette unité CFS nécessite peut-être une intervention
@@ -4566,6 +4578,7 @@ translations:
   Turn the extruder heater off after a load or unload finishes: Éteindre le chauffage de l'extrudeur après un chargement ou un déchargement
   Turn the nozzle heater off first: Éteignez d'abord le chauffage de la buse
   Turn the picture to match how the screen is mounted. Applies after restart.: Fait pivoter l'image selon l'orientation de montage de l'écran. Prend effet après redémarrage.
+  'Turn the printer off and back on by itself': 'Éteindre l''imprimante et la rallumer automatiquement'
   Turn the printer's lights on or off: Allumer ou éteindre les lumières
   Type: Type
   Type to preview input field...: Tapez pour prévisualiser le champ de saisie...

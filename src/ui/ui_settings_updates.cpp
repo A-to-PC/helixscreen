@@ -18,6 +18,7 @@
 #include "lvgl.h"
 #include "platform_info.h"
 #include "printer_state.h"
+#include "strata_power.h"
 #include "system/config_trust.h"
 #include "system/firmware_update_watcher.h"
 #include "system/update_checker.h"
@@ -154,6 +155,11 @@ void UpdatesSettingsOverlay::register_callbacks() {
                  .url_text = helix::docs_url_text(url),
              });
          }},
+        {"on_updates_power_restart_clicked",
+         [](lv_event_t*) {
+             spdlog::info("[UpdatesSettings] Power restart requested");
+             helix::ui::confirm_power_restart();
+         }},
         {"on_update_download_start",
          [](lv_event_t*) {
              spdlog::info("[UpdatesSettings] Starting update download");
@@ -174,6 +180,15 @@ void UpdatesSettingsOverlay::on_activate() {
     OverlayBase::on_activate();
     sync_update_channel_rows(overlay_root_,
                              static_cast<int>(UpdateChecker::instance().get_channel()));
+
+    // Restart Printer appears only where Moonraker can restart it through a
+    // network power switch (Strata's strata_power): asked each time this opens.
+    auto token = object_lifetime_.token();
+    helix::ui::query_strata_power([token](const helix::strata_power::Info& info) {
+        token.defer("UpdatesSettings::strata_power", [info]() {
+            get_global_settings_panel().set_strata_restart_available(info.can_restart);
+        });
+    });
 
     // The firmware owns the auto-check flag, so ask for the real state each
     // time this opens: the toggle must show what is true on the printer, not

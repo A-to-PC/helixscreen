@@ -29,6 +29,16 @@
                 width="100%" height="content" style_pad_all="0" scrollable="false" flex_flow="column"
                 style_pad_gap="#space_xs"/>
       </setting_group>
+      <!-- Restart through the network power switch (Strata's strata_power
+           Moonraker component). Shown while power_strata_restart_available is 1. -->
+      <setting_group name="group_power_restart">
+        <bind_flag_if_eq subject="power_strata_restart_available" flag="hidden" ref_value="0"/>
+        <setting_group_header title="PRINTER POWER"/>
+        <setting_action_row name="row_power_restart"
+                            label="Restart Printer" icon="restart"
+                            description="Turn the printer off and back on by itself" description_min_bp="0"
+                            callback="on_power_restart_clicked"/>
+      </setting_group>
       <!-- Empty state (shown when no devices configured) -->
       <lv_obj name="empty_state"
               width="100%" flex_grow="1" flex_flow="column" style_flex_main_place="center"

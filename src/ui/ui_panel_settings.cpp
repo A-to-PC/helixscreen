@@ -148,6 +148,9 @@ void SettingsPanel::init_subjects() {
     // when it opens, and shipped firmwares default the auto-check on.
     UI_MANAGED_SUBJECT_INT(updates_fw_autocheck_enabled_subject_, 1, "updates_fw_autocheck_enabled",
                            subjects_);
+    // 0 until the Updates overlay hears from Moonraker's strata_power.
+    UI_MANAGED_SUBJECT_INT(updates_strata_restart_available_subject_, 0,
+                           "updates_strata_restart_available", subjects_);
     UI_MANAGED_SUBJECT_STRING(updates_fw_check_status_subject_, updates_fw_check_status_buf_, "",
                               "updates_fw_check_status", subjects_);
     UI_MANAGED_SUBJECT_STRING(updates_fw_install_status_subject_, updates_fw_install_status_buf_,
@@ -236,6 +239,13 @@ void SettingsPanel::set_firmware_autocheck_enabled(bool enabled) {
         return;
     }
     lv_subject_set_int(&updates_fw_autocheck_enabled_subject_, enabled ? 1 : 0);
+}
+
+void SettingsPanel::set_strata_restart_available(bool available) {
+    if (!subjects_initialized_) {
+        return;
+    }
+    lv_subject_set_int(&updates_strata_restart_available_subject_, available ? 1 : 0);
 }
 
 void SettingsPanel::setup(lv_obj_t* panel, lv_obj_t* parent_screen) {

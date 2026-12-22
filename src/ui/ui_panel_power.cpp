@@ -63,6 +63,14 @@ void PowerPanel::init_subjects() {
 
     // Initialize status subject for reactive binding
     UI_MANAGED_SUBJECT_STRING(status_subject_, status_buf_, status_buf_, "power_status", subjects_);
+    UI_MANAGED_SUBJECT_INT(restart_available_, 0, "power_strata_restart_available", subjects_);
+
+    // XML event callbacks. Here, not in setup(): an XML callback is looked up when
+    // the widget is created, and setup() runs after the panel's tree is built, so
+    // a row created before its callback exists has nothing behind it.
+    lv_xml_register_event_cb(nullptr, "on_power_device_toggle", on_power_device_toggle);
+    lv_xml_register_event_cb(nullptr, "on_power_restart_clicked",
+                             [](lv_event_t*) { helix::ui::confirm_power_restart(); });
 
     subjects_initialized_ = true;
     spdlog::debug("[{}] Subjects initialized: power_status", get_name());
@@ -93,13 +101,6 @@ void PowerPanel::setup(lv_obj_t* panel, lv_obj_t* parent_screen) {
     // and the deferred rebuilds run on freed memory.
     // DECLARATIVE_OK: LV_EVENT_DELETE cleanup has no declarative equivalent.
     lv_obj_add_event_cb(panel_, on_panel_deleted, LV_EVENT_DELETE, this);
-
-    // Register XML event callback (once)
-    static bool callbacks_registered = false;
-    if (!callbacks_registered) {
-        lv_xml_register_event_cb(nullptr, "on_power_device_toggle", on_power_device_toggle);
-        callbacks_registered = true;
-    }
 
     // Use standard overlay panel setup (wires header, back button, handles responsive padding)
     ui_overlay_panel_setup_standard(panel_, parent_screen_, "overlay_header", "overlay_content");
@@ -138,6 +139,8 @@ void PowerPanel::fetch_devices() {
     std::snprintf(status_buf_, sizeof(status_buf_), "%s", lv_tr("Loading devices..."));
     lv_subject_copy_string(&status_subject_, status_buf_);
 
+    fetch_strata_power();
+
     auto token = object_lifetime_.token();
     api_->get_power_devices(
         [this, token](const std::vector<PowerDevice>& devices) {
@@ -157,6 +160,18 @@ void PowerPanel::fetch_devices() {
                 lv_subject_copy_string(&status_subject_, status_buf_);
             });
         });
+}
+
+void PowerPanel::fetch_strata_power() {
+    auto token = object_lifetime_.token();
+    helix::ui::query_strata_power([this, token](const helix::strata_power::Info& info) {
+        token.defer("PowerPanel::strata_power", [this, info]() {
+            strata_power_ = info;
+            if (subjects_initialized_) {
+                lv_subject_set_int(&restart_available_, info.can_restart ? 1 : 0);
+            }
+        });
+    });
 }
 
 void PowerPanel::clear_device_list() {
@@ -353,7 +368,33 @@ void PowerPanel::on_power_device_toggle(lv_event_t* e) {
                                   device_row.device_name);
                 } else {
                     bool is_on = lv_obj_has_state(toggle, LV_STATE_CHECKED);
-                    self.handle_device_toggle(device_row.device_name, is_on);
+                    const bool job =
+                        job_holds_machine(self.printer_state_.print_state().get_print_lifecycle());
+                    if (!is_on && helix::strata_power::off_needs_print_warning(
+                                      device_row.device_name, self.strata_power_, job)) {
+                        // The printer's own power during a print: the switch stays on
+                        // until the user says yes (Jason, 22/12/2026: allowed, with a
+                        // warning).
+                        lv_obj_add_state(toggle, LV_STATE_CHECKED);
+                        auto token = self.object_lifetime_.token();
+                        std::string name = device_row.device_name;
+                        helix::ui::confirm_printer_power_off(
+                            [token, name]() {
+                                if (token.expired()) {
+                                    return;
+                                }
+                                auto& panel = get_global_power_panel();
+                                for (auto& row : panel.device_rows_) {
+                                    if (row.device_name == name && row.toggle) {
+                                        lv_obj_remove_state(row.toggle, LV_STATE_CHECKED);
+                                    }
+                                }
+                                panel.handle_device_toggle(name, false);
+                            },
+                            [] {});
+                    } else {
+                        self.handle_device_toggle(device_row.device_name, is_on);
+                    }
                 }
             }
         }

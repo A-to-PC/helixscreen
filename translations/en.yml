@@ -170,6 +170,10 @@ translations:
   A print is in progress - restart still pending: A print is in progress - restart still pending
   A print is running on this gate. HelixScreen cleared its own copy; clear it again once the print finishes.: A print is running on this gate. HelixScreen cleared its own copy; clear it again once the print finishes.
   A print is running. Apply the result after it ends.: A print is running. Apply the result after it ends.
+  ? A print is running. Restarting turns the printer off and stops the print; power-loss recovery offers to resume it when the printer is back on.
+  : A print is running. Restarting turns the printer off and stops the print; power-loss recovery offers to resume it when the printer is back on.
+  ? A print is running. Turning the printer off stops the print; power-loss recovery offers to resume it when the printer is back on.
+  : A print is running. Turning the printer off stops the print; power-loss recovery offers to resume it when the printer is back on.
   A print started: A print started
   A print started while spools are marked as on the bed. If they are still there, stop the printer now with the E-stop.: A print started while spools are marked as on the bed. If they are still there, stop the printer now with the E-stop.
   A restart is already in progress: A restart is already in progress
@@ -968,6 +972,7 @@ translations:
   Unload stopped: Unload stopped
   "User Guide": "User Guide"
   '{} could not be checked from Home - review it and tap Print': '{} could not be checked from Home - review it and tap Print'
+  Could not change automatic deletion: Could not change automatic deletion
   'Could not change keep dry: {}': 'Could not change keep dry: {}'
   Could not change printer.cfg: Could not change printer.cfg
   'Could not change the dryer sound: {}': 'Could not change the dryer sound: {}'
@@ -1095,6 +1100,7 @@ translations:
   Delete the history record for {}?: Delete the history record for {}?
   Delete the layer indexes? Previews read each file again until it is analyzed again.: Delete the layer indexes? Previews read each file again until it is analyzed again.
   Delete the rotated logs? The logs in use are kept, and debug bundles still work.: Delete the rotated logs? The logs in use are kept, and debug bundles still work.
+  Delete unprinted files: Delete unprinted files
   Delete {}?: Delete {}?
   'Delta:': 'Delta:'
   Density: Density
@@ -2727,6 +2733,7 @@ translations:
   On/Off: On/Off
   On/Off (state-aware): On/Off (state-aware)
   'On:': 'On:'
+  Once a day, deletes files you uploaded and never printed once they are 30 days old.: Once a day, deletes files you uploaded and never printed once they are 30 days old.
   ? Once a day, deletes print copies older than a week and logs older than a month. Your files, photos and timelapse videos are kept.
   : Once a day, deletes print copies older than a week and logs older than a month. Your files, photos and timelapse videos are kept.
   One tap runs this macro. Dangerous macros still ask.: One tap runs this macro. Dangerous macros still ask.
@@ -2786,6 +2793,7 @@ translations:
   POWER: POWER
   PRINT OPTIONS: PRINT OPTIONS
   PRINTER: PRINTER
+  PRINTER POWER: PRINTER POWER
   PRINTER VISUALS: PRINTER VISUALS
   PRINTERS: PRINTERS
   PRINTING: PRINTING
@@ -2902,6 +2910,8 @@ translations:
   Post-Sensor Clear: Post-Sensor Clear
   Power: Power
   Power Devices: Power Devices
+  Power Off: Power Off
+  Power Off During Print?: Power Off During Print?
   Power devices Moonraker can switch. Turn them on and off on the Power screen.: Power devices Moonraker can switch. Turn them on and off on the Power screen.
   Power off the printer or screen: Power off the printer or screen
   Power was lost about {} hours ago.: Power was lost about {} hours ago.
@@ -3332,6 +3342,7 @@ translations:
   Restart Moonraker: Restart Moonraker
   Restart Moonraker to finish the plugin change: Restart Moonraker to finish the plugin change
   Restart Now: Restart Now
+  Restart Printer: Restart Printer
   Restart Required: Restart Required
   'Restart failed: not connected': 'Restart failed: not connected'
   'Restart failed: {}': 'Restart failed: {}'
@@ -3345,6 +3356,7 @@ translations:
   Restarting Moonraker...: Restarting Moonraker...
   Restarting printer...: Restarting printer...
   Restarting screen...: Restarting screen...
+  Restarting the printer...: Restarting the printer...
   Restarting with the new version...: Restarting with the new version...
   Restarting...: Restarting...
   Restore Defaults: Restore Defaults
@@ -4101,6 +4113,7 @@ translations:
   The plugin can't reach the camera, so this screen takes the photos.: The plugin can't reach the camera, so this screen takes the photos.
   The plugin can't save its recovery data to disk.: The plugin can't save its recovery data to disk.
   The plugin is turned off in moonraker.conf.: The plugin is turned off in moonraker.conf.
+  The power switch did not take the restart: The power switch did not take the restart
   The print ended before any layer was printed. Nothing was changed.: The print ended before any layer was printed. Nothing was changed.
   The print is canceled and you pick the best band from what has printed so far.: The print is canceled and you pick the best band from what has printed so far.
   The print is on its last layer.: The print is on its last layer.
@@ -4153,6 +4166,7 @@ translations:
   The printer reports no lane record, so only clearing the extruder can unload it.: The printer reports no lane record, so only clearing the extruder can unload it.
   The printer stops reporting to the Obico server until it is linked again with a new code.: The printer stops reporting to the Obico server until it is linked again with a new code.
   The printer swaps between several toolheads. Manage the tools on the filament system screen.: The printer swaps between several toolheads. Manage the tools on the filament system screen.
+  The printer turns off and comes back on by itself.: The printer turns off and comes back on by itself.
   The printer's firmware chooses where to switch on runout: The printer's firmware chooses where to switch on runout
   The requested position is outside the printer's bounds: The requested position is outside the printer's bounds
   The right RFID reader in this CFS unit may need service: The right RFID reader in this CFS unit may need service
@@ -4435,6 +4449,7 @@ translations:
   Turn the extruder heater off after a load or unload finishes: Turn the extruder heater off after a load or unload finishes
   Turn the nozzle heater off first: Turn the nozzle heater off first
   Turn the picture to match how the screen is mounted. Applies after restart.: Turn the picture to match how the screen is mounted. Applies after restart.
+  Turn the printer off and back on by itself: Turn the printer off and back on by itself
   Turn the printer's lights on or off: Turn the printer's lights on or off
   Type: Type
   Type to preview input field...: Type to preview input field...

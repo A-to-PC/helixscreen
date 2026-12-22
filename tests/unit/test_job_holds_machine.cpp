@@ -578,6 +578,9 @@ constexpr const char* kNoMachineControlFiles[] = {
     "ui_xml/portrait/print_tune_panel.xml",
     "ui_xml/power_device_picker.xml",
     "ui_xml/power_device_row.xml",
+    // Restart Printer power-cycles through a network switch; it warns during a
+    // print rather than being greyed out (Jason, 22/12/2026), and moves nothing.
+    "ui_xml/power_panel.xml",
     "ui_xml/print_completion_modal.xml",
     "ui_xml/print_cancel_confirm_modal.xml",
     "ui_xml/print_file_card.xml",
