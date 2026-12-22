@@ -14,6 +14,8 @@
 
 #include <algorithm>
 #include <cstdlib>
+#include <iterator>
+#include <vector>
 
 #include "../catch_amalgamated.hpp"
 
@@ -497,6 +499,167 @@ TEST_CASE_METHOD(NavbarIconTestFixture, "Navbar: landscape edit buttons clamp to
     CHECK(lv_obj_get_height(done) <= std::max(button_height, done_floor));
     CHECK(lv_obj_get_height(add) < bar_h);
     CHECK(lv_obj_get_height(done) < bar_h);
+}
+
+// ============================================================================
+// Drying station nav button
+// ============================================================================
+// The drying station tab has its own button, directly under Filament, shown
+// only while a station is connected and answering. It joins the other grow
+// buttons, so the icons keep their size and the spacing between them shrinks.
+
+namespace {
+
+/// Puts the drying station state back to "no station" on every exit path.
+class ScopedDryingStation {
+  public:
+    explicit ScopedDryingStation(PrinterState& ps) : ps_(ps) {}
+    ~ScopedDryingStation() {
+        ps_.drying_station_state().reset();
+    }
+    void set_connected(bool connected) {
+        ps_.drying_station_state().apply_status(nlohmann::json{{"connected", connected}});
+    }
+
+    ScopedDryingStation(const ScopedDryingStation&) = delete;
+    ScopedDryingStation& operator=(const ScopedDryingStation&) = delete;
+
+  private:
+    PrinterState& ps_;
+};
+
+/// Distance from one button's leading edge to the next along the bar's main axis.
+int32_t nav_step(lv_obj_t* from, lv_obj_t* to, bool portrait) {
+    return portrait ? lv_obj_get_x(to) - lv_obj_get_x(from) : lv_obj_get_y(to) - lv_obj_get_y(from);
+}
+
+} // namespace
+
+TEST_CASE_METHOD(NavbarIconTestFixture, "Navbar: drying station button follows the station",
+                 "[navbar][ui_integration][drying_station]") {
+    REQUIRE(navbar_ != nullptr);
+    ScopedDryingStation station(state());
+    set_nav_buttons_enabled(true);
+    set_active_panel(PanelId::Home);
+
+    // No station: no button.
+    REQUIRE(is_hidden("nav_btn_drying_station"));
+
+    station.set_connected(true);
+    REQUIRE(is_visible("nav_btn_drying_station"));
+    REQUIRE(is_visible("nav_icon_drying_station_inactive"));
+    REQUIRE(is_visible("nav_icon_drying_station_active"));
+    REQUIRE(is_checked("nav_icon_drying_station_inactive"));
+    REQUIRE_FALSE(is_checked("nav_icon_drying_station_active"));
+
+    // The station stops answering: the button goes again.
+    station.set_connected(false);
+    REQUIRE(is_hidden("nav_btn_drying_station"));
+
+    // Printer unreachable: the other tabs grey out, this one is not offered.
+    station.set_connected(true);
+    set_nav_buttons_enabled(false);
+    REQUIRE(is_hidden("nav_btn_drying_station"));
+    set_nav_buttons_enabled(true);
+    REQUIRE(is_visible("nav_btn_drying_station"));
+}
+
+TEST_CASE_METHOD(NavbarIconTestFixture, "Navbar: drying station icon is checked on its tab",
+                 "[navbar][ui_integration][drying_station]") {
+    REQUIRE(navbar_ != nullptr);
+    ScopedDryingStation station(state());
+    station.set_connected(true);
+    set_nav_buttons_enabled(true);
+
+    set_active_panel(PanelId::DryingStation);
+    REQUIRE(is_checked("nav_icon_drying_station_active"));
+    REQUIRE_FALSE(is_checked("nav_icon_drying_station_inactive"));
+    REQUIRE(is_checked("nav_icon_filament_inactive"));
+
+    set_active_panel(PanelId::Home);
+}
+
+TEST_CASE_METHOD(NavbarIconTestFixture,
+                 "Navbar: drying station button sits directly under Filament",
+                 "[navbar][ui_integration][drying_station]") {
+    REQUIRE(navbar_ != nullptr);
+    lv_obj_t* filament = lv_obj_find_by_name(navbar_, "nav_btn_filament");
+    lv_obj_t* station = lv_obj_find_by_name(navbar_, "nav_btn_drying_station");
+    lv_obj_t* settings = lv_obj_find_by_name(navbar_, "nav_btn_settings");
+    REQUIRE(filament != nullptr);
+    REQUIRE(station != nullptr);
+    REQUIRE(settings != nullptr);
+    REQUIRE(lv_obj_get_parent(station) == lv_obj_get_parent(filament));
+    REQUIRE(lv_obj_get_index(station) == lv_obj_get_index(filament) + 1);
+    REQUIRE(lv_obj_get_index(settings) == lv_obj_get_index(station) + 1);
+}
+
+TEST_CASE_METHOD(NavbarIconTestFixture,
+                 "Navbar: the drying station button tightens the spacing, not the icons",
+                 "[navbar][ui_integration][drying_station]") {
+    REQUIRE(navbar_ != nullptr);
+    lv_subject_t* portrait = lv_xml_get_subject(nullptr, "ui_is_portrait");
+    REQUIRE(portrait != nullptr);
+    ScopedSubjectInt restore_portrait(portrait);
+    ScopedDryingStation station(state());
+    set_nav_buttons_enabled(true);
+    set_active_panel(PanelId::Home);
+
+    lv_obj_t* home = lv_obj_find_by_name(navbar_, "nav_btn_home");
+    lv_obj_t* controls = lv_obj_find_by_name(navbar_, "nav_btn_controls");
+    lv_obj_t* filament = lv_obj_find_by_name(navbar_, "nav_btn_filament");
+    lv_obj_t* ds_button = lv_obj_find_by_name(navbar_, "nav_btn_drying_station");
+    lv_obj_t* settings = lv_obj_find_by_name(navbar_, "nav_btn_settings");
+    REQUIRE(home != nullptr);
+    REQUIRE(controls != nullptr);
+    REQUIRE(filament != nullptr);
+    REQUIRE(ds_button != nullptr);
+    REQUIRE(settings != nullptr);
+
+    const char* icon_names[] = {"nav_icon_home_active",     "nav_icon_home_inactive",
+                                "nav_icon_filament_active", "nav_icon_filament_inactive",
+                                "nav_icon_settings_active", "nav_icon_settings_inactive"};
+
+    for (int orientation = 0; orientation < 2; ++orientation) {
+        const bool is_portrait = orientation == 1;
+        CAPTURE(is_portrait);
+        lv_subject_set_int(portrait, orientation);
+
+        station.set_connected(false);
+        lv_obj_update_layout(navbar_);
+        const int32_t step_without = nav_step(home, controls, is_portrait);
+        std::vector<int32_t> sizes_without;
+        for (const char* name : icon_names) {
+            lv_obj_t* icon = lv_obj_find_by_name(navbar_, name);
+            REQUIRE(icon != nullptr);
+            sizes_without.push_back(lv_obj_get_height(icon));
+        }
+
+        station.set_connected(true);
+        lv_obj_update_layout(navbar_);
+        const int32_t step_with = nav_step(home, controls, is_portrait);
+        INFO("button step without station " << step_without << ", with station " << step_with);
+
+        // Spacing shrinks: one more grow button shares the same bar.
+        CHECK(step_with < step_without);
+        // The new button lands in the run between Filament and Settings. Flex
+        // shares out leftover pixels one at a time, so steps differ by up to 1.
+        CHECK(std::abs(nav_step(filament, ds_button, is_portrait) - step_with) <= 1);
+        CHECK(std::abs(nav_step(ds_button, settings, is_portrait) - step_with) <= 1);
+
+        // Icons keep their size, and the new pair matches its neighbours.
+        for (size_t i = 0; i < std::size(icon_names); ++i) {
+            CAPTURE(icon_names[i]);
+            CHECK(lv_obj_get_height(lv_obj_find_by_name(navbar_, icon_names[i])) ==
+                  sizes_without[i]);
+        }
+        lv_obj_t* ds_active = lv_obj_find_by_name(navbar_, "nav_icon_drying_station_active");
+        lv_obj_t* ds_inactive = lv_obj_find_by_name(navbar_, "nav_icon_drying_station_inactive");
+        REQUIRE(ds_active != nullptr);
+        REQUIRE(ds_inactive != nullptr);
+        CHECK(lv_obj_get_height(ds_active) == sizes_without[2]);
+        CHECK(lv_obj_get_height(ds_inactive) == sizes_without[3]);
+    }
 }
 
 /**

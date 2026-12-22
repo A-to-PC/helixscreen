@@ -114,14 +114,13 @@ void ObicoSettingsOverlay::send(const std::string& cmd, const char* tag) {
     spdlog::info("[ObicoSettings] Sending {} command", tag);
     // The console lines carry the outcome; on_error covers a send the printer
     // refused outright (klippy down, shutdown state).
-    api->execute_gcode(
-        cmd, object_lifetime_.bg_cb("ObicoSettings::cmd_ok", [] {}),
-        object_lifetime_.bg_cb("ObicoSettings::cmd_err",
-                               [this](const MoonrakerError& err) {
-                                   lv_subject_set_int(&busy_subject_, 0);
-                                   set_message(err.message);
-                               }),
-        IMoonrakerAPI::kMacroTimeoutMs);
+    api->execute_gcode(cmd, object_lifetime_.bg_cb("ObicoSettings::cmd_ok", [] {}),
+                       object_lifetime_.bg_cb("ObicoSettings::cmd_err",
+                                              [this](const MoonrakerError& err) {
+                                                  lv_subject_set_int(&busy_subject_, 0);
+                                                  set_message(err.message);
+                                              }),
+                       IMoonrakerAPI::kMacroTimeoutMs);
 }
 
 void ObicoSettingsOverlay::on_console_line(const std::string& raw) {

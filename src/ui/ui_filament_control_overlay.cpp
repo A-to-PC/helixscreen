@@ -2,7 +2,7 @@
 
 #include "ui_filament_control_overlay.h"
 
-#include "ui_nav_manager.h"
+#include "ui_nav.h"
 
 namespace helix::ui {
 
@@ -24,8 +24,7 @@ void FilamentControlOverlay::open(lv_obj_t* parent_screen, const std::string& ti
 }
 
 bool FilamentControlOverlay::is_open() const {
-    return overlay_root_ && !NavigationManager::is_destroyed() &&
-           NavigationManager::instance().is_panel_in_stack(overlay_root_);
+    return overlay_root_ && helix::nav::is_in_stack(overlay_root_);
 }
 
 } // namespace helix::ui

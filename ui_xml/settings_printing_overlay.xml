@@ -60,8 +60,7 @@
           <bind_flag_if_eq subject="initial_purge_available" flag="hidden" ref_value="0"/>
         </setting_toggle_row>
         <setting_text_row name="row_initial_purge_length"
-                          label="Prime length (mm)"
-                          description="How much filament each nozzle primes before a print"
+                          label="Prime length (mm)" description="How much filament each nozzle primes before a print"
                           placeholder="mm" callback="on_initial_purge_length_changed">
           <bind_flag_if_eq subject="initial_purge_available" flag="hidden" ref_value="0"/>
         </setting_text_row>

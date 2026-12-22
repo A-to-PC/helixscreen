@@ -1504,6 +1504,17 @@ class MoonrakerClientMock : public helix::MoonrakerClient {
      */
     nlohmann::json purifier_status() const;
 
+    /**
+     * @brief Strata `ff_vds` status: an attached two-chamber filament drying
+     *        station (include/drying_station.h).
+     *
+     * Empty object unless HELIX_MOCK_DRYING_STATION is set: 1 (both chambers
+     * idle), drying (chamber A drying PLA), fault (chamber B reports a heater
+     * fault) or update (a station firmware update is waiting). The VDS_*
+     * commands change it and publish the change.
+     */
+    nlohmann::json drying_station_status() const;
+
   private:
     // Test visibility into the chamber-key cache and the synchronous initial
     // state dispatch (see tests/test_helpers/moonraker_client_mock_test_access.h).
@@ -2570,6 +2581,12 @@ class MoonrakerClientMock : public helix::MoonrakerClient {
     /// zmod_color.active_tool_id: 0..3 mounted, -1 nothing on the carriage.
     std::atomic<int> zmod_active_tool_{-1};
     mutable std::mutex zmod_mutex_;
+    /// ff_vds state, seeded on first use from HELIX_MOCK_DRYING_STATION.
+    mutable std::mutex drying_station_mutex_;
+    mutable nlohmann::json drying_station_;
+    mutable bool drying_station_seeded_ = false;
+    /// drying_station_status() with drying_station_mutex_ held.
+    nlohmann::json drying_station_status_locked() const;
     /// (Material, HEX) per head; slot N (1-based, as CHANGE_ZCOLOR names it)
     /// lives at index N-1.
     std::array<std::pair<std::string, std::string>, 4> zmod_slots_{
@@ -2809,6 +2826,8 @@ class MoonrakerClientMock : public helix::MoonrakerClient {
     /// an action prompt a script raises reaches the screen.
     GcodeResult gcode_respond(const std::string& gcode);
     GcodeResult gcode_zmod(const std::string& gcode);
+    /// VDS_DRY / _PAUSE / _RESUME / _STOP / _KEEP_DRY / _FIRMWARE_UPDATE.
+    GcodeResult gcode_drying_station(const std::string& gcode);
     GcodeResult gcode_cfs(const std::string& gcode);
     GcodeResult gcode_openams(const std::string& script);
     GcodeResult gcode_openams_line(const std::string& gcode);

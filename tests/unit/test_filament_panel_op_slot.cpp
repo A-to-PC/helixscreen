@@ -43,6 +43,8 @@
 #include "safety_settings_manager.h"
 #include "tool_state.h"
 
+#include <fstream>
+#include <iterator>
 #include <lvgl.h>
 #include <map>
 #include <memory>
@@ -749,21 +751,18 @@ TEST_CASE_METHOD(LVGLUITestFixture,
     TA::select_tool(*h.panel, TA::selected_tool(*h.panel));
     process_lvgl(10);
 
-    // Baseline, no print: slot 3 is loaded, so Load is greyed and Unload is live.
-    REQUIRE(read("filament_load_disabled") == 1);
+    // Baseline, no print: slot 3 is loaded, so Unload is live.
     REQUIRE(read("filament_unload_disabled") == 0);
 
     // A print starts while the panel is open. Setting the state subject must
     // drive the observer and re-gate BOTH buttons with no other interaction.
     set_job_state(helix::PrintJobState::PRINTING);
-    CHECK(read("filament_load_disabled") == 1);
     CHECK(read("filament_unload_disabled") == 1); // the regression: was 0
 
     // The runout pause. AFC does not self-home, so refuse_if_printing() now
     // ALLOWS the unload here — pause-then-swap is the recovery Klipper asks for,
     // and the panel must hand the button back or the fix is invisible.
     set_job_state(helix::PrintJobState::PAUSED);
-    CHECK(read("filament_load_disabled") == 1);   // slot 3 already loaded
     CHECK(read("filament_unload_disabled") == 0); // the paused-swap fix
 
     // Same pause on a backend whose filament macro homes itself (AD5X IFS):
@@ -771,7 +770,6 @@ TEST_CASE_METHOD(LVGLUITestFixture,
     h.mock->self_homes_ = true;
     set_job_state(helix::PrintJobState::PRINTING); // force an observed edge
     set_job_state(helix::PrintJobState::PAUSED);
-    CHECK(read("filament_load_disabled") == 1);
     CHECK(read("filament_unload_disabled") == 1);
     h.mock->self_homes_ = false;
 
@@ -781,18 +779,16 @@ TEST_CASE_METHOD(LVGLUITestFixture,
     // still reads standby.
     set_job_state(helix::PrintJobState::STANDBY);
     set_preprint_phase(helix::PrintStartPhase::BED_MESH);
-    CHECK(read("filament_load_disabled") == 1);
     CHECK(read("filament_unload_disabled") == 1);
     set_preprint_phase(helix::PrintStartPhase::IDLE);
 
     // Cancelling/finishing the print hands the buttons back.
     set_job_state(helix::PrintJobState::STANDBY);
-    CHECK(read("filament_load_disabled") == 1); // still loaded
     CHECK(read("filament_unload_disabled") == 0);
 }
 
-// Filament parked in the toolhead short of the nozzle is not loaded, so Load
-// stays lit, and a heated unload still acts on it, so Unload and Purge light too.
+// Filament parked in the toolhead short of the nozzle: a heated unload still
+// acts on it, so Unload and Purge light.
 TEST_CASE_METHOD(LVGLUITestFixture,
                  "Filament panel offers Load and Unload for filament parked in the toolhead",
                  "[filament][op_slot][panel][op_gating]") {
@@ -806,61 +802,33 @@ TEST_CASE_METHOD(LVGLUITestFixture,
     h.select_tool(2);
     TA::select_tool(*h.panel, TA::selected_tool(*h.panel));
     process_lvgl(10);
-    REQUIRE(read("filament_load_disabled") == 0);
     REQUIRE(read("filament_unload_disabled") == 1);
 
     h.mock->parked_slot_ = 2;
     TA::select_tool(*h.panel, TA::selected_tool(*h.panel));
     process_lvgl(10);
-    CHECK(read("filament_load_disabled") == 0);
     CHECK(read("filament_unload_disabled") == 0);
 }
 
-// The panel's Load gate grew a slot_has_filament term (the AMS context menu had
-// carried it since it was written). An empty lane cannot be loaded from, and
-// dispatching one leaves the button spinning against a backend refusal.
+// Strata keeps Load usable whatever the panel thinks is loaded (Jason,
+// 20/12/2026): a Creator 5 head has no unload, so the filament is cut and fed
+// by hand and AFC can still count the lane as loaded. The Load button carries
+// no disabled binding at all; a press that cannot run says why instead.
 //
-// SlotStatus::UNKNOWN is deliberately NOT read as empty: it means the backend
-// publishes no per-lane presence, and greying Load there would break loading
-// entirely on such a printer.
-//
-// Mutation check: drop the slot_has_filament assignment in
-// update_filament_op_buttons() and the empty-lane section fails; make
-// slot_presence() map UNKNOWN to false and the unknown section fails.
-TEST_CASE_METHOD(LVGLUITestFixture,
-                 "Filament panel greys Load on an empty lane, not an unknown one",
-                 "[filament][op_slot][panel][op_gating]") {
-    auto read = [](const char* name) {
-        lv_subject_t* s = lv_xml_get_subject(nullptr, name);
-        REQUIRE(s != nullptr);
-        return lv_subject_get_int(s);
-    };
-
-    OpSlotHarness h(*this, boxturtle_sys(), /*loaded_slot=*/3, identity_topo());
-
-    SECTION("a lane the backend reports EMPTY cannot be loaded from") {
-        h.mock->slot_status_ = SlotStatus::EMPTY;
-        h.select_tool(0); // an unloaded lane
-        TA::select_tool(*h.panel, TA::selected_tool(*h.panel));
-        process_lvgl(10);
-        CHECK(read("filament_load_disabled") == 1);
-    }
-
-    SECTION("a lane with filament stays loadable") {
-        h.mock->slot_status_ = SlotStatus::AVAILABLE;
-        h.select_tool(0);
-        TA::select_tool(*h.panel, TA::selected_tool(*h.panel));
-        process_lvgl(10);
-        CHECK(read("filament_load_disabled") == 0);
-    }
-
-    SECTION("UNKNOWN presence does not grey Load") {
-        h.mock->slot_status_ = SlotStatus::UNKNOWN;
-        h.select_tool(0);
-        TA::select_tool(*h.panel, TA::selected_tool(*h.panel));
-        process_lvgl(10);
-        CHECK(read("filament_load_disabled") == 0);
-    }
+// Mutation check: put a bind_state_if ... state="disabled" back on btn_load
+// and this fails.
+TEST_CASE("Strata: the filament Load button is never greyed",
+          "[filament][op_slot][op_gating][strata]") {
+    std::ifstream in("ui_xml/filament_tool_overlay.xml");
+    REQUIRE(in.good());
+    const std::string xml((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    const auto open = xml.find("<ui_button name=\"btn_load\"");
+    REQUIRE(open != std::string::npos);
+    const auto close = xml.find("</ui_button>", open);
+    REQUIRE(close != std::string::npos);
+    const std::string load_button = xml.substr(open, close - open);
+    CHECK(load_button.find("disabled") == std::string::npos);
+    CHECK(load_button.find("on_filament_load") != std::string::npos);
 }
 
 // The panel's Load/Unload had no system_busy term, so an AMS op started
@@ -889,7 +857,6 @@ TEST_CASE_METHOD(LVGLUITestFixture, "Filament panel greys Load/Unload while the 
     lv_subject_set_int(helix::AmsState::instance().get_ams_action_subject(),
                        static_cast<int>(AmsAction::UNLOADING));
     process_lvgl(10);
-    CHECK(read("filament_load_disabled") == 1);
     CHECK(read("filament_unload_disabled") == 1);
 
     // ...and hands them back when it finishes.

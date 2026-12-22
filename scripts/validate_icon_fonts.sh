@@ -190,7 +190,10 @@ echo "Validating kIconMap sort order..."
 
 # Extract icon names in order (as they appear in the file)
 ICON_NAMES_ACTUAL=$(grep -E '\{"[^"]+",\s*"\\x' "$CODEPOINTS_FILE" | sed -E 's/.*\{"([^"]+)".*/\1/')
-ICON_NAMES_SORTED=$(echo "$ICON_NAMES_ACTUAL" | env LANG=en_EN.UTF-8 sort)
+# strcmp() order: lookup_codepoint() binary-searches with strcmp, so the
+# check must sort bytewise. A locale collation (and an unknown locale can fall
+# back to one) orders "_" differently and fails a correctly sorted table.
+ICON_NAMES_SORTED=$(echo "$ICON_NAMES_ACTUAL" | LC_ALL=C sort)
 
 # Compare actual order with sorted order
 if [[ "$ICON_NAMES_ACTUAL" != "$ICON_NAMES_SORTED" ]]; then

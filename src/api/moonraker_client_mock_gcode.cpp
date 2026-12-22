@@ -77,6 +77,119 @@ MoonrakerClientMock::GcodeResult MoonrakerClientMock::gcode_ifs_module(const std
     return std::nullopt;
 }
 
+// Strata's ff_vds drying station commands (HELIX_MOCK_DRYING_STATION). They
+// refuse the way the real module does: no station, a bad chamber, a firmware
+// update while a chamber runs or when the station is current.
+MoonrakerClientMock::GcodeResult
+MoonrakerClientMock::gcode_drying_station(const std::string& gcode) {
+    const size_t token_end = gcode.find_first_of(" \t");
+    const std::string cmd = gcode.substr(0, token_end);
+    auto reject = [&](std::string message) -> GcodeResult {
+        std::lock_guard<std::mutex> lock(gcode_error_mutex_);
+        last_gcode_error_ = std::move(message);
+        return 1;
+    };
+    json changed = json::object();
+    {
+        std::lock_guard<std::mutex> lock(drying_station_mutex_);
+        json& vds = drying_station_;
+        if (drying_station_status_locked().empty() || !vds.value("connected", false)) {
+            return reject("VDS is not connected");
+        }
+        std::vector<std::string> keys;
+        if (cmd != "VDS_FIRMWARE_UPDATE" && cmd != "VDS_SOUND") {
+            const std::string chamber =
+                helix::gcode::gcode_param_value(gcode, "CHAMBER").value_or("");
+            if (chamber == "A" || chamber == "AB") {
+                keys.push_back("chamber_a");
+            }
+            if (chamber == "B" || chamber == "AB") {
+                keys.push_back("chamber_b");
+            }
+            if (keys.empty()) {
+                return reject("CHAMBER must be A, B or AB");
+            }
+        }
+        if (cmd == "VDS_DRY") {
+            const std::string material =
+                helix::gcode::gcode_param_value(gcode, "MATERIAL").value_or("");
+            const int temp =
+                std::atoi(helix::gcode::gcode_param_value(gcode, "TEMP").value_or("0").c_str());
+            const int minutes =
+                std::atoi(helix::gcode::gcode_param_value(gcode, "MINUTES").value_or("0").c_str());
+            if (minutes < 60 || minutes > 2880) {
+                return reject("MINUTES must be between 60 and 2880");
+            }
+            for (const auto& k : keys) {
+                if (vds[k]["state"] != "idle") {
+                    return reject("Chamber is already running");
+                }
+            }
+            for (const auto& k : keys) {
+                auto& c = vds[k];
+                c["state"] = "drying";
+                c["run_type"] = "drying";
+                c["remaining"] = minutes;
+                c["material"] = material;
+                c["target"] = temp;
+            }
+        } else if (cmd == "VDS_PAUSE" || cmd == "VDS_RESUME") {
+            const bool pause = cmd == "VDS_PAUSE";
+            for (const auto& k : keys) {
+                auto& c = vds[k];
+                if (c["state"] == (pause ? "drying" : "paused")) {
+                    c["state"] = pause ? "paused" : "drying";
+                }
+            }
+        } else if (cmd == "VDS_STOP") {
+            for (const auto& k : keys) {
+                auto& c = vds[k];
+                c["state"] = "idle";
+                c["run_type"] = c.value("keep_dry", false) ? "keep_dry" : "none";
+                c["remaining"] = 0;
+                c["material"] = "";
+                c["target"] = 0;
+            }
+        } else if (cmd == "VDS_KEEP_DRY") {
+            const bool enable =
+                helix::gcode::gcode_param_value(gcode, "ENABLE").value_or("0") == "1";
+            for (const auto& k : keys) {
+                vds[k]["keep_dry"] = enable;
+            }
+        } else if (cmd == "VDS_SOUND") {
+            const std::string enable =
+                helix::gcode::gcode_param_value(gcode, "ENABLE").value_or("");
+            if (enable != "0" && enable != "1") {
+                return reject("ENABLE must be 0 or 1");
+            }
+            vds["sound"] = enable == "1";
+            keys = {"sound"};
+        } else if (cmd == "VDS_FIRMWARE_UPDATE") {
+            if (!vds.value("update_available", false)) {
+                return reject("VDS firmware is already current");
+            }
+            for (const char* k : {"chamber_a", "chamber_b"}) {
+                if (vds[k]["state"] != "idle") {
+                    return reject("Stop both chambers before updating the VDS firmware");
+                }
+            }
+            // The real update takes ~30 s; the mock lands it at once.
+            vds["version"] = vds["firmware_version"];
+            vds["version_full"] = "VDS " + vds.value("firmware_version", std::string());
+            vds["update_available"] = false;
+            keys = {"version", "version_full", "update_available"};
+        } else {
+            return std::nullopt;
+        }
+        for (const auto& k : keys) {
+            changed[k] = vds[k];
+        }
+    }
+    spdlog::info("[MoonrakerClientMock] {}", gcode);
+    dispatch_status_update({{"ff_vds", changed}});
+    return std::nullopt;
+}
+
 // MedusaHC commands. They match the COMMAND TOKEN exactly, not find() anywhere
 // in the line, so the bare OPEN/CLOSE feeder macros cannot be confused with a
 // substring of anything else. Only armed in the MedusaHC mock modes.
@@ -1448,6 +1561,9 @@ int MoonrakerClientMock::gcode_script(const std::string& raw_gcode) {
         return *r;
     }
     if (printer_type_ == PrinterType::FLASHFORGE_CREATOR5_ZMOD && (r = gcode_zmod(g))) {
+        return *r;
+    }
+    if (g.rfind("VDS_", 0) == 0 && (r = gcode_drying_station(g))) {
         return *r;
     }
     if (is_mock_cfs() && (r = gcode_cfs(g))) {

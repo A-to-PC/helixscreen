@@ -13,7 +13,7 @@ using helix::parse_decimal;
 
 namespace {
 
-float parse(const std::string& s) {
+float parse_whole(const std::string& s) {
     float value = -1.0f;
     const auto [ptr, ec] = parse_decimal(s.data(), s.data() + s.size(), value);
     REQUIRE(ec == std::errc{});
@@ -24,12 +24,12 @@ float parse(const std::string& s) {
 } // namespace
 
 TEST_CASE("parse_decimal - basic grammar", "[decimal_parse]") {
-    CHECK(parse("0") == Approx(0.0f));
-    CHECK(parse("42") == Approx(42.0f));
-    CHECK(parse("42.5") == Approx(42.5f));
-    CHECK(parse("-42.5") == Approx(-42.5f));
-    CHECK(parse("0.001") == Approx(0.001f));
-    CHECK(parse("45.") == Approx(45.0f));
+    CHECK(parse_whole("0") == Approx(0.0f));
+    CHECK(parse_whole("42") == Approx(42.0f));
+    CHECK(parse_whole("42.5") == Approx(42.5f));
+    CHECK(parse_whole("-42.5") == Approx(-42.5f));
+    CHECK(parse_whole("0.001") == Approx(0.001f));
+    CHECK(parse_whole("45.") == Approx(45.0f));
 }
 
 TEST_CASE("parse_decimal - no recognizable number", "[decimal_parse]") {
@@ -114,7 +114,7 @@ TEST_CASE("parse_decimal - decimal point is always '.' regardless of the process
         WARN("de_DE.UTF-8 locale not installed; checking the unchanged process locale only");
     }
     // A comma-decimal locale would read "42,5" as 42.5 and stop "42.5" at the dot.
-    CHECK(parse("42.5") == Approx(42.5f));
+    CHECK(parse_whole("42.5") == Approx(42.5f));
     std::string comma = "42,5";
     float value = 0.0f;
     const auto [ptr, ec] = parse_decimal(comma.data(), comma.data() + comma.size(), value);

@@ -20,6 +20,8 @@
 
 using helix::wizard::StepId;
 
+using helix::WizardToolOffsetStep;
+
 namespace {
 
 class WizardToolOffsetFixture : public LVGLTestFixture {

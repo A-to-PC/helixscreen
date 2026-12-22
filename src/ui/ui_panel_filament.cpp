@@ -24,7 +24,6 @@
 #include "app_constants.h"
 #include "app_globals.h"
 #include "config.h"
-#include "strata_load_length.h"
 #include "core/observer_factory.h"
 #include "core/static_panel_registry.h"
 #include "core/text_io.h"
@@ -49,6 +48,7 @@
 #include "safety_settings_manager.h"
 #include "settings_manager.h"
 #include "standard_macros.h"
+#include "strata_load_length.h"
 #include "temperature_controller.h"
 #include "temperature_service.h"
 #include "theme_manager.h"
@@ -142,7 +142,8 @@ FilamentPanel::FilamentPanel(PrinterState& printer_state, IMoonrakerAPI* api)
              helix::ui::get_materials_overlay().show(lv_display_get_screen_active(nullptr));
          }},
         {"on_filament_load", [](lv_event_t*) { get_global_filament_panel().handle_load_button(); }},
-        // Load length typed on the Filament page, kept in the screen's settings; Load sends it as LENGTH=.
+        // Load length typed on the Filament page, kept in the screen's settings; Load sends it as
+        // LENGTH=.
         {"on_filament_load_length_changed",
          [](lv_event_t* e) {
              auto* input = static_cast<lv_obj_t*>(lv_event_get_target(e));
@@ -410,7 +411,6 @@ void FilamentPanel::init_subjects() {
         // LIVE load-state gating subjects (Task 5). Default: Load enabled, Unload
         // disabled (cold start = nothing loaded). Recomputed by
         // update_filament_op_buttons() from the selected tool's live load state.
-        UI_MANAGED_SUBJECT_INT(load_disabled_subject_, 0, "filament_load_disabled", subjects_);
         UI_MANAGED_SUBJECT_INT(unload_disabled_subject_, 1, "filament_unload_disabled", subjects_);
 
         // Extrude length button active states (boolean: 0=inactive, 1=active)
@@ -1013,7 +1013,8 @@ void FilamentPanel::open_tool_dialog(int tool) {
     if (lv_obj_t* root = tool_dialog_.get_root()) {
         if (lv_obj_t* load_length_input = lv_obj_find_by_name(root, "load_length_input")) {
             // DECLARATIVE_OK: a text field holds its own text; it starts at the saved length.
-            lv_textarea_set_text(load_length_input, std::to_string(helix::strata::load_length()).c_str());
+            lv_textarea_set_text(load_length_input,
+                                 std::to_string(helix::strata::load_length()).c_str());
         }
     }
     update_all_temps();
@@ -2166,7 +2167,7 @@ void FilamentPanel::update_filament_op_buttons() {
     // The observer handlers that queue this run from panel construction on,
     // but the gating subjects only exist once init_subjects() has — writing
     // them before that walks indeterminate memory (the 0xbe-filled
-    // load_disabled_subject_ in the #1393 shard crashes; the chamber display
+    // unload_disabled_subject_ in the #1393 shard crashes; the chamber display
     // 20 lines up already carries this guard). No-op until the panel is live.
     if (!are_subjects_initialized()) {
         return;
@@ -2186,7 +2187,6 @@ void FilamentPanel::update_filament_op_buttons() {
     // there and nothing would refuse it.
     AmsBackend* backend = AmsState::instance().get_backend();
     if (!backend) {
-        lv_subject_set_int(&load_disabled_subject_, 0);
         lv_subject_set_int(&unload_disabled_subject_, 0);
         return;
     }
@@ -2247,7 +2247,6 @@ void FilamentPanel::update_filament_op_buttons() {
     state.unload_is_cold_lane_op = false;
 
     const auto gating = helix::ui::compute_op_button_gating(state);
-    lv_subject_set_int(&load_disabled_subject_, gating.load_disabled ? 1 : 0);
     lv_subject_set_int(&unload_disabled_subject_, gating.unload_disabled ? 1 : 0);
     spdlog::debug("[FilamentPanel] Op buttons: slot={} loaded={} has_filament={} busy={} "
                   "print_blocks={} (lifecycle={}, self_homes={}) "

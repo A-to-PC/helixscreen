@@ -13,6 +13,7 @@
 #include "config.h"
 #include "core/text_io.h"
 #include "core/update_queue.h"
+#include "drying_station.h"
 #include "enclosure_top.h"
 #include "firmware_fault_codes.h"
 #include "helix_version.h"
@@ -1416,6 +1417,14 @@ json MoonrakerDiscoverySequence::build_subscription_objects(const PrinterDiscove
     // See include/enclosure_top.h.
     const json enclosure_top_objects = helix::enclosure_top::required_status_objects(hw);
     for (auto it = enclosure_top_objects.begin(); it != enclosure_top_objects.end(); ++it) {
+        subscription_objects[it.key()] = it.value();
+    }
+
+    // An attached filament drying station reports through its own status
+    // object; it can be plugged in or out while connected, so the object is
+    // subscribed whenever the firmware publishes one. See include/drying_station.h.
+    const json drying_station_objects = helix::drying_station::required_status_objects(hw);
+    for (auto it = drying_station_objects.begin(); it != drying_station_objects.end(); ++it) {
         subscription_objects[it.key()] = it.value();
     }
 

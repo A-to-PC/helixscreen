@@ -42,7 +42,7 @@ class MaterialsOverlay : public OverlayBase {
     static void on_device_clicked(lv_event_t* e);
 
     SubjectManager subjects_;
-    lv_subject_t row_count_subject_;
+    lv_subject_t row_count_subject_{};
     std::array<lv_subject_t, MAX_ROWS> position_subjects_{};
     std::array<lv_subject_t, MAX_ROWS> identity_subjects_{};
     std::array<lv_subject_t, MAX_ROWS> detail_subjects_{};

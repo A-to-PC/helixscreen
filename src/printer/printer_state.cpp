@@ -20,6 +20,7 @@
 #include "core/static_subject_registry.h"
 #include "core/update_queue.h"
 #include "device_display_name.h"
+#include "drying_station.h"
 #include "enclosure_top.h"
 #include "hardware_validator.h"
 #include "i_moonraker_client.h" // for helix::kCachedSnapshotMarker
@@ -179,6 +180,7 @@ void PrinterState::deinit_subjects() {
     network_state_.deinit_subjects();
     versions_state_.deinit_subjects();
     excluded_objects_state_.deinit_subjects();
+    drying_station_state_.deinit_subjects();
     profile_state_.deinit_subjects();
 
     // Deinit PrinterState's own subjects (multi-printer)
@@ -231,6 +233,9 @@ void PrinterState::init_subjects(bool register_xml) {
 
     // Excluded objects state component (excluded_objects_version, excluded_objects set)
     excluded_objects_state_.init_subjects(register_xml);
+
+    // Attached filament drying station (navigation bar icon, drying station panel)
+    drying_station_state_.init_subjects(register_xml);
 
     // Plugin status subjects - delegated to plugin_status_state_ component
     plugin_status_state_.init_subjects(register_xml);
@@ -285,6 +290,7 @@ void PrinterState::init_subjects(bool register_xml) {
         // overrides with the OLD printer's still-cached discovery_.
         capability_overrides_.load_from_config();
         excluded_objects_state_.clear_objects();
+        drying_station_state_.reset();
     });
 
     spdlog::trace("[PrinterState] Subjects initialized and registered successfully");
@@ -314,6 +320,14 @@ void PrinterState::apply_klippy_status(const json& webhooks, double eventtime,
                                        std::optional<uint64_t> frame_epoch) {
     if (network_state_.apply_webhooks(webhooks, eventtime, from_cached_snapshot, frame_epoch)) {
         calibration_state_.reset_klippy_volatile();
+        forget_drying_station_unless_ready();
+    }
+}
+
+void PrinterState::forget_drying_station_unless_ready() {
+    if (lv_subject_get_int(network_state_.get_klippy_state_subject()) !=
+        static_cast<int>(KlippyState::READY)) {
+        drying_station_state_.reset();
     }
 }
 
@@ -360,27 +374,21 @@ void PrinterState::update_from_status(const json& state, double eventtime,
         auto macro = state.find("gcode_macro _FF_FILAMENT");
         if (macro != state.end() && macro->is_object()) {
             lv_subject_set_int(&initial_purge_available_, 1);
-            if (auto it = macro->find("initial_purge");
-                it != macro->end() && it->is_number()) {
+            if (auto it = macro->find("initial_purge"); it != macro->end() && it->is_number()) {
                 lv_subject_set_int(&initial_purge_on_, it->get<double>() != 0.0 ? 1 : 0);
             }
-            if (auto it = macro->find("purge_length");
-                it != macro->end() && it->is_number()) {
+            if (auto it = macro->find("purge_length"); it != macro->end() && it->is_number()) {
                 lv_subject_set_int(&initial_purge_length_,
                                    static_cast<int>(std::lround(it->get<double>())));
             }
         }
-        if (auto sv = state.find("save_variables");
-            sv != state.end() && sv->is_object()) {
-            if (auto vars = sv->find("variables");
-                vars != sv->end() && vars->is_object()) {
-                if (auto it = vars->find("initial_purge");
-                    it != vars->end() && it->is_number()) {
+        if (auto sv = state.find("save_variables"); sv != state.end() && sv->is_object()) {
+            if (auto vars = sv->find("variables"); vars != sv->end() && vars->is_object()) {
+                if (auto it = vars->find("initial_purge"); it != vars->end() && it->is_number()) {
                     lv_subject_set_int(&initial_purge_available_, 1);
                     lv_subject_set_int(&initial_purge_on_, it->get<double>() != 0.0 ? 1 : 0);
                 }
-                if (auto it = vars->find("purge_length");
-                    it != vars->end() && it->is_number()) {
+                if (auto it = vars->find("purge_length"); it != vars->end() && it->is_number()) {
                     lv_subject_set_int(&initial_purge_length_,
                                        static_cast<int>(std::lround(it->get<double>())));
                 }
@@ -430,6 +438,12 @@ void PrinterState::update_from_status(const json& state, double eventtime,
     // Klippy state from webhooks (shutdown/error detection), gated on freshness.
     if (auto it = state.find("webhooks"); it != state.end()) {
         apply_klippy_status(*it, eventtime, from_cached_snapshot, frame_epoch);
+    }
+
+    // The attached drying station. Applied after the webhooks state so a frame
+    // that also carries Klipper leaving ready cannot wipe what it just read.
+    if (const auto* station = helix::drying_station::find_status(discovery_, state)) {
+        drying_station_state_.apply_status(*station);
     }
 
     // Track Klipper pause_resume.is_paused (PAUSE/RESUME gcode state)
@@ -553,6 +567,7 @@ void PrinterState::set_klippy_state_internal(KlippyState state) {
     // the app queue discretionary G-code fire-and-forget against an idle printer,
     // wedging the LED in-flight counter for the whole session (#1129).
     calibration_state_.reset_klippy_volatile();
+    forget_drying_station_unless_ready();
 }
 
 void PrinterState::update_nav_buttons_enabled() {

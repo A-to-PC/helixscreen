@@ -146,8 +146,8 @@ void SettingsPanel::init_subjects() {
                            "updates_fw_autocheck_available", subjects_);
     // 1 until the firmware says otherwise: the overlay queries the real state
     // when it opens, and shipped firmwares default the auto-check on.
-    UI_MANAGED_SUBJECT_INT(updates_fw_autocheck_enabled_subject_, 1,
-                           "updates_fw_autocheck_enabled", subjects_);
+    UI_MANAGED_SUBJECT_INT(updates_fw_autocheck_enabled_subject_, 1, "updates_fw_autocheck_enabled",
+                           subjects_);
     UI_MANAGED_SUBJECT_STRING(updates_fw_check_status_subject_, updates_fw_check_status_buf_, "",
                               "updates_fw_check_status", subjects_);
     UI_MANAGED_SUBJECT_STRING(updates_fw_install_status_subject_, updates_fw_install_status_buf_,
@@ -166,12 +166,12 @@ void SettingsPanel::init_subjects() {
                            "settings_firmware_info_available", subjects_);
 
     // Obico is offered only when the firmware declares all three link commands.
-    UI_MANAGED_SUBJECT_INT(obico_available_subject_,
-                           (!obico_link_cmd().empty() && !obico_unlink_cmd().empty() &&
-                            !obico_status_cmd().empty())
-                               ? 1
-                               : 0,
-                           "settings_obico_available", subjects_);
+    UI_MANAGED_SUBJECT_INT(
+        obico_available_subject_,
+        (!obico_link_cmd().empty() && !obico_unlink_cmd().empty() && !obico_status_cmd().empty())
+            ? 1
+            : 0,
+        "settings_obico_available", subjects_);
 
     // Live status line under each stateful root row; refresh_status_lines()
     // fills these in, first from setup() and then on every return to the root.
@@ -220,9 +220,8 @@ void SettingsPanel::set_firmware_update_status(bool install, const char* text) {
     if (!subjects_initialized_ || text == nullptr) {
         return;
     }
-    lv_subject_copy_string(install ? &updates_fw_install_status_subject_
-                                   : &updates_fw_check_status_subject_,
-                           text);
+    lv_subject_copy_string(
+        install ? &updates_fw_install_status_subject_ : &updates_fw_check_status_subject_, text);
 }
 
 void SettingsPanel::set_firmware_install_progress(int percent) {

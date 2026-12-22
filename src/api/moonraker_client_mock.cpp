@@ -1202,6 +1202,11 @@ void MoonrakerClientMock::populate_capabilities() {
         }
     }
 
+    // HELIX_MOCK_DRYING_STATION: an attached Strata drying station on any persona.
+    if (!drying_station_status().empty()) {
+        mock_objects.push_back("ff_vds");
+    }
+
     // Add printer-specific objects
     switch (printer_type_) {
     case PrinterType::VORON_24:
@@ -2600,6 +2605,69 @@ nlohmann::json MoonrakerClientMock::purifier_status() const {
                           {"inner_fan_rpm", 0.0},
                           {"exhaust_fan", fan},
                           {"inner_fan", fan}};
+}
+
+nlohmann::json MoonrakerClientMock::drying_station_status() const {
+    std::lock_guard<std::mutex> lock(drying_station_mutex_);
+    return drying_station_status_locked();
+}
+
+nlohmann::json MoonrakerClientMock::drying_station_status_locked() const {
+    if (!drying_station_seeded_) {
+        drying_station_seeded_ = true;
+        const char* env = std::getenv("HELIX_MOCK_DRYING_STATION");
+        if (!env || !*env || std::string_view(env) == "0") {
+            drying_station_ = nlohmann::json::object();
+            return drying_station_;
+        }
+        const std::string_view mode(env);
+        auto chamber = [](int humidity, int temperature) {
+            return nlohmann::json{{"state", "idle"},       {"run_type", "none"},
+                                  {"humidity", humidity},  {"temperature", temperature},
+                                  {"remaining", 0},        {"keep_dry", false},
+                                  {"lifetime_minutes", 0}, {"faults", nlohmann::json::array()},
+                                  {"material", ""},        {"target", 0}};
+        };
+        auto preset = [](const char* name, int temp, int minutes, int max) {
+            return nlohmann::json{
+                {"name", name}, {"temp", temp}, {"minutes", minutes}, {"max", max}};
+        };
+        drying_station_ = {
+            {"connected", true},
+            {"in_bootloader", false},
+            {"version", "V1.0.5"},
+            {"version_full", "VDS V1.0.5"},
+            {"firmware_version", mode == "update" ? "V1.0.6" : "V1.0.5"},
+            {"update_available", mode == "update"},
+            {"updating", false},
+            {"update_progress", 0},
+            {"update_message", ""},
+            {"screen_fault", false},
+            {"last_error", ""},
+            // null until the station's settings are read; "nosound" keeps it there.
+            {"sound", mode == "nosound" ? nlohmann::json(nullptr) : nlohmann::json(true)},
+            {"chamber_a", chamber(32, 28)},
+            {"chamber_b", chamber(41, 27)},
+            {"settings", nlohmann::json::array({0, 0, 0, 0, 0, 0, 0, 0, 0, 0})},
+            {"presets",
+             nlohmann::json::array({preset("PLA", 50, 240, 55), preset("PETG", 65, 360, 70),
+                                    preset("ABS", 80, 360, 85), preset("TPU", 55, 480, 60),
+                                    preset("PA", 85, 720, 90)})},
+        };
+        if (mode == "drying") {
+            auto& a = drying_station_["chamber_a"];
+            a["state"] = "drying";
+            a["run_type"] = "drying";
+            a["temperature"] = 49;
+            a["humidity"] = 18;
+            a["remaining"] = 195;
+            a["material"] = "PLA";
+            a["target"] = 50;
+        } else if (mode == "fault") {
+            drying_station_["chamber_b"]["faults"] = nlohmann::json::array({"heater"});
+        }
+    }
+    return drying_station_;
 }
 
 json MoonrakerClientMock::zmod_color_status() const {

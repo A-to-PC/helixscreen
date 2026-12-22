@@ -5,6 +5,7 @@
 
 #include "app_globals.h"
 #include "core/observer_factory.h"
+#include "display_numbering.h"
 #include "helix-xml/src/xml/lv_xml.h"
 #include "helix-xml/src/xml/lv_xml_parser.h"
 #include "helix-xml/src/xml/lv_xml_widget.h"
@@ -106,7 +107,7 @@ void* tool_card_create(lv_xml_parser_state_t* state, const char** attrs) {
     UI_MANAGED_SUBJECT_STRING(data->target_subject, data->target_buf, "—",
                               data->target_name.c_str(), data->subjects);
 
-    const std::string title = "T" + std::to_string(data->index);
+    const std::string title = helix::ui::tool_label(data->index);
     const char* card_attrs[] = {
         "tool_index",
         index ? index : "-1",

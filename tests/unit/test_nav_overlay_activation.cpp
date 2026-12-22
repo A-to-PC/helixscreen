@@ -889,3 +889,108 @@ TEST_CASE_METHOD(OverlayActivationFixture,
     CHECK(visits.value("recording_overlay", 0) == 1);
     CHECK_FALSE(visits.contains("RecordingOverlay"));
 }
+
+// ============================================================================
+// Drying station tab: blocked without a station, homes when the station goes
+// ============================================================================
+
+namespace {
+
+/// The drying station tab is a main panel that exists only while a station is
+/// attached. wire_events() installs the presence observer; the printer is
+/// connected and Klipper ready, so the only thing gating the tab is the station.
+class DryingStationNavFixture : public OverlayActivationFixture {
+  public:
+    DryingStationNavFixture() {
+        auto& nav = NavigationManager::instance();
+        drying_widget_ = lv_obj_create(test_screen());
+        lv_obj_t* panels[kUiPanelCount] = {nullptr};
+        panels[static_cast<int>(PanelId::Home)] = home_widget_;
+        panels[static_cast<int>(PanelId::Controls)] = controls_widget_;
+        panels[static_cast<int>(PanelId::DryingStation)] = drying_widget_;
+        nav.set_panels(panels);
+        drying_panel_.widget = drying_widget_;
+        nav.register_panel_instance(PanelId::DryingStation, &drying_panel_);
+
+        fake_navbar_ = lv_obj_create(test_screen());
+        nav.wire_events(fake_navbar_);
+
+        auto& net = get_printer_state().network_state();
+        conn_ = net.get_printer_connection_state_subject();
+        klippy_ = net.get_klippy_state_subject();
+        saved_conn_ = lv_subject_get_int(conn_);
+        saved_klippy_ = lv_subject_get_int(klippy_);
+        lv_subject_set_int(conn_, static_cast<int>(ConnectionState::CONNECTED));
+        lv_subject_set_int(klippy_, 0); // KlippyState::READY
+        drain();
+    }
+
+    ~DryingStationNavFixture() override {
+        auto& nav = NavigationManager::instance();
+        get_printer_state().drying_station_state().reset();
+        drain();
+        nav.register_panel_instance(PanelId::DryingStation, nullptr);
+        lv_subject_set_int(conn_, saved_conn_);
+        lv_subject_set_int(klippy_, saved_klippy_);
+        drain();
+    }
+
+    void set_station_connected(bool connected) {
+        get_printer_state().drying_station_state().apply_status(
+            nlohmann::json{{"connected", connected}});
+        drain();
+    }
+
+    lv_obj_t* drying_widget_ = nullptr;
+    lv_obj_t* fake_navbar_ = nullptr;
+    lv_subject_t* conn_ = nullptr;
+    lv_subject_t* klippy_ = nullptr;
+    int saved_conn_ = 0;
+    int saved_klippy_ = 0;
+    RecordingPanel drying_panel_;
+};
+
+} // namespace
+
+TEST_CASE_METHOD(DryingStationNavFixture, "Drying station tab is refused while no station answers",
+                 "[navigation][drying_station]") {
+    auto& nav = NavigationManager::instance();
+    REQUIRE_FALSE(get_printer_state().drying_station_state().present());
+
+    REQUIRE(nav.request_panel(PanelId::DryingStation, NavigationManager::SwitchDispatch::Inline) ==
+            NavigationManager::PanelRequest::BlockedUnavailable);
+    REQUIRE(nav.get_active() == PanelId::Home);
+
+    set_station_connected(true);
+    REQUIRE(nav.request_panel(PanelId::DryingStation, NavigationManager::SwitchDispatch::Inline) ==
+            NavigationManager::PanelRequest::Switched);
+    drain();
+    REQUIRE(nav.get_active() == PanelId::DryingStation);
+}
+
+TEST_CASE_METHOD(DryingStationNavFixture, "Drying station leaving its own tab returns to Home",
+                 "[navigation][drying_station]") {
+    auto& nav = NavigationManager::instance();
+    set_station_connected(true);
+    nav.set_active(PanelId::DryingStation);
+    drain();
+    open_overlay();
+    REQUIRE(nav.has_open_overlays());
+
+    set_station_connected(false);
+
+    REQUIRE(nav.get_active() == PanelId::Home);
+    REQUIRE_FALSE(nav.has_open_overlays());
+}
+
+TEST_CASE_METHOD(DryingStationNavFixture, "Drying station leaving another tab stays put",
+                 "[navigation][drying_station]") {
+    auto& nav = NavigationManager::instance();
+    set_station_connected(true);
+    nav.set_active(PanelId::Controls);
+    drain();
+
+    set_station_connected(false);
+
+    REQUIRE(nav.get_active() == PanelId::Controls);
+}

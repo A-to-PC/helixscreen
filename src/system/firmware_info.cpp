@@ -56,8 +56,8 @@ FirmwareInfo parse(std::string_view text, std::string_view base_dir) {
             continue;
         }
         const std::string key = text_io::to_lower(text_io::trim(line.substr(0, eq)));
-        const std::string_view value = text_io::utf8_prefix(
-            unquote(text_io::trim(line.substr(eq + 1))), kMaxValueBytes);
+        const std::string_view value =
+            text_io::utf8_prefix(unquote(text_io::trim(line.substr(eq + 1))), kMaxValueBytes);
 
         if (key == "name") {
             info.name = value;
@@ -91,9 +91,9 @@ const FirmwareInfo& current() {
             return FirmwareInfo{};
         }
         const size_t slash = path.rfind('/');
-        const std::string_view base_dir = slash == std::string::npos
-                                              ? std::string_view()
-                                              : std::string_view(path).substr(0, slash == 0 ? 1 : slash);
+        const std::string_view base_dir =
+            slash == std::string::npos ? std::string_view()
+                                       : std::string_view(path).substr(0, slash == 0 ? 1 : slash);
         FirmwareInfo info = parse(*text, base_dir);
         if (!info.available()) {
             spdlog::warn("[FirmwareInfo] {} names no firmware (no name= line)", path);

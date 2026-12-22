@@ -12,6 +12,8 @@
 #include <deque>
 #include <string>
 
+namespace helix {
+
 /**
  * @file ui_wizard_tool_offset.h
  * @brief Wizard tool offset calibration step for tool changers
@@ -166,3 +168,5 @@ class WizardToolOffsetStep : public helix::wizard::Step {
 
 /// Singleton accessor (lazily created, destroyed via StaticPanelRegistry)
 WizardToolOffsetStep* get_wizard_tool_offset_step();
+
+} // namespace helix

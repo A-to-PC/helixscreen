@@ -53,9 +53,8 @@ static int spdlog_level_to_index(spdlog::level::level_enum level) {
 static const char* kLanguageCodes[] = {"en", "de", "fr", "es", "pt", "it", "zh", "ja"};
 static const int kLanguageCount = HELIX_HAS_CJK ? 8 : 6;
 static const char* kLanguageOptionsText =
-    HELIX_HAS_CJK
-        ? "English\nDeutsch\nFrançais\nEspañol\nPortuguês\nItaliano\n中文\n日本語"
-        : "English\nDeutsch\nFrançais\nEspañol\nPortuguês\nItaliano";
+    HELIX_HAS_CJK ? "English\nDeutsch\nFrançais\nEspañol\nPortuguês\nItaliano\n中文\n日本語"
+                  : "English\nDeutsch\nFrançais\nEspañol\nPortuguês\nItaliano";
 
 using settings::Scope;
 // Row order is SystemSettingsManager::Key.

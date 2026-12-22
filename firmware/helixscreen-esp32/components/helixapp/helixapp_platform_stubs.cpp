@@ -42,6 +42,22 @@ bool update_checks_suppressed() {
     return true;
 }
 
+namespace helix {
+
+// Firmware-managed update commands (app_globals.cpp on Linux, from
+// HELIX_FIRMWARE_UPDATE_*_CMD). An ESP32 screen declares none, so the
+// Settings > Updates Check / Install rows stay on the screen's own path.
+const std::string& firmware_update_check_cmd() {
+    static const std::string none;
+    return none;
+}
+const std::string& firmware_update_install_cmd() {
+    return firmware_update_check_cmd();
+}
+const std::string& firmware_update_autocheck_cmd() {
+    return firmware_update_check_cmd();
+}
+
 // Obico link commands (app_globals.cpp on Linux, from HELIX_OBICO_*_CMD). An
 // ESP32 screen runs no Obico agent, so none is declared and Settings > Obico
 // stays hidden.
@@ -55,6 +71,8 @@ const std::string& obico_unlink_cmd() {
 const std::string& obico_status_cmd() {
     return obico_link_cmd();
 }
+
+} // namespace helix
 
 // --- crash_handler seam (Task 2 bucket D: ucontext.h) ----------------------
 // Signal-context register dumps are the Linux crash pipeline; ESP32 gets

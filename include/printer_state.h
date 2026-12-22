@@ -18,6 +18,7 @@
 #include "printer_composite_visibility_state.h"
 #include "printer_detector.h"
 #include "printer_discovery.h"
+#include "printer_drying_station_state.h"
 #include "printer_excluded_objects_state.h"
 #include "printer_fan_state.h"
 #include "printer_hardware_validation_state.h"
@@ -367,6 +368,12 @@ class PrinterState {
     }
     const helix::PrinterExcludedObjectsState& excluded_objects_state() const {
         return excluded_objects_state_;
+    }
+    helix::PrinterDryingStationState& drying_station_state() {
+        return drying_station_state_;
+    }
+    const helix::PrinterDryingStationState& drying_station_state() const {
+        return drying_station_state_;
     }
     helix::PrinterProfileState& profile_state() {
         return profile_state_;
@@ -934,6 +941,9 @@ class PrinterState {
     /// Excluded objects state component (excluded_objects_version, excluded_objects set)
     helix::PrinterExcludedObjectsState excluded_objects_state_;
 
+    /// Attached filament drying station (drying_station_present, chamber readings)
+    helix::PrinterDryingStationState drying_station_state_;
+
     /// Printer type, its pre-print option set and z-offset calibration strategy
     helix::PrinterProfileState profile_state_;
 
@@ -996,6 +1006,11 @@ class PrinterState {
     void set_os_version_internal(const std::string& version);
     void set_klippy_state_internal(KlippyState state);
     void set_printer_type_internal(const std::string& type);
+
+    /// A Klipper that left ready may come back without the drying station's
+    /// object, and only a full subscription snapshot would say so: forget it.
+    /// Never on the way back to ready, which can land after that snapshot.
+    void forget_drying_station_unless_ready();
 
     /// Merge the settings a self-storing firmware currently holds into the
     /// pre-print option defaults, keyed by option id, and resynthesise if any

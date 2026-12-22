@@ -288,7 +288,7 @@ struct TestModeGuard {
     }
 };
 
-bool parse(std::vector<const char*> argv, CliArgs& args) {
+bool parse_argv(std::vector<const char*> argv, CliArgs& args) {
     int w = 0, h = 0;
     return parse_cli_args(static_cast<int>(argv.size()), const_cast<char**>(argv.data()), args, w,
                           h);
@@ -299,7 +299,7 @@ bool parse(std::vector<const char*> argv, CliArgs& args) {
 TEST_CASE("parse_cli_args: --test implies --skip-wizard", "[cli_args][wizard]") {
     TestModeGuard guard;
     CliArgs args;
-    REQUIRE(parse({"helix-screen", "--test"}, args));
+    REQUIRE(parse_argv({"helix-screen", "--test"}, args));
     REQUIRE(args.skip_wizard);
     REQUIRE_FALSE(args.force_wizard);
 }
@@ -307,7 +307,7 @@ TEST_CASE("parse_cli_args: --test implies --skip-wizard", "[cli_args][wizard]") 
 TEST_CASE("parse_cli_args: --wizard overrides the --test implication", "[cli_args][wizard]") {
     TestModeGuard guard;
     CliArgs args;
-    REQUIRE(parse({"helix-screen", "--test", "--wizard"}, args));
+    REQUIRE(parse_argv({"helix-screen", "--test", "--wizard"}, args));
     REQUIRE(args.force_wizard);
     REQUIRE_FALSE(args.skip_wizard); // else the wizard capture path breaks
 }
@@ -317,7 +317,7 @@ TEST_CASE("parse_cli_args: --wizard wins regardless of flag order", "[cli_args][
     // must behave identically to -w after it.
     TestModeGuard guard;
     CliArgs args;
-    REQUIRE(parse({"helix-screen", "-w", "--test"}, args));
+    REQUIRE(parse_argv({"helix-screen", "-w", "--test"}, args));
     REQUIRE(args.force_wizard);
     REQUIRE_FALSE(args.skip_wizard);
 }
@@ -326,7 +326,7 @@ TEST_CASE("parse_cli_args: --wizard-step still forces the wizard under --test",
           "[cli_args][wizard]") {
     TestModeGuard guard;
     CliArgs args;
-    REQUIRE(parse({"helix-screen", "--test", "--wizard-step", "3"}, args));
+    REQUIRE(parse_argv({"helix-screen", "--test", "--wizard-step", "3"}, args));
     REQUIRE(args.force_wizard);
     REQUIRE(args.wizard_step == 3);
     REQUIRE_FALSE(args.skip_wizard);
@@ -336,7 +336,7 @@ TEST_CASE("parse_cli_args: an explicit --skip-wizard is still honoured under --t
           "[cli_args][wizard]") {
     TestModeGuard guard;
     CliArgs args;
-    REQUIRE(parse({"helix-screen", "--test", "--skip-wizard"}, args));
+    REQUIRE(parse_argv({"helix-screen", "--test", "--skip-wizard"}, args));
     REQUIRE(args.skip_wizard);
     REQUIRE_FALSE(args.force_wizard);
 }
@@ -345,7 +345,7 @@ TEST_CASE("parse_cli_args: without --test the wizard gate is untouched", "[cli_a
     TestModeGuard guard;
     get_runtime_config()->test_mode = false; // isolate from a prior --test parse
     CliArgs args;
-    REQUIRE(parse({"helix-screen"}, args));
+    REQUIRE(parse_argv({"helix-screen"}, args));
     REQUIRE_FALSE(args.skip_wizard);
     REQUIRE_FALSE(args.force_wizard);
 }
@@ -363,7 +363,7 @@ TEST_CASE("parse_cli_args: HELIX_MOCK_PRINTER=creator5_zmod implies --real-ams u
     ScopedEnv ams{"HELIX_MOCK_AMS", nullptr};
     ScopedEnv printer{"HELIX_MOCK_PRINTER", "creator5_zmod"};
     CliArgs args;
-    REQUIRE(parse({"helix-screen", "--test"}, args));
+    REQUIRE(parse_argv({"helix-screen", "--test"}, args));
     REQUIRE(get_runtime_config()->use_real_ams);
 }
 
@@ -372,7 +372,7 @@ TEST_CASE("parse_cli_args: an explicit HELIX_MOCK_AMS wins over the persona", "[
     ScopedEnv ams{"HELIX_MOCK_AMS", "toolchanger"};
     ScopedEnv printer{"HELIX_MOCK_PRINTER", "creator5_zmod"};
     CliArgs args;
-    REQUIRE(parse({"helix-screen", "--test"}, args));
+    REQUIRE(parse_argv({"helix-screen", "--test"}, args));
     REQUIRE_FALSE(get_runtime_config()->use_real_ams);
 }
 
@@ -385,14 +385,14 @@ TEST_CASE("parse_cli_args: --real-moonraker implies --real-ams", "[cli_args][moc
     SECTION("with no HELIX_MOCK_AMS") {
         ScopedEnv ams{"HELIX_MOCK_AMS", nullptr};
         CliArgs args;
-        REQUIRE(parse({"helix-screen", "--test", "--real-moonraker"}, args));
+        REQUIRE(parse_argv({"helix-screen", "--test", "--real-moonraker"}, args));
         REQUIRE(get_runtime_config()->use_real_ams);
         REQUIRE_FALSE(get_runtime_config()->should_mock_ams());
     }
     SECTION("over an explicit HELIX_MOCK_AMS") {
         ScopedEnv ams{"HELIX_MOCK_AMS", "toolchanger"};
         CliArgs args;
-        REQUIRE(parse({"helix-screen", "--test", "--real-moonraker"}, args));
+        REQUIRE(parse_argv({"helix-screen", "--test", "--real-moonraker"}, args));
         REQUIRE(get_runtime_config()->use_real_ams);
     }
 }
@@ -402,7 +402,7 @@ TEST_CASE("parse_cli_args: other personas do not imply --real-ams", "[cli_args][
     ScopedEnv ams{"HELIX_MOCK_AMS", nullptr};
     ScopedEnv printer{"HELIX_MOCK_PRINTER", "creator5"};
     CliArgs args;
-    REQUIRE(parse({"helix-screen", "--test"}, args));
+    REQUIRE(parse_argv({"helix-screen", "--test"}, args));
     REQUIRE_FALSE(get_runtime_config()->use_real_ams);
 }
 
@@ -448,6 +448,6 @@ TEST_CASE("parse_cli_args: HELIX_MOCK_AMS=indx implies --real-ams under --test",
     ScopedEnv ams{"HELIX_MOCK_AMS", "indx"};
     ScopedEnv printer{"HELIX_MOCK_PRINTER", nullptr};
     CliArgs args;
-    REQUIRE(parse({"helix-screen", "--test"}, args));
+    REQUIRE(parse_argv({"helix-screen", "--test"}, args));
     CHECK(get_runtime_config()->use_real_ams);
 }

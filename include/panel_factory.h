@@ -95,8 +95,8 @@ class PanelFactory {
   public:
     /// Panel names for lookup
     static constexpr const char* kPanelNames[kUiPanelCount] = {
-        "home_panel",     "print_select_panel", "controls_panel",
-        "filament_panel", "settings_panel",     "advanced_panel"};
+        "home_panel",     "print_select_panel", "controls_panel",      "filament_panel",
+        "settings_panel", "advanced_panel",     "drying_station_panel"};
 
     /**
      * @brief Find all panels by name in the container

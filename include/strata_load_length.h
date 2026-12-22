@@ -21,7 +21,8 @@ inline bool load_length_valid(int mm) {
 
 inline int load_length() {
     Config* config = Config::get_instance();
-    const int mm = config ? config->get<int>(kLoadLengthPath, kLoadLengthDefault) : kLoadLengthDefault;
+    const int mm =
+        config ? config->get<int>(kLoadLengthPath, kLoadLengthDefault) : kLoadLengthDefault;
     return load_length_valid(mm) ? mm : kLoadLengthDefault;
 }
 

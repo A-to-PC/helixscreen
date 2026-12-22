@@ -519,6 +519,8 @@ bool compute_updates_externally_managed(const char* disable_auto_updates, bool p
 // the list). Read once and cached (like app_get_install_root()).
 bool updates_externally_managed();
 
+namespace helix {
+
 // The G-code command a firmware-managed install designates for a user-initiated
 // update check / install (HELIX_FIRMWARE_UPDATE_CHECK_CMD /
 // HELIX_FIRMWARE_UPDATE_INSTALL_CMD). Empty when the firmware declares none, in
@@ -559,6 +561,8 @@ const std::string& obico_status_cmd();
 // gets it: trims surrounding whitespace, and an unset or all-whitespace value
 // is the empty string (helixscreen.env values routinely carry a stray space).
 std::string normalize_firmware_update_cmd(const char* value);
+
+} // namespace helix
 
 // Can this process obtain root for the install swap? True when already euid 0,
 // or when `sudo -n true` succeeds (passwordless sudo). This mirrors what

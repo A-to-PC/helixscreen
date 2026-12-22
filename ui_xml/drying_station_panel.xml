@@ -1,0 +1,195 @@
+<?xml version="1.0"?>
+<!-- Copyright (C) 2025-2026 356C LLC -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<component>
+  <styles>
+    <!-- Landscape puts the two chamber cards side by side; portrait stacks
+         them. Each card is full width and as tall as its content. ui_card
+         writes a local content size, which a bound style cannot outrank, so
+         the size is inline. Landscape adds, through a bound style (ui_card
+         sets neither), flex_grow to share the row and a 100% min_height so
+         both cards fill the height and their buttons line up at the bottom,
+         as before. A card is never given less height than its content, so a
+         drying chamber's buttons are never clipped; on a short portrait
+         screen the cards scroll instead. -->
+    <style name="ds_cards_landscape" layout="flex" flex_flow="row"/>
+    <style name="ds_cards_portrait" layout="flex" flex_flow="column"/>
+    <style name="ds_card_landscape" flex_grow="1" min_height="100%"/>
+    <style name="ds_state_idle" text_color="#text_muted"/>
+    <style name="ds_state_drying" text_color="#primary"/>
+  </styles>
+  <!-- The attached filament drying station (DryingStationPanel). Every reading
+       binds a subject PrinterDryingStationState publishes; chamber i's are
+       drying_station_chamber_<i>_*, 0 = A and 1 = B. The navigation bar shows
+       this tab only while drying_station_present is 1. -->
+  <view name="drying_station_panel"
+        extends="lv_obj" width="100%" height="100%" style_border_width="0" style_pad_all="#space_md" scrollable="false"
+        flex_flow="column" style_pad_gap="#space_sm" style_bg_color="#screen_bg">
+    <!-- Station-wide problem: stuck in its bootloader, or a display fault. -->
+    <lv_obj name="station_alert"
+            width="100%" height="content" flex_flow="row" style_pad_all="#space_xs" style_pad_gap="#space_xs"
+            style_flex_cross_place="center" scrollable="false" style_bg_color="#warning" style_bg_opa="25"
+            style_radius="#border_radius_sm" style_border_width="#border_width" style_border_color="#warning">
+      <bind_flag_if_eq subject="drying_station_alert" flag="hidden" ref_value="0"/>
+      <icon src="alert" size="sm" variant="warning"/>
+      <text_small name="station_alert_text"
+                  bind_text="drying_station_alert_text" style_text_color="#warning" flex_grow="1" long_mode="wrap"/>
+    </lv_obj>
+    <lv_obj name="chamber_cards"
+            width="100%" height="0" flex_grow="1" style_pad_all="0" scrollable="true" scroll_dir="ver"
+            style_pad_gap="#space_md">
+      <bind_style name="ds_cards_landscape" subject="ui_is_portrait" ref_value="0"/>
+      <bind_style name="ds_cards_portrait" subject="ui_is_portrait" ref_value="1"/>
+      <repeat count="2">
+        <ui_card name="chamber_card_${i}"
+                 width="100%" height="content" style_radius="#border_radius" style_pad_all="#space_md"
+                 style_pad_gap="#space_sm" flex_flow="column" scrollable="false">
+          <bind_style name="ds_card_landscape" subject="ui_is_portrait" ref_value="0"/>
+          <!-- Header: chamber name and what it is doing -->
+          <lv_obj width="100%"
+                  height="content" style_pad_all="0" flex_flow="row" style_flex_main_place="space_between"
+                  style_flex_cross_place="center" scrollable="false">
+            <text_heading name="chamber_name_${i}" bind_text="drying_station_chamber_${i}_name"/>
+            <text_body name="chamber_state_${i}" bind_text="drying_station_chamber_${i}_state_text">
+              <bind_style_if_not_eq name="ds_state_idle" subject="drying_station_chamber_${i}_state" ref_value="1"/>
+              <bind_style_if_eq name="ds_state_drying" subject="drying_station_chamber_${i}_state" ref_value="1"/>
+            </text_body>
+          </lv_obj>
+          <!-- Readings: humidity, temperature, time left -->
+          <lv_obj width="100%"
+                  height="content" style_pad_all="0" flex_flow="row" style_flex_main_place="space_between"
+                  style_flex_cross_place="center" scrollable="false">
+            <lv_obj width="content"
+                    height="content" style_pad_all="0" flex_flow="row" style_pad_gap="#space_xxs"
+                    style_flex_cross_place="center" scrollable="false">
+              <icon src="water" size="sm" variant="secondary"/>
+              <text_body name="chamber_humidity_${i}" bind_text="drying_station_chamber_${i}_humidity_text"/>
+            </lv_obj>
+            <lv_obj width="content"
+                    height="content" style_pad_all="0" flex_flow="row" style_pad_gap="#space_xxs"
+                    style_flex_cross_place="center" scrollable="false">
+              <icon src="thermometer" size="sm" variant="secondary"/>
+              <text_body name="chamber_temp_${i}" bind_text="drying_station_chamber_${i}_temp_text"/>
+            </lv_obj>
+            <lv_obj width="content"
+                    height="content" style_pad_all="0" flex_flow="row" style_pad_gap="#space_xxs"
+                    style_flex_cross_place="center" scrollable="false">
+              <icon src="clock" size="sm" variant="secondary"/>
+              <text_body name="chamber_remaining_${i}" bind_text="drying_station_chamber_${i}_remaining_text"/>
+            </lv_obj>
+          </lv_obj>
+          <!-- The running program: material and target -->
+          <text_small name="chamber_job_${i}"
+                      width="100%" bind_text="drying_station_chamber_${i}_job_text" style_text_color="#text_muted"
+                      long_mode="dots">
+            <bind_flag_if_eq subject="drying_station_chamber_${i}_has_job" flag="hidden" ref_value="0"/>
+          </text_small>
+          <!-- Failed parts, reported by the station -->
+          <lv_obj name="chamber_fault_${i}"
+                  width="100%" height="content" flex_flow="row" style_pad_all="#space_xs" style_pad_gap="#space_xs"
+                  style_flex_cross_place="center" scrollable="false" style_bg_color="#danger" style_bg_opa="25"
+                  style_radius="#border_radius_sm" style_border_width="#border_width" style_border_color="#danger">
+            <bind_flag_if_eq subject="drying_station_chamber_${i}_fault" flag="hidden" ref_value="0"/>
+            <icon src="alert" size="sm" variant="danger"/>
+            <text_small name="chamber_fault_text_${i}"
+                        bind_text="drying_station_chamber_${i}_fault_text" style_text_color="#danger" flex_grow="1"
+                        long_mode="wrap"/>
+          </lv_obj>
+          <lv_obj width="1" height="0" flex_grow="1" style_pad_all="0" scrollable="false"/>
+          <!-- Keep dry: the switch shows what the station reports -->
+          <lv_obj width="100%"
+                  height="content" style_pad_all="0" flex_flow="row" style_flex_main_place="space_between"
+                  style_flex_cross_place="center" scrollable="false">
+            <text_body text="Keep dry"/>
+            <ui_switch name="keep_dry_switch_${i}" size="small">
+              <bind_state_if_eq subject="drying_station_chamber_${i}_keep_dry" state="checked" ref_value="1"/>
+              <bind_state_if_not_eq subject="drying_station_present" state="disabled" ref_value="1"/>
+              <event_cb trigger="value_changed" callback="on_drying_station_keep_dry" user_data="${i}"/>
+            </ui_switch>
+          </lv_obj>
+          <!-- Idle: Start. Running: Pause or Resume, and Stop. -->
+          <lv_obj width="100%"
+                  height="content" style_pad_all="0" flex_flow="row" style_pad_gap="#space_sm" scrollable="false">
+            <ui_button name="start_button_${i}" width="0" height="#button_height" flex_grow="1" icon="play" text="Start">
+              <bind_flag_if_eq subject="drying_station_chamber_${i}_running" flag="hidden" ref_value="1"/>
+              <bind_state_if cond="drying_station_chamber_${i}_state ne 0 or drying_station_updating eq 1"
+                             state="disabled"/>
+              <event_cb trigger="clicked" callback="on_drying_station_start" user_data="${i}"/>
+            </ui_button>
+            <ui_button name="pause_button_${i}"
+                       width="0" height="#button_height" flex_grow="1" variant="secondary" icon="pause" text="Pause">
+              <bind_flag_if cond="drying_station_chamber_${i}_running eq 0 or drying_station_chamber_${i}_state ne 1"
+                            flag="hidden"/>
+              <event_cb trigger="clicked" callback="on_drying_station_pause_resume" user_data="${i}"/>
+            </ui_button>
+            <ui_button name="resume_button_${i}"
+                       width="0" height="#button_height" flex_grow="1" variant="secondary" icon="play" text="Resume">
+              <bind_flag_if cond="drying_station_chamber_${i}_running eq 0 or drying_station_chamber_${i}_state ne 2"
+                            flag="hidden"/>
+              <event_cb trigger="clicked" callback="on_drying_station_pause_resume" user_data="${i}"/>
+            </ui_button>
+            <ui_button name="stop_button_${i}"
+                       width="0" height="#button_height" flex_grow="1" variant="danger" icon="stop" text="Stop">
+              <bind_flag_if_eq subject="drying_station_chamber_${i}_running" flag="hidden" ref_value="0"/>
+              <event_cb trigger="clicked" callback="on_drying_station_stop" user_data="${i}"/>
+            </ui_button>
+          </lv_obj>
+        </ui_card>
+      </repeat>
+    </lv_obj>
+    <!-- Sound: the tune the station plays when a drying run finishes. One
+         setting for the whole station, so it sits outside the chamber cards.
+         Hidden until the station has reported it (ff_vds.sound is null until
+         its settings are read). -->
+    <ui_card name="station_sound_row"
+             width="100%" height="content" style_radius="#border_radius" style_pad_all="#space_sm"
+             style_pad_gap="#space_sm" flex_flow="row" style_flex_main_place="space_between"
+             style_flex_cross_place="center" scrollable="false">
+      <bind_flag_if_eq subject="drying_station_sound_known" flag="hidden" ref_value="0"/>
+      <lv_obj width="0"
+              height="content" flex_grow="1" style_pad_all="0" flex_flow="column" style_pad_gap="#space_xxs"
+              scrollable="false">
+        <text_body text="Sound"/>
+        <text_small width="100%" text="Tune when drying finishes" style_text_color="#text_muted" long_mode="dots"/>
+      </lv_obj>
+      <ui_switch name="sound_switch" size="small">
+        <bind_state_if_eq subject="drying_station_sound" state="checked" ref_value="1"/>
+        <bind_state_if_not_eq subject="drying_station_sound_known" state="disabled" ref_value="1"/>
+        <event_cb trigger="value_changed" callback="on_drying_station_sound"/>
+      </ui_switch>
+    </ui_card>
+    <!-- Both chambers at once, and the station's firmware -->
+    <lv_obj name="station_footer"
+            width="100%" height="content" style_pad_all="0" flex_flow="row" style_pad_gap="#space_sm"
+            style_flex_cross_place="center" scrollable="false">
+      <ui_button name="start_both_button" height="#button_height" variant="secondary" icon="play" text="Dry both">
+        <bind_state_if_eq subject="drying_station_both_idle" state="disabled" ref_value="0"/>
+        <event_cb trigger="clicked" callback="on_drying_station_start_both"/>
+      </ui_button>
+      <lv_obj width="0"
+              height="content" flex_grow="1" style_pad_all="0" flex_flow="column" style_pad_gap="#space_xxs"
+              scrollable="false">
+        <text_small name="firmware_text"
+                    width="100%" bind_text="drying_station_firmware_text" style_text_color="#text_muted"
+                    long_mode="dots"/>
+        <text_small name="update_text"
+                    width="100%" bind_text="drying_station_update_text" style_text_color="#text_muted" long_mode="dots">
+          <bind_flag_if_eq subject="drying_station_updating" flag="hidden" ref_value="0"/>
+        </text_small>
+        <!-- SIZE_OK: a fixed hairline track, as on the AMS drying progress bar;
+             no bar-height ladder exists. -->
+        <lv_bar name="update_progress_bar"
+                width="100%" height="6" bind_value="drying_station_update_progress" min_value="0" max_value="100"
+                style_radius="#border_radius" style_radius-indicator="#border_radius" style_bg_color="#screen_bg"
+                style_bg_opa="255">
+          <bind_flag_if_eq subject="drying_station_updating" flag="hidden" ref_value="0"/>
+        </lv_bar>
+      </lv_obj>
+      <ui_button name="update_button" height="#button_height" variant="primary" icon="update" text="Update">
+        <bind_flag_if_eq subject="drying_station_update_available" flag="hidden" ref_value="0"/>
+        <bind_state_if_eq subject="drying_station_any_running" state="disabled" ref_value="1"/>
+        <event_cb trigger="clicked" callback="on_drying_station_update"/>
+      </ui_button>
+    </lv_obj>
+  </view>
+</component>

@@ -22,17 +22,27 @@
 
 #include <string>
 
-// External wizard subjects (defined in ui_wizard.cpp)
-extern lv_subject_t wizard_show_skip;
-extern lv_subject_t connection_test_passed;
-
 namespace {
 constexpr const char* kConsoleHandler = "WizardToolOffsetStep";
 constexpr size_t kLogLines = 6;
 /// A run heats and probes every tool; four tools can pass the default macro
 /// ceiling, so this matches the Tool Offsets panel's.
 constexpr uint32_t kCalibrationTimeoutMs = 900000;
+
+/// The wizard footer's shared subjects, which ui_wizard.cpp registers by name:
+/// wizard_show_skip (1 = Skip instead of Next) and connection_test_passed
+/// (1 = Next enabled).
+void set_wizard_footer(int show_skip, int next_enabled) {
+    if (lv_subject_t* s = lv_xml_get_subject(nullptr, "wizard_show_skip")) {
+        lv_subject_set_int(s, show_skip);
+    }
+    if (lv_subject_t* s = lv_xml_get_subject(nullptr, "connection_test_passed")) {
+        lv_subject_set_int(s, next_enabled);
+    }
+}
 } // namespace
+
+namespace helix {
 
 // ============================================================================
 // Global Instance
@@ -138,8 +148,7 @@ lv_obj_t* WizardToolOffsetStep::create(lv_obj_t* parent) {
     }
 
     // Mandatory: no Skip, and Next only unlocks once the macro succeeded.
-    lv_subject_set_int(&wizard_show_skip, 0);
-    lv_subject_set_int(&connection_test_passed, calibration_complete_ ? 1 : 0);
+    set_wizard_footer(0, calibration_complete_ ? 1 : 0);
 
     refresh_hint();
     return screen_root_;
@@ -179,8 +188,7 @@ void WizardToolOffsetStep::cleanup() {
     }
     calibration_active_ = false;
 
-    lv_subject_set_int(&wizard_show_skip, 0);
-    lv_subject_set_int(&connection_test_passed, 1);
+    set_wizard_footer(0, 1);
 
     screen_root_ = nullptr;
 }
@@ -258,8 +266,7 @@ void WizardToolOffsetStep::start_calibration() {
     lv_subject_set_int(&complete_, 0);
 
     // Neither Skip nor Next while the printer is busy
-    lv_subject_set_int(&wizard_show_skip, 0);
-    lv_subject_set_int(&connection_test_passed, 0);
+    set_wizard_footer(0, 0);
 
     subscribe_console();
     elapsed_.begin(&status_, [](uint32_t elapsed_seconds) {
@@ -290,8 +297,7 @@ void WizardToolOffsetStep::on_calibration_finished(bool ok, const std::string& e
         calibration_complete_ = true;
         lv_subject_set_int(&complete_, 1);
         lv_subject_copy_string(&status_, lv_tr("Calibration complete!"));
-        lv_subject_set_int(&wizard_show_skip, 0);
-        lv_subject_set_int(&connection_test_passed, 1);
+        set_wizard_footer(0, 1);
         return;
     }
 
@@ -299,8 +305,7 @@ void WizardToolOffsetStep::on_calibration_finished(bool ok, const std::string& e
     lv_subject_set_int(&started_, 0);
     lv_subject_copy_string(&status_, error.empty() ? lv_tr("Calibration failed") : error.c_str());
     // Start is visible again for a retry; Next stays locked
-    lv_subject_set_int(&wizard_show_skip, 0);
-    lv_subject_set_int(&connection_test_passed, 0);
+    set_wizard_footer(0, 0);
 }
 
 bool WizardToolOffsetStep::abort_in_progress_calibration() {
@@ -325,8 +330,7 @@ bool WizardToolOffsetStep::abort_in_progress_calibration() {
     if (subjects_initialized_) {
         lv_subject_copy_string(&status_, lv_tr("Canceled"));
     }
-    lv_subject_set_int(&wizard_show_skip, 0);
-    lv_subject_set_int(&connection_test_passed, 0);
+    set_wizard_footer(0, 0);
     return true;
 }
 
@@ -404,3 +408,5 @@ void WizardToolOffsetStep::refresh_hint() {
         macro.empty() ? std::string{} : helix::MacroParamCache::instance().get(macro).description;
     lv_subject_copy_string(&hint_, desc.c_str());
 }
+
+} // namespace helix

@@ -21,13 +21,14 @@ using OverlayCloseCallback = std::function<void()>;
  * Order matches app_layout.xml panel children for index-based access.
  */
 enum class PanelId {
-    Home = 0,    ///< Panel 0: Home
-    PrintSelect, ///< Panel 1: Print Select (beneath Home)
-    Controls,    ///< Panel 2: Controls
-    Filament,    ///< Panel 3: Filament
-    Settings,    ///< Panel 4: Settings
-    Advanced,    ///< Panel 5: Advanced
-    Count        ///< Total number of panels
+    Home = 0,      ///< Panel 0: Home
+    PrintSelect,   ///< Panel 1: Print Select (beneath Home)
+    Controls,      ///< Panel 2: Controls
+    Filament,      ///< Panel 3: Filament
+    Settings,      ///< Panel 4: Settings
+    Advanced,      ///< Panel 5: Advanced
+    DryingStation, ///< Panel 6: Drying station (only while one is attached)
+    Count          ///< Total number of panels
 };
 
 /**
@@ -90,7 +91,8 @@ void shutdown();
 /// True when @p panel is the topmost stack entry, so go_back() would pop it.
 bool is_on_top(lv_obj_t* panel);
 
-/// True when @p panel is anywhere in the overlay stack.
+/// True when @p panel is anywhere in the overlay stack; false once
+/// NavigationManager is destroyed.
 bool is_in_stack(lv_obj_t* panel);
 
 /// Build an overlay under the "Loading..." pill on the limited tiers. See

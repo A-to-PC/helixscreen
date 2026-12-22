@@ -1543,6 +1543,29 @@ The mock accepts the calibration commands without simulating a sweep; the closin
 HELIX_MOCK_STEPPER_RESONANCE=1 ./build/bin/helix-screen --test -vv
 ```
 
+### `HELIX_MOCK_DRYING_STATION`
+
+Attach a Strata drying station (`ff_vds`, `include/drying_station.h`) to any persona, so the
+navigation bar's drying station tab and its panel can be exercised without the hardware.
+
+| Value | Station |
+|-------|---------|
+| `1` | Connected, both chambers idle, five presets |
+| `drying` | Chamber A drying PLA at 50°C with 3h 15m left |
+| `fault` | Chamber B reports a heater fault |
+| `update` | A station firmware update (V1.0.5 to V1.0.6) is waiting |
+| `nosound` | Connected and idle, with `sound` still null (settings not read yet) |
+
+Every value but `nosound` reports the finish tune (`sound`) as on.
+
+`VDS_DRY`, `VDS_PAUSE`, `VDS_RESUME`, `VDS_STOP` and `VDS_KEEP_DRY` change the chambers and
+publish the change; `VDS_SOUND` sets `sound`; `VDS_FIRMWARE_UPDATE` lands the update at once. They refuse the way the
+real module does (a running chamber, a current station, a bad `CHAMBER`).
+
+```bash
+HELIX_MOCK_DRYING_STATION=drying ./build/bin/helix-screen --test -vv
+```
+
 ### `HELIX_MOCK_OBJECTS`
 
 Append additional Klipper objects to the mock's advertised object list, so capability detection paths that depend on an object being present can be exercised without a matching mock printer type.

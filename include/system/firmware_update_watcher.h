@@ -17,7 +17,9 @@ struct FirmwareInstallStep {
     int step = 0;
     int total = 0;
     std::string package;
-    int percent() const { return total > 0 ? step * 100 / total : 0; }
+    int percent() const {
+        return total > 0 ? step * 100 / total : 0;
+    }
 };
 
 /// Header-only so the Updates overlay, which the ESP32 build also compiles,
@@ -78,10 +80,14 @@ class FirmwareUpdateWatcher {
     void on_console_line(const std::string& raw);
 
     /// The count last put on the bell (0 = none outstanding).
-    int last_notified_count() const { return last_notified_; }
+    int last_notified_count() const {
+        return last_notified_;
+    }
 
     /// Tests only: forget what was notified.
-    void reset_for_test() { last_notified_ = 0; }
+    void reset_for_test() {
+        last_notified_ = 0;
+    }
 
   private:
     FirmwareUpdateWatcher() = default;

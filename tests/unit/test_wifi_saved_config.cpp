@@ -8,6 +8,7 @@
 #include <cstdlib>
 #include <fstream>
 #include <sstream>
+#include <string>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -44,6 +45,21 @@ constexpr const char* kConfigBody = "ctrl_interface=/var/run/wpa_supplicant\n"
                                     "\tssid=\"TestNet\"\n"
                                     "\tpsk=\"testpass\"\n"
                                     "}\n";
+
+/// Where the "durable" side of a test link goes. It has to be real storage:
+/// /tmp is tmpfs on many dev hosts (WSL, Arch, Fedora), where
+/// is_volatile_path() rightly refuses it, so a /tmp target tests nothing.
+/// /var/tmp is the FHS's reboot-surviving temp dir; the working directory (the
+/// repo, already relied on by "an ordinary on-disk path is not volatile") is
+/// the last resort.
+std::string durable_path(const char* name) {
+    for (const char* dir : {"/var/tmp", "/tmp"}) {
+        if (!is_volatile_path(dir))
+            return std::string(dir) + "/" + name;
+    }
+    char cwd[PATH_MAX];
+    return std::string(::getcwd(cwd, sizeof cwd) ? cwd : ".") + "/" + name;
+}
 
 } // namespace
 
@@ -96,7 +112,7 @@ TEST_CASE("A symlink to persistent storage is remembered and mirrored",
           "[network][wifi][savedconfig][regression]") {
     // Reproduces the U1 shape: a config path that is a symlink onto durable
     // storage, which wpa_supplicant's rename() will later replace.
-    const std::string durable = "/tmp/helix_durable_wpa.conf";
+    const std::string durable = durable_path("helix_durable_wpa.conf");
     const std::string link = "/tmp/helix_link_wpa.conf";
     ::unlink(durable.c_str());
     ::unlink(link.c_str());
@@ -105,6 +121,7 @@ TEST_CASE("A symlink to persistent storage is remembered and mirrored",
         std::ofstream out(durable);
         out << "ctrl_interface=/var/run/wpa_supplicant\nupdate_config=1\n";
     }
+    REQUIRE_FALSE(is_volatile_path(durable));
     REQUIRE(::symlink(durable.c_str(), link.c_str()) == 0);
     REQUIRE(::chmod(durable.c_str(), 0644) == 0);
 
@@ -170,7 +187,7 @@ TEST_CASE("An empty saved config is not mirrored over a good one",
           "[network][wifi][savedconfig][regression]") {
     // Copying an empty file onto the durable target would erase the user's
     // saved network — worse than doing nothing.
-    const std::string durable = "/tmp/helix_durable_guard.conf";
+    const std::string durable = durable_path("helix_durable_guard.conf");
     const std::string link = "/tmp/helix_link_guard.conf";
     ::unlink(durable.c_str());
     ::unlink(link.c_str());
@@ -179,8 +196,11 @@ TEST_CASE("An empty saved config is not mirrored over a good one",
         std::ofstream out(durable);
         out << kConfigBody;
     }
+    REQUIRE_FALSE(is_volatile_path(durable));
     REQUIRE(::symlink(durable.c_str(), link.c_str()) == 0);
     helix::wifi::remember_persistent_target(link);
+    // Without a remembered target the check below would pass for the wrong reason.
+    REQUIRE_FALSE(helix::wifi::persistent_target().empty());
 
     ::unlink(link.c_str());
     { std::ofstream out(link); } // empty

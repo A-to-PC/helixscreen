@@ -525,6 +525,8 @@ bool updates_externally_managed() {
     return cached;
 }
 
+namespace helix {
+
 const std::string& firmware_update_check_cmd() {
     static const std::string cached =
         normalize_firmware_update_cmd(std::getenv("HELIX_FIRMWARE_UPDATE_CHECK_CMD"));
@@ -566,6 +568,8 @@ const std::string& obico_status_cmd() {
         normalize_firmware_update_cmd(std::getenv("HELIX_OBICO_STATUS_CMD"));
     return cached;
 }
+
+} // namespace helix
 
 // Run `sudo -n true` and report whether it exited 0. `-n` is non-interactive:
 // with NOPASSWD sudoers it succeeds immediately, otherwise it fails immediately

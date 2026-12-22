@@ -6,6 +6,7 @@
 #include "ui_callback_helpers.h"
 #include "ui_info_qr_modal.h"
 #include "ui_modal.h"
+#include "ui_panel_settings.h"
 #include "ui_toast_manager.h"
 
 #include "app_globals.h"
@@ -22,7 +23,6 @@
 #include "system/update_checker.h"
 #include "system_settings_manager.h"
 #include "ui/ui_widget_helpers.h"
-#include "ui_panel_settings.h"
 
 #include <spdlog/fmt/fmt.h>
 #include <spdlog/spdlog.h>
@@ -184,19 +184,20 @@ void UpdatesSettingsOverlay::on_activate() {
     if (updates_externally_managed() && !firmware_update_autocheck_cmd().empty()) {
         if (auto* api = get_moonraker_api()) {
             subscribe_firmware_console();
-            api->execute_gcode(
-                firmware_update_autocheck_cmd(),
-                object_lifetime_.bg_cb("UpdatesSettings::autocheck_query_ok",
-                                       [] {
-                                           // The "autocheck:" console line carries the answer.
-                                       }),
-                object_lifetime_.bg_cb(
-                    "UpdatesSettings::autocheck_query_err",
-                    [](const MoonrakerError& err) {
-                        spdlog::debug("[UpdatesSettings] Auto-check state query failed: {}",
-                                      err.message);
-                    }),
-                0, false, nullptr, /*caller_surfaces_errors=*/false);
+            api->execute_gcode(firmware_update_autocheck_cmd(),
+                               object_lifetime_.bg_cb("UpdatesSettings::autocheck_query_ok",
+                                                      [] {
+                                                          // The "autocheck:" console line carries
+                                                          // the answer.
+                                                      }),
+                               object_lifetime_.bg_cb(
+                                   "UpdatesSettings::autocheck_query_err",
+                                   [](const MoonrakerError& err) {
+                                       spdlog::debug(
+                                           "[UpdatesSettings] Auto-check state query failed: {}",
+                                           err.message);
+                                   }),
+                               0, false, nullptr, /*caller_surfaces_errors=*/false);
         }
     }
 }
@@ -230,9 +231,9 @@ void UpdatesSettingsOverlay::send_firmware_update_cmd(bool install) {
     }
     // A print can start while the confirm dialog is open, so gate at send time,
     // not at row visibility. An update swaps the packages Klipper runs from.
-    if (install && lv_subject_get_int(get_printer_state()
-                                          .print_state()
-                                          .get_machine_motion_blocked_subject()) != 0) {
+    if (install &&
+        lv_subject_get_int(
+            get_printer_state().print_state().get_machine_motion_blocked_subject()) != 0) {
         get_global_settings_panel().set_firmware_update_status(
             true, lv_tr("Not available while printing"));
         return;
@@ -243,8 +244,8 @@ void UpdatesSettingsOverlay::send_firmware_update_cmd(bool install) {
         return;
     }
     subscribe_firmware_console();
-    get_global_settings_panel().set_firmware_update_status(
-        install, install ? lv_tr("Installing...") : lv_tr("Checking..."));
+    get_global_settings_panel().set_firmware_update_status(install, install ? lv_tr("Installing...")
+                                                                            : lv_tr("Checking..."));
     spdlog::info("[UpdatesSettings] Sending firmware update {} command: {}",
                  install ? "install" : "check", cmd);
     // The macro timeout, not the default: an install downloads packages. The
@@ -284,14 +285,12 @@ void UpdatesSettingsOverlay::send_firmware_autocheck(bool enabled) {
                                [] {
                                    // The "autocheck:" console line confirms the new state.
                                }),
-        object_lifetime_.bg_cb("UpdatesSettings::autocheck_set_err",
-                               [enabled](const MoonrakerError& err) {
-                                   // The firmware never heard it: put the switch back and say why.
-                                   get_global_settings_panel().set_firmware_autocheck_enabled(
-                                       !enabled);
-                                   ToastManager::instance().show(ToastSeverity::WARNING,
-                                                                 err.message.c_str(), 3000);
-                               }));
+        object_lifetime_.bg_cb(
+            "UpdatesSettings::autocheck_set_err", [enabled](const MoonrakerError& err) {
+                // The firmware never heard it: put the switch back and say why.
+                get_global_settings_panel().set_firmware_autocheck_enabled(!enabled);
+                ToastManager::instance().show(ToastSeverity::WARNING, err.message.c_str(), 3000);
+            }));
 }
 
 void UpdatesSettingsOverlay::subscribe_firmware_console() {
@@ -364,9 +363,8 @@ void UpdatesSettingsOverlay::on_firmware_console_line(const std::string& raw) {
         // readable line instead of the raw step marker.
         if (auto step = helix::parse_firmware_install_step(status)) {
             get_global_settings_panel().set_firmware_install_progress(step->percent());
-            const std::string text =
-                fmt::format(lv_tr("Installing {} of {}: {}"), step->step, step->total,
-                            step->package);
+            const std::string text = fmt::format(lv_tr("Installing {} of {}: {}"), step->step,
+                                                 step->total, step->package);
             get_global_settings_panel().set_firmware_update_status(true, text.c_str());
             return;
         }

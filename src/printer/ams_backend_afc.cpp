@@ -15,7 +15,6 @@
 #include "ams_fault_event.h"
 #include "ams_status_json.h"
 #include "config.h"
-#include "strata_load_length.h"
 #include "core/text_io.h"
 #include "core/update_queue.h"
 #include "humidity_sensor_types.h"
@@ -27,6 +26,7 @@
 #include "lvgl.h"
 #include "printer_discovery.h"
 #include "settings_manager.h"
+#include "strata_load_length.h"
 #include "system/afc_message_dedup.h"
 #include "toolchanger_addon.h"
 
@@ -4455,12 +4455,13 @@ AmsError AmsBackendAfc::do_load_filament(int slot_index) {
                                                 system_info_.total_slots - 1);
         }
 
-        // Strata (Creator 5 / 5 Pro): one lane per head, named e<n> for head n (ff-afc.cfg). The heads have no
-        // unload: you cut the old filament, feed the new one in and press Load, which pushes it through, as on
-        // the stock screen. So Load runs the head's own load whatever AFC records for the lane (AFC's
-        // CHANGE_TOOL does nothing for the lane it counts as current, and a lane it calls empty is refused).
-        if (compute_topology_unlocked() == PathTopology::PARALLEL && lane_name.size() == 2 && lane_name[0] == 'e' &&
-            lane_name[1] >= '0' && lane_name[1] <= '3') {
+        // Strata (Creator 5 / 5 Pro): one lane per head, named e<n> for head n (ff-afc.cfg). The
+        // heads have no unload: you cut the old filament, feed the new one in and press Load, which
+        // pushes it through, as on the stock screen. So Load runs the head's own load whatever AFC
+        // records for the lane (AFC's CHANGE_TOOL does nothing for the lane it counts as current,
+        // and a lane it calls empty is refused).
+        if (compute_topology_unlocked() == PathTopology::PARALLEL && lane_name.size() == 2 &&
+            lane_name[0] == 'e' && lane_name[1] >= '0' && lane_name[1] <= '3') {
             strata_head = lane_name[1] - '0';
         } else {
             // Check if lane has filament available
@@ -4474,9 +4475,10 @@ AmsError AmsBackendAfc::do_load_filament(int slot_index) {
     if (strata_head >= 0) {
         // LENGTH is the Load length typed on the Filament page.
         const int length_mm = helix::strata::load_length();
-        std::string cmd = "LOAD_FILAMENT TOOL=" + std::to_string(strata_head) + " LENGTH=" + std::to_string(length_mm);
-        spdlog::info("[AMS AFC] Loading head {} (lane {}, slot {}), {} mm", strata_head, lane_name, slot_index,
-                     length_mm);
+        std::string cmd = "LOAD_FILAMENT TOOL=" + std::to_string(strata_head) +
+                          " LENGTH=" + std::to_string(length_mm);
+        spdlog::info("[AMS AFC] Loading head {} (lane {}, slot {}), {} mm", strata_head, lane_name,
+                     slot_index, length_mm);
         return dispatch_operation(cmd, AmsAction::LOADING);
     }
 
@@ -5686,11 +5688,9 @@ void AmsBackendAfc::load_afc_configs() {
                 owners[name] = location.file_path;
             }
             const AfcConfigFiles files = locate_afc_config_files(owners);
-            auto afc_text =
-                files.afc.empty() ? std::nullopt : editor->get_cached_file(files.afc);
-            auto macro_text = files.macro_vars.empty()
-                                  ? std::nullopt
-                                  : editor->get_cached_file(files.macro_vars);
+            auto afc_text = files.afc.empty() ? std::nullopt : editor->get_cached_file(files.afc);
+            auto macro_text =
+                files.macro_vars.empty() ? std::nullopt : editor->get_cached_file(files.macro_vars);
             token.defer("AmsBackendAfc::load_afc_configs_done",
                         [this, files, afc_text, macro_text]() {
                             if (afc_text) {
@@ -5700,8 +5700,7 @@ void AmsBackendAfc::load_afc_configs() {
                                 spdlog::info("[AMS AFC] No config file defines [AFC]");
                             }
                             if (macro_text) {
-                                macro_vars_config_->load_from_string(*macro_text,
-                                                                     files.macro_vars);
+                                macro_vars_config_->load_from_string(*macro_text, files.macro_vars);
                             } else {
                                 spdlog::debug("[AMS AFC] No config file defines AFC_MacroVars");
                             }
@@ -6389,8 +6388,7 @@ AmsError AmsBackendAfc::do_execute_device_action(const std::string& action_id,
         if (afc_config_->parser().get_sections_matching("AFC_poop").empty()) {
             return AmsError(AmsResult::WRONG_STATE,
                             "No [AFC_poop] section in " + afc_config_->loaded_filename(),
-                            lv_tr("Configuration not available"),
-                            lv_tr("Check AFC configuration"));
+                            lv_tr("Configuration not available"), lv_tr("Check AFC configuration"));
         }
         afc_config_->parser().set("AFC_poop", "purge_length", fmt::format("{:g}", val));
         afc_config_->mark_dirty();

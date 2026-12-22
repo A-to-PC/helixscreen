@@ -75,8 +75,8 @@ std::optional<std::string> sendable_server(const std::string& typed) {
         return std::nullopt;
     }
     for (const char c : s) {
-        if (c == ' ' || c == '\t' || c == '\r' || c == '\n' || c == ';' || c == '#' ||
-            c == '*' || c == '"' || c == '=' || static_cast<unsigned char>(c) < 0x20) {
+        if (c == ' ' || c == '\t' || c == '\r' || c == '\n' || c == ';' || c == '#' || c == '*' ||
+            c == '"' || c == '=' || static_cast<unsigned char>(c) < 0x20) {
             return std::nullopt;
         }
     }

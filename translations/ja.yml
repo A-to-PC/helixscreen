@@ -96,6 +96,7 @@ translations:
   1 print: '1 件'
   1 profile: '1 個のプロファイル'
   '1 unit': '1ユニット'
+  '1 update is waiting. Tap to install.': '1件の更新が待機中です。タップしてインストール。'
   1. Each nozzle is heated, wiped and parked at the front for you to brush clean: 1. 各ノズルを加熱・拭き取りし、ブラシで清掃できるよう前方に移動します
   1. Printer homes all axes (~1 minute): 1. プリンターが全軸の原点復帰を行います（約1分）
   1. Printer homes and probes the bed: 1. プリンターがホーミングしてベッドをプローブします
@@ -108,6 +109,7 @@ translations:
   170-300 °C: '170-300 °C'
   180°: 180°
   180° Upside Down: 180° 上下反転
+  192.168.1.20:3334: 192.168.1.20:3334
   2 min: '2分'
   2 minutes: 2分
   2. Jog Y until the nozzle is centered over the chute opening: 2. Yをジョグして、ノズルがシュートの開口部の中心に来るようにします
@@ -218,6 +220,8 @@ translations:
   Aborting AFC operation...: AFC操作を中止中...
   Aborting...: 中止中...
   About: バージョン情報
+  'About Firmware': 'ファームウェアについて'
+  'About HelixScreen': 'HelixScreen について'
   Above target: 目標より高い
   Accel to Decel: 加速から減速
   Acceleration to deceleration limit (mm/s²): 加速から減速の制限値 (mm/s²)
@@ -482,6 +486,7 @@ translations:
   Buffer: バッファー
   Buffer Status: バッファーステータス
   Buffer tube problem: バッファーチューブの問題
+  'Build': 'ビルド'
   Build Volume: '造形ボリューム'
   'Build Volume: ': '造形サイズ: '
   'Building preview: %d%%': 'プレビューを作成中: %d%%'
@@ -519,6 +524,8 @@ translations:
   CONFIGURATION: 設定
   CONNECTION TYPE: 接続タイプ
   CONTROLLABLE FANS: 制御可能なファン
+  'Could not start drying: {}': '乾燥を開始できませんでした: {}'
+  'Could not stop drying: {}': '乾燥を停止できませんでした: {}'
   Could not turn the heaters off: 'ヒーターを切れませんでした'
   CPU: CPU
   'CPU: ': 'CPU: '
@@ -645,6 +652,7 @@ translations:
   Chamber heating to %d°C...: チャンバーを%d°Cに加熱中...
   Chamber target set to {}°C: チャンバー目標温度を{}°C に設定
   Chamber temp must be 0-%d°C: チャンバー温度は 0〜%d°C にしてください
+  'Chamber {}': 'チャンバー {}'
   Change: 変更
   Change Address: アドレスを変更
   Change Blade: 'ブレードを交換'
@@ -669,6 +677,7 @@ translations:
   Check filament: フィラメントを確認
   Check for Updates: 更新を確認
   Check Slot: スロットを確認
+  'Check for Updates Automatically': '更新を自動で確認'
   Check slot failed: スロットの確認に失敗しました
   Check Slots: スロット確認
   Check slots failed: スロットの確認に失敗しました
@@ -919,7 +928,9 @@ translations:
   Unload stopped: 'アンロードを停止しました'
   "User Guide": "ユーザーガイド"
   '{} could not be checked from Home - review it and tap Print': '{} をホームから確認できませんでした – 内容を確認して印刷をタップしてください'
+  'Could not change keep dry: {}': '乾燥保持を変更できませんでした: {}'
   Could not change printer.cfg: printer.cfg を変更できませんでした
+  'Could not change the dryer sound: {}': 'ドライヤーのサウンドを変更できませんでした: {}'
   ? "Could not check webcam status.\nCheck printer connection."
   : "ウェブカメラの状態を確認できませんでした。\nプリンター接続を確認してください。"
   Could not confirm cancel: キャンセルを確認できませんでした
@@ -935,12 +946,14 @@ translations:
 
   Could not open a browser for the update: 更新用のブラウザを開けませんでした
   Could not parse tips database: ヒントデータベースを解析できませんでした
+  'Could not pause drying: {}': '乾燥を一時停止できませんでした: {}'
   Could not reach Spoolman at: 'Spoolman に接続できません:'
   Could not read the printer's storage: 'プリンターのストレージを読み取れませんでした'
   Could not read the screw adjustments from the printer: プリンターからネジ調整を読み取れませんでした
   Could not remove the job from the queue: キューからジョブを削除できませんでした
   Could not reset the printer image tags: プリンター画像のタグのリセットに失敗しました
   Could not resolve printer RFCOMM channel: プリンターの RFCOMM チャンネルを解決できませんでした
+  'Could not resume drying: {}': '乾燥を再開できませんでした: {}'
   Could not save filament: フィラメントを保存できませんでした
   Could not save the drying state: 乾燥の状態を保存できませんでした
 
@@ -953,6 +966,7 @@ translations:
   Could not skip {}: '{} をスキップできませんでした'
   Could not start Bluetooth discovery: Bluetooth の検出を開始できませんでした
   Could not update filaments: フィラメントを更新できませんでした
+  'Could not update the dryer firmware: {}': 'ドライヤーのファームウェアを更新できませんでした: {}'
   Could not verify Spoolman status. Moonraker may still be restarting.: Spoolman のステータスを確認できませんでした。Moonraker
     がまだ再起動中の可能性があります。
   Couldn't assign the tool: ツールを割り当てられませんでした
@@ -1116,6 +1130,7 @@ translations:
   Door Open: ドアが開いています
   'Door opened during print: {}': '印刷中にドアが開きました: {}'
   Door switches, buttons, and other on/off inputs: ドアスイッチ、ボタン、その他のオン/オフ入力
+  'Download and install the waiting firmware update? The row below the button reports progress.': '待機中のファームウェア更新をダウンロードしてインストールしますか？ボタンの下の行に進行状況が表示されます。'
   Download update?: アップデートをダウンロードしますか？
   Download v{}?: v{}をダウンロードしますか？
   Downloading...: ダウンロード中...
@@ -1124,10 +1139,13 @@ translations:
   Drive Cal: ドライブキャリブレーション
   Drop shadow strength (0 = disabled): 影の強さ (0 = 無効)
   Dry: 乾燥
+  'Dry Both Chambers': '両方のチャンバーを乾燥'
+  'Dry Chamber {}': 'チャンバー {} を乾燥'
   Dry Filament: フィラメントを乾燥
 
   Dry Filament on the Bed: ベッドでフィラメントを乾燥
 
+  'Dry both': '両方を乾燥'
   Dry spools on the heated bed: 加熱ベッドでスプールを乾燥
 
   Dryer already running: '乾燥機はすでに動作中です'
@@ -1236,7 +1254,9 @@ translations:
   Enter network name: ネットワーク名を入力
   Enter password: パスワードを入力
   Enter printer IP address first: 先にプリンターのIPアドレスを入力してください
+  'Enter the 6-digit code Obico shows': 'Obico に表示される6桁のコードを入力'
   Enter the IP address and port of your Spoolman server.: Spoolman サーバーのIPアドレスとポートを入力してください。
+  'Enter the Obico server''s address, for example 192.168.1.20:3334': 'Obico サーバーのアドレスを入力（例: 192.168.1.20:3334）'
   Entry: '入口'
   Entry Sensor: 入口センサー
   Entry to Extruder: '入口からエクストルーダーまで'
@@ -1452,6 +1472,7 @@ translations:
   Fans: ファン
   Fans besides the part cooling fan. Control them on the Fans screen.: 'パーツ冷却ファン以外のファン。ファン画面で操作できます。'
   Farther: 遠く
+  'Fault: {}': '故障: {}'
   Favorites: 'お気に入り'
   Feature not available: この機能は利用できません
   'Features: ': '機能: '
@@ -1559,12 +1580,15 @@ translations:
   Finishing up...: 完了中...
   Fireflies: ホタル
   Fireworks: 花火
+  'Firmware': 'ファームウェア'
   Firmware Restart: ファームウェア再起動
+  'Firmware Update': 'ファームウェア更新'
   Firmware reports no bypass. Enable if you feed filament straight to the extruder: ファームウェアはバイパスがないと報告しています。フィラメントをエクストルーダーに直接送っている場合は有効にしてください
   Firmware restart: ファームウェア再起動
   'Firmware restart failed: {}': 'ファームウェア再起動に失敗しました: {}'
   Firmware restarting...: ファームウェア再起動中...
   Firmware saved X = Y's value; the measured X result was discarded: ファームウェアは X の値として Y の値を保存しました。測定された X の結果は破棄されました。
+  'Firmware {}': 'ファームウェア {}'
   Fit how the part fan cools the nozzle: パーツファンによるノズルの冷却を測定
   Fit the heater model with the part fan off: パーツファンをオフにしてヒーターモデルを測定
   Fit the induction heater's safety model: 誘導ヒーターの安全モデルを測定
@@ -1813,6 +1837,7 @@ translations:
   : '長押しと判定されるまでの保持時間（ミリ秒）。編集モードなどが誤動作する場合は大きくしてください'
   How many labels to print: 印刷するラベル枚数
   How much a load pushes through the nozzle: 'ロード時にノズルから押し出す量'
+  'How much filament each nozzle primes before a print': '印刷前に各ノズルがプライムするフィラメントの量'
   How the Jog tab arranges its buttons: 'ジョグタブのボタン配置'
   ? How the printer's axes are driven, as its Klipper config declares it. HelixScreen uses it to decide how homing works and which belt and motion tools apply.
   : 'Klipper設定で宣言されている、プリンターの軸の駆動方式。HelixScreenはこれを使って、ホーミングの動作と、適用するベルトや動作のツールを決めます。'
@@ -1823,6 +1848,7 @@ translations:
   Humidity: 湿度
   Humidity inside the enclosure: チャンバー内の湿度
   Humidity Sensors: 湿度センサー
+  'Humidity sensor': '湿度センサー'
   Hyperlapse: ハイパーラプス
   Hyperlapse captures frames at fixed time intervals. Good for very long prints.: ハイパーラプスは一定の時間間隔でフレームを撮影します。非常に長い印刷に適しています。
   Hyperspace: ハイパースペース
@@ -1887,6 +1913,7 @@ translations:
   Install script not found. Use the remote install command instead.: インストールスクリプトが見つかりません。代わりにリモートインストールコマンドを使用してください。
   'Install the HelixPrint plugin to enable fast G-code modifications. Run this command via SSH on your printer:': '高速
     G-code 修正を有効にするために HelixPrint プラグインをインストールしてください。プリンターで SSH 経由でこのコマンドを実行してください:'
+  'Install the dryer firmware the printer holds? The dryer restarts and takes about 30 seconds.': 'プリンターに保存されたドライヤーのファームウェアをインストールしますか？ドライヤーが再起動し、約30秒かかります。'
   ? "Install the timelapse plugin via SSH,\nthen tap \"Check Again\"."
   : "SSHでタイムラプスプラグインをインストールし、\n「再確認」をタップしてください。"
   Install timelapse plugin: タイムラプスプラグインをインストール
@@ -1898,6 +1925,7 @@ translations:
   Installation timed out: インストールがタイムアウトしました
   Installation timed out. The script may be stuck.: インストールがタイムアウトしました。スクリプトが停止している可能性があります。
   Installed: 'インストール済み'
+  'Installing {} of {}: {}': '{} / {} をインストール中: {}'
   Installing...: インストール中...
   Intensity: 強度
   Interactive calibration for all lanes: '全レーンの対話式キャリブレーション'
@@ -1959,6 +1987,7 @@ translations:
   Keep clear of the printer while the toolhead is moving: ツールヘッドが動いている間はプリンターから離れてください
   Keep current: 現状維持
   Keep current ({}): 現在の値を維持 ({})
+  'Keep dry': '乾燥保持'
   Keep hands clear except when asked. The printer moves on its own.: 指示があるとき以外は手を近づけないでください。プリンターは自動で動きます。
   Keep hands clear. The printer moves on its own.: 手を近づけないでください。プリンターは自動で動きます。
 
@@ -1966,6 +1995,7 @@ translations:
   Keep the bypass spool visible when bypass is off: バイパスオフ時もバイパススプールの表示を維持
   Keep Tuning: "調整を続ける"
   Keep waiting: '待ち続ける'
+  'Keeping dry': '乾燥保持中'
   Kick away: 'かき出し'
   Kinematics: キネマティクス
   ? Klippain Shake&Tune macros are installed on the printer. HelixScreen detects them but does not use them; run them from Mainsail or Fluidd.
@@ -2071,8 +2101,13 @@ translations:
   Line {} calls {}, which this printer treats as an emergency stop. Re-slice the file with a profile made for this printer.: '{} 行目で {} を実行します。このプリンターでは緊急停止とみなされます。このプリンター用のプロファイルでファイルを再スライスしてください。'
   Linear rails: 'リニアレール'
   Linear rails interval: 'リニアレールの間隔'
+  'Link': 'リンク'
   Link Spools from Tags: 'タグからスプールをリンク'
   Link a slot to the Spoolman spool its tag names: 'タグが示す Spoolman スプールにスロットをリンク'
+  'Link this printer to an Obico server': 'このプリンターを Obico サーバーにリンク'
+  'Linked to {}': '{} にリンク済み'
+  'Linking to {}': '{} にリンク中'
+  'Linking...': 'リンク中...'
   List the shared screen with this printer's webcams: '共有画面をこのプリンターのウェブカメラ一覧に表示'
   Listen to all theme sounds: すべてのテーマサウンドを試聴
   Live Z-offset, with baby steps and Save: ライブ Z-Offset、微調整と保存つき
@@ -2094,6 +2129,8 @@ translations:
   Load filament to the toolhead, then tap Resume.: 'ツールヘッドまでフィラメントをロードしてから、再開をタップしてください。'
   Load into which tool?: 'どのツールにロードしますか？'
   Load it in the filament panel, then tap Resume.: 'フィラメントパネルでロードしてから、再開をタップしてください。'
+  'Load length (mm)': 'ロード長 (mm)'
+  'Load length must be 1-500 mm': 'ロード長は 1-500 mm にしてください'
   Load or unload filament.: フィラメントを装填または排出します。
   Load Profile: 'プロファイルを読み込む'
   Load the required filaments or start anyway?: 必要なフィラメントを装填しますか？それともこのまま開始しますか？
@@ -2190,6 +2227,7 @@ translations:
   Macros installed. Restart Klipper after the print to activate them.: 'マクロをインストールしました。印刷後に Klipper を再起動すると有効になります。'
   Macros updated. Restart Klipper after the print to activate them.: 'マクロを更新しました。印刷後に Klipper を再起動すると有効になります。'
   'Macros, G-code console, calibration tools (PID, input shaper, z-offset), firmware updates, and developer utilities.': マクロ、G-code コンソール、キャリブレーションツール（PID、入力シェイパー、Z オフセット）、ファームウェア更新、開発者向けユーティリティ。
+  'Made by': '制作'
   Main LED Strip: メインLEDストリップ
   Maintaining: 維持中
   Maintenance: 'メンテナンス'
@@ -2271,6 +2309,7 @@ translations:
   Memory: メモリ
   Memory (MB): メモリ (MB)
   Memory Snapshot: メモリースナップショット
+  'Mention waiting updates in the console. Nothing installs on its own.': '待機中の更新をコンソールに表示します。自動ではインストールされません。'
   Mesh saved as '{}': '"メッシュを ''{}'' として保存しました"'
   Method: 方法
   Min: 最小
@@ -2518,9 +2557,11 @@ translations:
   Not Now: 今はしない
   Not Supported: 'サポートされていません'
   Not added: 未追加
+  'Not available': '利用できません'
   Not available here. Update from a terminal.: ここでは利用できません。ターミナルから更新してください。
   Not available now: 現在は利用できません
   Not available on Android: Androidでは利用できません
+  'Not available while printing': '印刷中は利用できません'
   Not calibrated: キャリブレーション未実施
   Not configured: 未設定
   Not connected: 未接続
@@ -2533,6 +2574,7 @@ translations:
   Not enough frequency data from the sweeps. Try again.: '測定から十分な周波数データが得られませんでした。再試行してください。'
   Not enough room for this widget. Rearrange or remove widgets to make space.: このウィジェットを配置するスペースが足りません。スペースを確保するためにウィジェットを整理または削除してください。
   Not in your spools? Set it up: スプールにない？登録する
+  'Not linked': '未リンク'
   Not now: 後で
   Not turned: '未回転'
   Not set: 未設定
@@ -2590,6 +2632,7 @@ translations:
   'ON: {} | OFF: {}': 'オン: {} | オフ: {}'
   OS: OS
   'OS: ': 'OS: '
+  'Obico': 'Obico'
   Object: 'オブジェクト'
   Object picks apply only to prints started now: 'オブジェクトの選択は今すぐ開始する印刷にのみ適用されます'
   Object positions unavailable: オブジェクト位置が利用できません
@@ -2607,6 +2650,7 @@ translations:
   "Old setting on today's data: {} residual - now: {}": '旧設定を今日のデータに適用: 残留 {} - 現在: {}'
   'On': オン
   On and Off macros must be different: オンとオフのマクロは異なるものにしてください
+  'On your Obico server choose Link New Printer, then enter the server''s address and the 6-digit code it shows.': 'Obico サーバーで Link New Printer を選び、サーバーのアドレスと表示された6桁のコードを入力します。'
   On-screen Alerts: '画面上の通知'
   On/Off: オン/オフ
   On/Off (state-aware): オン/オフ（状態追跡）
@@ -2833,6 +2877,10 @@ translations:
   Previous: 前回
   Price: 価格
   Primary: プライマリ
+  'Prime': 'プライム'
+  'Prime each nozzle and wipe it before a print. Saved in the printer and shared with every app.': '印刷前に各ノズルをプライムして拭き取ります。プリンターに保存され、すべてのアプリで共有されます。'
+  'Prime length (mm)': 'プライム長 (mm)'
+  'Prime length must be 1-500 mm': 'プライム長は 1-500 mm にしてください'
   Priming nozzle...: ノズルをプライム中...
   Priming...: プライミング中...
   Print: 印刷
@@ -3458,6 +3506,7 @@ translations:
   Sensors that detect filament running out or jamming. Set what each one does in the sensor settings.: 'フィラメントの切れや詰まりを検知するセンサー。各センサーの動作はセンサー設定で決められます。'
   Sensors that measure the filament diameter as it feeds. Configure them in the sensor settings.: '送り出し中のフィラメント径を測るセンサー。センサー設定で構成できます。'
   Separate on/off macros. HelixScreen tracks the state.: 個別のオン/オフマクロ。HelixScreenが状態を追跡します。
+  'Server': 'サーバー'
   Server Setup: サーバー設定
   Server-side edits: 'サーバー側の編集'
   Service hours for the filter, nozzle, and rails: 'フィルター、ノズル、レールの稼働時間'
@@ -3785,6 +3834,7 @@ translations:
   Target Version: 目標バージョン
   Target humidity: 目標湿度
   Target temperature: 目標温度
+  'Target {}°C': '目標 {}°C'
   Telemetry: テレメトリ
   Telemetry Data: テレメトリデータ
   Telemetry Disabled: テレメトリー無効
@@ -3800,6 +3850,7 @@ translations:
   Temperature Sensors: '温度センサー'
   Temperature and humidity sensor not responding: 温湿度センサーが応答しません
   Temperature control optimized for {} at {}°C.: '{} の温度制御を {}°C で最適化しました。'
+  'Temperature sensor': '温度センサー'
   Temperatures: 温度
   Temperatures plotted over time: 温度の時間変化をグラフ表示
   Temperatures saved: 温度を保存しました
@@ -3875,6 +3926,10 @@ translations:
   The controller boards Klipper runs on. See their load in the system settings.: 'Klipperが動作するコントローラーボード。負荷はシステム設定で確認できます。'
   The cutter blade didn't return — check for filament wrapped around the cutting mechanism: カッターの刃が戻りませんでした。切断機構にフィラメントが巻き付いていないか確認してください
   The cutter is out of alignment — recalibrate with CALIBRATE_CUT_POS: カッターの位置がずれています。CALIBRATE_CUT_POS で再校正してください
+  'The dryer has not reported its presets yet.': 'ドライヤーからプリセットがまだ報告されていません。'
+  'The dryer is in its bootloader. Install its firmware to bring it back.': 'ドライヤーはブートローダー状態です。ファームウェアをインストールして復旧してください。'
+  'The dryer preset {} cannot be started from here.': 'ドライヤーのプリセット {} はここから開始できません。'
+  'The dryer reports a fault with its display.': 'ドライヤーがディスプレイの故障を報告しています。'
   ? The exact stopping point could not be found. The print resumes at the start of the next layer and skips the rest of this one.
   : 正確な停止位置が見つかりませんでした。次のレイヤーの最初から再開し、このレイヤーの残りはスキップします。
   The extruder cannot pull it smoothly. Check the spool for a tangle or knot, and the PTFE tube for a severe bend: エクストルーダーがスムーズに引き込めません。スプールの絡まりや結び目、PTFE チューブの急な曲がりを確認してください
@@ -3883,6 +3938,7 @@ translations:
   The filament may not have fully retracted — try again or manually pull: フィラメントが完全に戻っていない可能性があります。再試行するか手で引き抜いてください
   The filament system needs attention: 'フィラメントシステムの対応が必要です'
   The filament system reported an error: フィラメントシステムがエラーを報告しました
+  'The firmware this screen runs on': 'この画面が動作しているファームウェア'
   The gap didn't close (moved {:.1f} Hz). Try a bigger turn.: "差が縮まりませんでした({:.1f} Hz移動)。もっと大きく回してください。"
   The gap grew after loosening {0}. Check you turned {0}'s tensioner.: "{0}を緩めた後に差が広がりました。{0}のテンショナーを回したか確認してください。"
   The gap grew after tightening {0}. Check you turned {0}'s tensioner.: "{0}を締めた後に差が広がりました。{0}のテンショナーを回したか確認してください。"
@@ -3976,6 +4032,7 @@ translations:
   The printer rejected the filament configuration. The print was not started.: プリンターがフィラメント設定を拒否しました。印刷は開始されませんでした。
   The printer reports measured fan speeds. HelixScreen shows them on the Fans screen.: 'プリンターはファンの実測回転数を報告します。HelixScreenはファン画面に表示します。'
   The printer reports no lane record, so only clearing the extruder can unload it.: 'プリンターにレーン記録がないため、取り出すにはエクストルーダーを空にするしかありません。'
+  'The printer stops reporting to the Obico server until it is linked again with a new code.': '新しいコードで再度リンクするまで、プリンターは Obico サーバーへの報告を停止します。'
   The printer swaps between several toolheads. Manage the tools on the filament system screen.: 'プリンターは複数のツールヘッドを切り替えます。ツールはフィラメントシステム画面で管理できます。'
   The printer's firmware chooses where to switch on runout: フィラメント切れ時の切り替え先はプリンターのファームウェアが選びます
   The requested position is outside the printer's bounds: '指定された位置はプリンターの可動範囲外です'
@@ -4218,6 +4275,7 @@ translations:
   Tune: チューニング
   Tune Belts: "ベルト調整"
   Tune the motors to remove fine vertical lines: 'モーターを調整して細かい垂直の線を除去'
+  'Tune when drying finishes': '乾燥終了時のメロディ'
   Tuner: 調整
   Tuning tower enabled - start a print to test: チューニングタワー有効 - 印刷を開始してテストしてください
   Turbo: ターボ
@@ -4315,6 +4373,7 @@ translations:
   Update: 更新
   Update Available: 更新あり
   Update Channel: 更新チャンネル
+  'Update Dryer Firmware?': 'ドライヤーのファームウェアを更新しますか？'
   Update Failed: 更新失敗
   Update Helper Macros: 'ヘルパーマクロを更新'
   Update Helper Macros?: 'ヘルパーマクロを更新しますか？'
@@ -4322,9 +4381,11 @@ translations:
   Update from a Terminal: ターミナルから更新
   Update installed!: アップデートをインストールしました！
   'Update the INDX heater model too? {} now holds {}: density {:.2f}, heat capacity {:.2f}.': INDXヒーターモデルも更新しますか？{}は{}になりました：密度 {:.2f}、熱容量 {:.2f}。
+  'Update the dryer from {} to {}? The dryer restarts and takes about 30 seconds.': 'ドライヤーを {} から {} に更新しますか？ドライヤーが再起動し、約30秒かかります。'
   Update your security PIN: セキュリティ PIN を更新
   Updates: 更新
   Updating Configuration...: 設定を更新中...
+  'Updating firmware {}%': 'ファームウェア更新中 {}%'
   Upgrade to AFC 1.2.0 or newer for multi-color spools. It also adds filament names, which otherwise need Spoolman.: マルチカラースプールにはAFC 1.2.0以降へのアップグレードが必要です。フィラメント名にも対応し、これまではSpoolmanが別途必要でした。
   Upload: アップロード
   Upload Debug Bundle: デバッグバンドルをアップロード
@@ -4417,6 +4478,7 @@ translations:
   Watch which motor turns: "どのモーターが回るか見てください"
   Weak battery: バッテリー残量低下
   Webcam: ウェブカメラ
+  'Website': 'ウェブサイト'
   Website (optional): ウェブサイト（オプション）
   Week: 週
   ? Weight data is synced from Spoolman to display remaining filament. Changes are
@@ -4677,6 +4739,7 @@ translations:
   '{} Tools': '{} ツール'
   '{} and {}': '{}と{}'
   '{} and {} are both mapped here': '{} と {} の両方がここに割り当てられています'
+  '{} at {}°C': '{}（{}°C）'
   '{} available': '{} が利用可能'
   '{} axes homed': '{} 軸がホーミング済み'
   '{} axis homed': '{} 軸がホーミング済み'
@@ -4746,6 +4809,7 @@ translations:
   '{} turn': "{}回転"
   '{} turns': "{}回転"
   '{} updated': '{} を更新しました'
+  '{} updates are waiting. Tap to install.': '{}件の更新が待機中です。タップしてインストール。'
   '{} widgets': ウィジェット {} 個
   '{} width sensor': '{} 幅センサー'
   ? '{} will switch to a slot whose filament type AND color both match the active spool and whose own port sensor reads filament present.'
@@ -4769,6 +4833,8 @@ translations:
   'Reset to tag': 'タグから復元'
   'Save the changes to this spool?': 'このスプールの変更を保存しますか？'
   'This doesn''t match the linked Spoolman spool. Update it in Spoolman, or unlink and keep it on this slot?': 'リンクされた Spoolman スプールと一致しません。Spoolman で更新するか、リンクを解除してこのスロットに保持しますか？'
+  'Unlink': 'リンク解除'
+  'Unlink Obico?': 'Obico のリンクを解除しますか？'
   'Unlink, keep on this slot': 'リンク解除、このスロットに保持'
   'Unsaved changes': '未保存の変更'
   Update heater model?: ヒーターモデルを更新しますか？

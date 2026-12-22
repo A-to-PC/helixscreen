@@ -95,6 +95,7 @@ translations:
   1 print: '1 次打印'
   1 profile: '1 个配置'
   '1 unit': '1 个单元'
+  '1 update is waiting. Tap to install.': '有 1 个更新待安装。点按安装。'
   1. Each nozzle is heated, wiped and parked at the front for you to brush clean: 1. 每个喷嘴依次加热、擦拭，并停在前方供你用刷子清洁
   1. Printer homes all axes (~1 minute): 1. 打印机全部轴归零（约1分钟）
   1. Printer homes and probes the bed: 1. 打印机归位并探测热床
@@ -107,6 +108,7 @@ translations:
   170-300 °C: '170-300 °C'
   180°: 180°
   180° Upside Down: 180° 上下颠倒
+  192.168.1.20:3334: 192.168.1.20:3334
   2 min: '2分钟'
   2 minutes: 2 分钟
   2. Jog Y until the nozzle is centered over the chute opening: 2. 点动 Y 轴，直到喷嘴位于排料口开口中心
@@ -217,6 +219,8 @@ translations:
   Aborting AFC operation...: 正在中止AFC操作...
   Aborting...: 正在中止...
   About: 关于
+  'About Firmware': '关于固件'
+  'About HelixScreen': '关于 HelixScreen'
   Above target: 高于目标
   Accel to Decel: 加速到减速
   Acceleration to deceleration limit (mm/s²): 加速到减速限制 (mm/s²)
@@ -481,6 +485,7 @@ translations:
   Buffer: 缓冲区
   Buffer Status: 缓冲区状态
   Buffer tube problem: 缓冲管故障
+  'Build': '构建'
   Build Volume: '打印尺寸'
   'Build Volume: ': '构建尺寸: '
   'Building preview: %d%%': '正在生成预览：%d%%'
@@ -518,6 +523,8 @@ translations:
   CONFIGURATION: 配置
   CONNECTION TYPE: 连接类型
   CONTROLLABLE FANS: 可控风扇
+  'Could not start drying: {}': '无法开始烘干：{}'
+  'Could not stop drying: {}': '无法停止烘干：{}'
   Could not turn the heaters off: '无法关闭加热'
   CPU: CPU
   'CPU: ': 'CPU: '
@@ -644,6 +651,7 @@ translations:
   Chamber heating to %d°C...: 腔体加热至 %d°C...
   Chamber target set to {}°C: 腔体目标温度设置为 {}°C
   Chamber temp must be 0-%d°C: 腔体温度必须为 0-%d°C
+  'Chamber {}': '腔体 {}'
   Change: 更改
   Change Address: 更改地址
   Change Blade: '更换刀片'
@@ -668,6 +676,7 @@ translations:
   Check filament: 检查耗材
   Check for Updates: 检查更新
   Check Slot: 检查槽位
+  'Check for Updates Automatically': '自动检查更新'
   Check slot failed: 检查槽位失败
   Check Slots: 检查槽位
   Check slots failed: 检查槽位失败
@@ -917,7 +926,9 @@ translations:
   Unload stopped: '卸载已停止'
   "User Guide": "用户指南"
   '{} could not be checked from Home - review it and tap Print': '无法从主页检查 {} – 请查看后点按打印'
+  'Could not change keep dry: {}': '无法更改保持干燥：{}'
   Could not change printer.cfg: 无法更改 printer.cfg
+  'Could not change the dryer sound: {}': '无法更改烘干机声音：{}'
   ? "Could not check webcam status.\nCheck printer connection."
   : "无法检查摄像头状态。\n请检查打印机连接。"
   Could not confirm cancel: 无法确认取消
@@ -933,12 +944,14 @@ translations:
 
   Could not open a browser for the update: 无法打开浏览器进行更新
   Could not parse tips database: 无法解析提示数据库
+  'Could not pause drying: {}': '无法暂停烘干：{}'
   Could not reach Spoolman at: 无法连接 Spoolman：
   Could not read the printer's storage: '无法读取打印机存储'
   Could not read the screw adjustments from the printer: 无法从打印机读取螺丝调整数据
   Could not remove the job from the queue: 无法从队列中移除任务
   Could not reset the printer image tags: 重置打印机图片标记失败
   Could not resolve printer RFCOMM channel: 无法解析打印机 RFCOMM 通道
+  'Could not resume drying: {}': '无法恢复烘干：{}'
   Could not save filament: 无法保存耗材
   Could not save the drying state: 无法保存烘干状态
 
@@ -951,6 +964,7 @@ translations:
   Could not skip {}: '无法跳过 {}'
   Could not start Bluetooth discovery: 无法启动蓝牙发现
   Could not update filaments: 无法更新耗材
+  'Could not update the dryer firmware: {}': '无法更新烘干机固件：{}'
   Could not verify Spoolman status. Moonraker may still be restarting.: 无法验证 Spoolman
     状态。Moonraker 可能仍在重启中。
   Couldn't assign the tool: 无法分配工具
@@ -1113,6 +1127,7 @@ translations:
   Door Open: 门已打开
   'Door opened during print: {}': 打印时门被打开：{}
   Door switches, buttons, and other on/off inputs: 门开关、按钮及其他开/关输入
+  'Download and install the waiting firmware update? The row below the button reports progress.': '下载并安装待安装的固件更新？按钮下方的一行显示进度。'
   Download update?: 下载更新？
   Download v{}?: 下载 v{}？
   Downloading...: 下载中...
@@ -1121,10 +1136,13 @@ translations:
   Drive Cal: 驱动校准
   Drop shadow strength (0 = disabled): 阴影强度（0 = 禁用）
   Dry: 烘干
+  'Dry Both Chambers': '烘干两个腔体'
+  'Dry Chamber {}': '烘干腔体 {}'
   Dry Filament: 烘干耗材
 
   Dry Filament on the Bed: 在热床上烘干耗材
 
+  'Dry both': '烘干两个'
   Dry spools on the heated bed: 在热床上烘干料盘
 
   Dryer already running: '烘干机已在运行'
@@ -1232,7 +1250,9 @@ translations:
   Enter network name: 输入网络名称
   Enter password: 输入密码
   Enter printer IP address first: 请先输入打印机 IP 地址
+  'Enter the 6-digit code Obico shows': '输入 Obico 显示的 6 位代码'
   Enter the IP address and port of your Spoolman server.: 输入 Spoolman 服务器的 IP 地址和端口。
+  'Enter the Obico server''s address, for example 192.168.1.20:3334': '输入 Obico 服务器地址，例如 192.168.1.20:3334'
   Entry: '入口'
   Entry Sensor: 入口传感器
   Entry to Extruder: '入口至挤出机'
@@ -1448,6 +1468,7 @@ translations:
   Fans: 风扇
   Fans besides the part cooling fan. Control them on the Fans screen.: '除模型冷却风扇外的其他风扇。在风扇界面控制。'
   Farther: 更远
+  'Fault: {}': '故障：{}'
   Favorites: '收藏'
   Feature not available: 功能不可用
   'Features: ': '特性: '
@@ -1555,12 +1576,15 @@ translations:
   Finishing up...: 即将完成...
   Fireflies: 萤火虫
   Fireworks: 烟花
+  'Firmware': '固件'
   Firmware Restart: 固件重启
+  'Firmware Update': '固件更新'
   Firmware reports no bypass. Enable if you feed filament straight to the extruder: 固件报告未配置旁路。如果您将耗材直接送入挤出机，请启用此选项
   Firmware restart: 固件重启
   'Firmware restart failed: {}': '固件重启失败: {}'
   Firmware restarting...: 固件重启中...
   Firmware saved X = Y's value; the measured X result was discarded: 固件将 X 轴保存为 Y 轴的值；实测的 X 轴结果已被丢弃
+  'Firmware {}': '固件 {}'
   Fit how the part fan cools the nozzle: 测定模型风扇对喷嘴的冷却效果
   Fit the heater model with the part fan off: 在模型风扇关闭时测定加热器模型
   Fit the induction heater's safety model: 测定感应加热器的安全模型
@@ -1808,6 +1832,7 @@ translations:
   : '按住多久才算长按（毫秒）。若编辑模式等误触发，请调大'
   How many labels to print: 打印多少张标签
   How much a load pushes through the nozzle: '装载时从喷嘴挤出多少耗材'
+  'How much filament each nozzle primes before a print': '每个喷嘴在打印前预挤出的耗材量'
   How the Jog tab arranges its buttons: '点动页按钮的排列方式'
   ? How the printer's axes are driven, as its Klipper config declares it. HelixScreen uses it to decide how homing works and which belt and motion tools apply.
   : '打印机各轴的驱动方式,取自其 Klipper 配置。HelixScreen 据此决定归零方式,以及适用哪些皮带和运动工具。'
@@ -1818,6 +1843,7 @@ translations:
   Humidity: 湿度
   Humidity inside the enclosure: 腔体内的湿度
   Humidity Sensors: 湿度传感器
+  'Humidity sensor': '湿度传感器'
   Hyperlapse: 延时摄影
   Hyperlapse captures frames at fixed time intervals. Good for very long prints.: 延时拍摄以固定时间间隔捕获帧。适合超长时间打印。
   Hyperspace: 超空间
@@ -1882,6 +1908,7 @@ translations:
   Install script not found. Use the remote install command instead.: 未找到安装脚本。请改用远程安装命令。
   'Install the HelixPrint plugin to enable fast G-code modifications. Run this command via SSH on your printer:': 安装
     HelixPrint 插件以启用快速 G-code 修改。通过 SSH 在打印机上运行此命令：
+  'Install the dryer firmware the printer holds? The dryer restarts and takes about 30 seconds.': '安装打印机中保存的烘干机固件？烘干机将重启，约需 30 秒。'
   ? "Install the timelapse plugin via SSH,\nthen tap \"Check Again\"."
   : "通过SSH安装延时摄影插件，\n然后点击\"重新检查\"。"
   Install timelapse plugin: 安装延时摄影插件
@@ -1893,6 +1920,7 @@ translations:
   Installation timed out: 安装超时
   Installation timed out. The script may be stuck.: 安装超时。脚本可能已卡住。
   Installed: '已安装'
+  'Installing {} of {}: {}': '正在安装 {} / {}：{}'
   Installing...: 正在安装...
   Intensity: 强度
   Interactive calibration for all lanes: '所有耗材通道的交互式校准'
@@ -1954,6 +1982,7 @@ translations:
   Keep clear of the printer while the toolhead is moving: 工具头移动时请远离打印机
   Keep current: 保留当前
   Keep current ({}): 保持当前值 ({})
+  'Keep dry': '保持干燥'
   Keep hands clear except when asked. The printer moves on its own.: 除提示时外请让手远离打印机。打印机会自行移动。
   Keep hands clear. The printer moves on its own.: 请勿将手靠近。打印机会自行移动。
 
@@ -1961,6 +1990,7 @@ translations:
   Keep the bypass spool visible when bypass is off: 旁路关闭时保持料盘可见
   Keep Tuning: "继续调整"
   Keep waiting: '继续等待'
+  'Keeping dry': '保持干燥中'
   Kick away: '拨除废料'
   Kinematics: 运动学
   ? Klippain Shake&Tune macros are installed on the printer. HelixScreen detects them but does not use them; run them from Mainsail or Fluidd.
@@ -2065,8 +2095,13 @@ translations:
   Line {} calls {}, which this printer treats as an emergency stop. Re-slice the file with a profile made for this printer.: '第 {} 行调用 {}，此打印机将其视为紧急停止。请使用为此打印机制作的配置重新切片该文件。'
   Linear rails: '直线导轨'
   Linear rails interval: '直线导轨间隔'
+  'Link': '关联'
   Link Spools from Tags: '通过标签关联料盘'
   Link a slot to the Spoolman spool its tag names: '将槽位关联到其标签指定的 Spoolman 料盘'
+  'Link this printer to an Obico server': '将此打印机关联到 Obico 服务器'
+  'Linked to {}': '已关联到 {}'
+  'Linking to {}': '正在关联到 {}'
+  'Linking...': '正在关联...'
   List the shared screen with this printer's webcams: '在此打印机的摄像头列表中显示共享屏幕'
   Listen to all theme sounds: 试听所有主题声音
   Live Z-offset, with baby steps and Save: 实时 Z 偏移，支持微调与保存
@@ -2088,6 +2123,8 @@ translations:
   Load filament to the toolhead, then tap Resume.: '请将耗材装载到工具头，然后点按恢复。'
   Load into which tool?: '装入哪个工具？'
   Load it in the filament panel, then tap Resume.: '请在耗材面板中装载，然后点按恢复。'
+  'Load length (mm)': '装载长度 (mm)'
+  'Load length must be 1-500 mm': '装载长度必须为 1-500 mm'
   Load or unload filament.: 装载或卸载耗材。
   Load Profile: '加载配置'
   Load the required filaments or start anyway?: 加载所需耗材还是直接开始？
@@ -2184,6 +2221,7 @@ translations:
   Macros installed. Restart Klipper after the print to activate them.: '宏已安装。打印结束后重启 Klipper 即可启用。'
   Macros updated. Restart Klipper after the print to activate them.: '宏已更新。打印结束后重启 Klipper 即可启用。'
   'Macros, G-code console, calibration tools (PID, input shaper, z-offset), firmware updates, and developer utilities.': 宏、G-code 控制台、校准工具（PID、输入整形、Z 偏移）、固件更新以及开发者实用工具。
+  'Made by': '制作者'
   Main LED Strip: 主 LED 灯带
   Maintaining: 保持中
   Maintenance: '维护'
@@ -2265,6 +2303,7 @@ translations:
   Memory: 内存
   Memory (MB): 内存 (MB)
   Memory Snapshot: 内存快照
+  'Mention waiting updates in the console. Nothing installs on its own.': '在控制台中提示待安装的更新。不会自动安装任何内容。'
   Mesh saved as '{}': 网格已保存为 '{}'
   Method: 方法
   Min: 最小
@@ -2511,9 +2550,11 @@ translations:
   Not Now: 暂不
   Not Supported: '不支持'
   Not added: 未添加
+  'Not available': '不可用'
   Not available here. Update from a terminal.: 此处不可用。请通过终端更新。
   Not available now: 当前不可用
   Not available on Android: Android 上不可用
+  'Not available while printing': '打印时不可用'
   Not calibrated: 未校准
   Not configured: 未配置
   Not connected: 未连接
@@ -2526,6 +2567,7 @@ translations:
   Not enough frequency data from the sweeps. Try again.: '扫频得到的频率数据不足，请重试。'
   Not enough room for this widget. Rearrange or remove widgets to make space.: 没有足够的空间放置此小组件。请重新排列或移除小组件以腾出空间。
   'Not in your spools? Set it up': 不在您的料盘中？立即设置
+  'Not linked': '未关联'
   Not now: 暂不
   Not turned: '未转动'
   Not set: 未设置
@@ -2583,6 +2625,7 @@ translations:
   'ON: {} | OFF: {}': '开: {} | 关: {}'
   OS: OS
   'OS: ': '操作系统: '
+  'Obico': 'Obico'
   Object: '对象'
   Object picks apply only to prints started now: '对象选择仅适用于现在开始的打印'
   Object positions unavailable: 对象位置不可用
@@ -2600,6 +2643,7 @@ translations:
   "Old setting on today's data: {} residual - now: {}": 旧设置（今日数据）：残余 {} — 当前：{}
   'On': 开
   On and Off macros must be different: 开和关的宏必须不同
+  'On your Obico server choose Link New Printer, then enter the server''s address and the 6-digit code it shows.': '在 Obico 服务器上选择 Link New Printer，然后输入服务器地址和显示的 6 位代码。'
   On-screen Alerts: '屏幕提醒'
   On/Off: 开/关
   On/Off (state-aware): 开/关（状态跟踪）
@@ -2825,6 +2869,10 @@ translations:
   Previous: 上一步
   Price: 价格
   Primary: 主要
+  'Prime': '预挤出'
+  'Prime each nozzle and wipe it before a print. Saved in the printer and shared with every app.': '打印前为每个喷嘴预挤出并擦拭。保存在打印机中，所有应用共用。'
+  'Prime length (mm)': '预挤出长度 (mm)'
+  'Prime length must be 1-500 mm': '预挤出长度必须为 1-500 mm'
   Priming nozzle...: 正在预挤喷嘴...
   Priming...: 正在预挤...
   Print: 打印
@@ -3449,6 +3497,7 @@ translations:
   Sensors that detect filament running out or jamming. Set what each one does in the sensor settings.: '检测耗材用尽或卡住的传感器。在传感器设置中设定各自的动作。'
   Sensors that measure the filament diameter as it feeds. Configure them in the sensor settings.: '测量送料时耗材直径的传感器。在传感器设置中配置。'
   Separate on/off macros. HelixScreen tracks the state.: 独立的开/关宏。HelixScreen 跟踪状态。
+  'Server': '服务器'
   Server Setup: 服务器设置
   Server-side edits: '服务器端编辑'
   Service hours for the filter, nozzle, and rails: '过滤器、喷嘴和导轨的使用小时数'
@@ -3777,6 +3826,7 @@ translations:
   Target Version: 目标版本
   Target humidity: 目标湿度
   Target temperature: 目标温度
+  'Target {}°C': '目标 {}°C'
   Telemetry: 遥测
   Telemetry Data: 遥测数据
   Telemetry Disabled: 遥测已禁用
@@ -3792,6 +3842,7 @@ translations:
   Temperature Sensors: '温度传感器'
   Temperature and humidity sensor not responding: 温湿度传感器无响应
   Temperature control optimized for {} at {}°C.: '已针对 {} 在 {}°C 下优化温度控制。'
+  'Temperature sensor': '温度传感器'
   Temperatures: 温度
   Temperatures plotted over time: 温度随时间的变化曲线
   Temperatures saved: 温度已保存
@@ -3866,6 +3917,10 @@ translations:
   The controller boards Klipper runs on. See their load in the system settings.: '运行 Klipper 的控制板。在系统设置中查看其负载。'
   The cutter blade didn't return — check for filament wrapped around the cutting mechanism: 切刀未复位。请检查切刀机构上是否缠绕耗材
   The cutter is out of alignment — recalibrate with CALIBRATE_CUT_POS: 切刀未对准。请使用 CALIBRATE_CUT_POS 重新校准
+  'The dryer has not reported its presets yet.': '烘干机尚未报告其预设。'
+  'The dryer is in its bootloader. Install its firmware to bring it back.': '烘干机处于引导加载程序中。安装其固件以恢复。'
+  'The dryer preset {} cannot be started from here.': '无法从此处启动烘干机预设 {}。'
+  'The dryer reports a fault with its display.': '烘干机报告其显示屏故障。'
   ? The exact stopping point could not be found. The print resumes at the start of the next layer and skips the rest of this one.
   : 未找到确切的停止点。打印将从下一层开头恢复，并跳过本层剩余部分。
   The extruder cannot pull it smoothly. Check the spool for a tangle or knot, and the PTFE tube for a severe bend: 挤出机无法顺畅拉动。请检查料盘是否缠绕或打结，以及 PTFE 管是否严重弯折
@@ -3874,6 +3929,7 @@ translations:
   The filament may not have fully retracted — try again or manually pull: 耗材可能未完全回抽。请重试或手动抽出
   The filament system needs attention: '耗材系统需要处理'
   The filament system reported an error: 耗材系统报告错误
+  'The firmware this screen runs on': '此屏幕运行的固件'
   The gap didn't close (moved {:.1f} Hz). Try a bigger turn.: "差距没有缩小(移动了 {:.1f} Hz)。请转得更多一些。"
   The gap grew after loosening {0}. Check you turned {0}'s tensioner.: "放松 {0} 后差距变大了。请确认转动的是 {0} 的张紧器。"
   The gap grew after tightening {0}. Check you turned {0}'s tensioner.: "拉紧 {0} 后差距变大了。请确认转动的是 {0} 的张紧器。"
@@ -3967,6 +4023,7 @@ translations:
   The printer rejected the filament configuration. The print was not started.: 打印机拒绝了该耗材配置。打印未启动。
   The printer reports measured fan speeds. HelixScreen shows them on the Fans screen.: '打印机会报告测得的风扇转速。HelixScreen 在风扇界面显示。'
   The printer reports no lane record, so only clearing the extruder can unload it.: '打印机没有耗材通道记录，所以只能通过清空挤出机来卸载。'
+  'The printer stops reporting to the Obico server until it is linked again with a new code.': '在使用新代码重新关联之前，打印机将停止向 Obico 服务器报告。'
   The printer swaps between several toolheads. Manage the tools on the filament system screen.: '打印机在多个工具头之间切换。在耗材系统界面管理工具。'
   The printer's firmware chooses where to switch on runout: 耗材用尽时切换到哪里由打印机固件自行选择
   The requested position is outside the printer's bounds: '请求的位置超出打印机范围'
@@ -4209,6 +4266,7 @@ translations:
   Tune: 调优
   Tune Belts: "调整皮带"
   Tune the motors to remove fine vertical lines: '调整电机以消除细小的垂直纹路'
+  'Tune when drying finishes': '烘干完成提示音'
   Tuner: 调校
   Tuning tower enabled - start a print to test: 调优塔已启用 - 开始打印以测试
   Turbo: 极速
@@ -4306,6 +4364,7 @@ translations:
   Update: 更新
   Update Available: 有可用更新
   Update Channel: 更新通道
+  'Update Dryer Firmware?': '更新烘干机固件？'
   Update Failed: 更新失败
   Update Helper Macros: '更新帮助宏'
   Update Helper Macros?: '更新帮助宏？'
@@ -4313,9 +4372,11 @@ translations:
   Update from a Terminal: 通过终端更新
   Update installed!: 更新已安装！
   'Update the INDX heater model too? {} now holds {}: density {:.2f}, heat capacity {:.2f}.': 同时更新INDX加热器模型？{}现在装的是{}：密度 {:.2f}，热容 {:.2f}。
+  'Update the dryer from {} to {}? The dryer restarts and takes about 30 seconds.': '将烘干机从 {} 更新到 {}？烘干机将重启，约需 30 秒。'
   Update your security PIN: 更新您的安全 PIN
   Updates: 更新
   Updating Configuration...: 正在更新配置...
+  'Updating firmware {}%': '正在更新固件 {}%'
   Upgrade to AFC 1.2.0 or newer for multi-color spools. It also adds filament names, which otherwise need Spoolman.: 升级到 AFC 1.2.0 或更高版本即可使用多色料盘。它还会添加耗材名称，否则需要 Spoolman 提供。
   Upload: 上传
   Upload Debug Bundle: 上传调试捆绑包
@@ -4408,6 +4469,7 @@ translations:
   Watch which motor turns: "看看哪个电机在转动"
   Weak battery: 电池电量低
   Webcam: 摄像头
+  'Website': '网站'
   Website (optional): 网站（可选）
   Week: 周
   ? Weight data is synced from Spoolman to display remaining filament. Changes are
@@ -4667,6 +4729,7 @@ translations:
   '{} Tools': '{} 个工具'
   '{} and {}': '{} 和 {}'
   '{} and {} are both mapped here': '{} 和 {} 都映射到这里'
+  '{} at {}°C': '{}，{}°C'
   '{} available': '{} 可用'
   '{} axes homed': '{} 轴已归位'
   '{} axis homed': '{} 轴已归位'
@@ -4736,6 +4799,7 @@ translations:
   '{} turn': "{} 圈"
   '{} turns': "{} 圈"
   '{} updated': '{} 已更新'
+  '{} updates are waiting. Tap to install.': '有 {} 个更新待安装。点按安装。'
   '{} widgets': '{} 个小组件'
   '{} width sensor': '{} 宽度传感器'
   ? '{} will switch to a slot whose filament type AND color both match the active spool and whose own port sensor reads filament present.'
@@ -4759,6 +4823,8 @@ translations:
   'Reset to tag': '恢复标签值'
   'Save the changes to this spool?': '保存此料盘的更改？'
   'This doesn''t match the linked Spoolman spool. Update it in Spoolman, or unlink and keep it on this slot?': '与关联的 Spoolman 料盘不匹配。在 Spoolman 中更新，还是取消关联并保留在此料位？'
+  'Unlink': '取消关联'
+  'Unlink Obico?': '取消关联 Obico？'
   'Unlink, keep on this slot': '取消关联，保留在此料位'
   'Unsaved changes': '未保存的更改'
   Update heater model?: 更新加热器模型？

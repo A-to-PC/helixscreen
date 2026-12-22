@@ -33,7 +33,7 @@ struct ControlButtonsFixture : LVGLTestFixture {
     }
 };
 
-int read_int(const char* name) {
+int read_subject_int(const char* name) {
     return lv_subject_get_int(lv_xml_get_subject(nullptr, name));
 }
 std::string read_str(const char* name) {
@@ -65,8 +65,8 @@ TEST_CASE_METHOD(ControlButtonsFixture, "primary label tracks print state",
     REQUIRE(read_str("print_control_primary_label") == "Resume");
     set_print_state(helix::PrintJobState::STANDBY);
     REQUIRE(read_str("print_control_primary_label") == "Pause");
-    REQUIRE(read_int("print_control_primary_enabled") == 0);
-    REQUIRE(read_int("print_control_stop_enabled") == 0);
+    REQUIRE(read_subject_int("print_control_primary_enabled") == 0);
+    REQUIRE(read_subject_int("print_control_stop_enabled") == 0);
 }
 
 // Enable state depends on StandardMacros slot availability. In the unit-test
@@ -79,10 +79,10 @@ TEST_CASE_METHOD(ControlButtonsFixture, "primary label tracks print state",
 TEST_CASE_METHOD(ControlButtonsFixture, "primary disabled when macro slots empty",
                  "[print_control][slow]") {
     set_print_state(helix::PrintJobState::PRINTING);
-    REQUIRE(read_int("print_control_primary_enabled") == 0);
-    REQUIRE(read_int("print_control_stop_enabled") == 0);
+    REQUIRE(read_subject_int("print_control_primary_enabled") == 0);
+    REQUIRE(read_subject_int("print_control_stop_enabled") == 0);
     set_print_state(helix::PrintJobState::PAUSED);
-    REQUIRE(read_int("print_control_primary_enabled") == 0);
+    REQUIRE(read_subject_int("print_control_primary_enabled") == 0);
 }
 
 // Optimistic pending action drives the icon/label to the "...ing" form and
@@ -91,13 +91,14 @@ TEST_CASE_METHOD(ControlButtonsFixture, "pending action publishes hourglass stat
                  "[print_control][slow]") {
     set_print_state(helix::PrintJobState::PRINTING);
     helix::ui::PrintControlButtonsTestAccess::set_pending(helix::ui::PendingAction::Pausing);
-    REQUIRE(read_int("print_pending_action") ==
+    REQUIRE(read_subject_int("print_pending_action") ==
             static_cast<int>(helix::ui::PendingAction::Pausing));
     REQUIRE(read_str("print_control_primary_label") == "Pausing...");
 
     // A real state change is authoritative and clears the optimistic pending.
     set_print_state(helix::PrintJobState::PAUSED);
-    REQUIRE(read_int("print_pending_action") == static_cast<int>(helix::ui::PendingAction::None));
+    REQUIRE(read_subject_int("print_pending_action") ==
+            static_cast<int>(helix::ui::PendingAction::None));
     REQUIRE(read_str("print_control_primary_label") == "Resume");
 }
 
@@ -110,12 +111,12 @@ TEST_CASE_METHOD(ControlButtonsFixture, "pending action set then cleared on stat
 
     set_print_state(helix::PrintJobState::PRINTING);
     PrintControlButtonsTestAccess::set_pending(PendingAction::Pausing);
-    REQUIRE(read_int("print_pending_action") == static_cast<int>(PendingAction::Pausing));
+    REQUIRE(read_subject_int("print_pending_action") == static_cast<int>(PendingAction::Pausing));
     REQUIRE(read_str("print_control_primary_label") == "Pausing...");
-    REQUIRE(read_int("print_control_primary_enabled") == 0); // disabled in flight
+    REQUIRE(read_subject_int("print_control_primary_enabled") == 0); // disabled in flight
 
     set_print_state(helix::PrintJobState::PAUSED); // real state arrives -> observer clears pending
-    REQUIRE(read_int("print_pending_action") == static_cast<int>(PendingAction::None));
+    REQUIRE(read_subject_int("print_pending_action") == static_cast<int>(PendingAction::None));
     REQUIRE(read_str("print_control_primary_label") == "Resume");
 }
 
@@ -137,7 +138,7 @@ TEST_CASE_METHOD(ControlButtonsFixture, "klipper error releases a pending resume
     set_print_state(helix::PrintJobState::PAUSED);
     PrintControlButtonsTestAccess::set_pending(PendingAction::Resuming);
     REQUIRE(read_str("print_control_primary_label") == "Resuming...");
-    REQUIRE(read_int("print_control_primary_enabled") == 0);
+    REQUIRE(read_subject_int("print_control_primary_enabled") == 0);
 
     // The `!!` line Klipper actually emitted on the reporter's AD5X.
     PrintControlButtons::instance().notify_printer_error(
@@ -145,7 +146,7 @@ TEST_CASE_METHOD(ControlButtonsFixture, "klipper error releases a pending resume
         "please load it and press RESUME");
 
     REQUIRE(PrintControlButtonsTestAccess::pending() == PendingAction::None);
-    REQUIRE(read_int("print_pending_action") == static_cast<int>(PendingAction::None));
+    REQUIRE(read_subject_int("print_pending_action") == static_cast<int>(PendingAction::None));
     // Back to the actionable label. primary_enabled is NOT asserted here: this
     // harness runs no printer discovery, so the Resume macro slot is empty and
     // the enable term is pinned to 0 regardless (see "primary disabled when

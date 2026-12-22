@@ -97,6 +97,7 @@ translations:
   1 print: '1 Druck'
   1 profile: '1 Profil'
   '1 unit': '1 Einheit'
+  '1 update is waiting. Tap to install.': '1 Update wartet. Zum Installieren tippen.'
   1. Each nozzle is heated, wiped and parked at the front for you to brush clean: 1. Jede Düse wird aufgeheizt, abgewischt und vorne geparkt, damit du sie sauber bürsten kannst
   1. Printer homes all axes (~1 minute): 1. Drucker referenziert alle Achsen (~1 Minute)
   1. Printer homes and probes the bed: 1. Drucker referenziert und prüft das Bett
@@ -110,6 +111,7 @@ translations:
   170-300 °C: '170-300 °C'
   180°: 180°
   180° Upside Down: 180° kopfüber
+  192.168.1.20:3334: 192.168.1.20:3334
   2 min: '2 Min'
   2 minutes: 2 Minuten
   2. Jog Y until the nozzle is centered over the chute opening: 2. Y verfahren, bis die Düse mittig über der Rinnenöffnung steht
@@ -226,6 +228,8 @@ translations:
   Aborting AFC operation...: AFC-Vorgang wird abgebrochen...
   Aborting...: Wird abgebrochen...
   About: Info
+  'About Firmware': 'Über die Firmware'
+  'About HelixScreen': 'Über HelixScreen'
   Above target: Über dem Ziel
   Accel to Decel: Beschl. zu Verzög.
   Acceleration to deceleration limit (mm/s²): Beschleunigung zu Verzögerung Limit
@@ -516,6 +520,7 @@ translations:
   Buffer: Puffer
   Buffer Status: Pufferstatus
   Buffer tube problem: Problem mit dem Pufferschlauch
+  'Build': 'Build'
   Build Volume: 'Bauraum'
   'Build Volume: ': 'Bauraum: '
   'Building preview: %d%%': 'Vorschau wird erstellt: %d%%'
@@ -553,6 +558,8 @@ translations:
   CONFIGURATION: KONFIGURATION
   CONNECTION TYPE: VERBINDUNGSTYP
   CONTROLLABLE FANS: STEUERBARE LÜFTER
+  'Could not start drying: {}': 'Trocknen konnte nicht gestartet werden: {}'
+  'Could not stop drying: {}': 'Trocknen konnte nicht gestoppt werden: {}'
   Could not turn the heaters off: Die Heizungen konnten nicht ausgeschaltet werden
   CPU: CPU
   'CPU: ': 'CPU: '
@@ -695,6 +702,7 @@ translations:
   Chamber heating to %d°C...: Kammer heizt auf %d°C auf...
   Chamber target set to {}°C: Kammer-Ziel auf {}°C gesetzt
   Chamber temp must be 0-%d°C: Kammertemperatur muss 0-%d°C betragen
+  'Chamber {}': 'Kammer {}'
   Change: Ändern
   Change Address: Adresse ändern
   Change Blade: 'Klinge wechseln'
@@ -721,6 +729,7 @@ translations:
   Check filament: Filament prüfen
   Check for Updates: Nach Updates suchen
   Check Slot: Slot prüfen
+  'Check for Updates Automatically': 'Automatisch nach Updates suchen'
   Check slot failed: Slot prüfen fehlgeschlagen
   Check Slots: Slots prüfen
   Check slots failed: Slots prüfen fehlgeschlagen
@@ -989,7 +998,9 @@ translations:
   Unload stopped: Entladen gestoppt
   "User Guide": "Benutzerhandbuch"
   '{} could not be checked from Home - review it and tap Print': '{} konnte von der Startseite aus nicht geprüft werden – prüfe die Datei und tippe auf Drucken'
+  'Could not change keep dry: {}': 'Trocken halten konnte nicht geändert werden: {}'
   Could not change printer.cfg: printer.cfg konnte nicht geändert werden
+  'Could not change the dryer sound: {}': 'Ton des Trockners konnte nicht geändert werden: {}'
   ? "Could not check webcam status.\nCheck printer connection."
   : "Webcam-Status konnte nicht geprüft werden.\nDruckerverbindung prüfen."
   Could not confirm cancel: Abbruch konnte nicht bestätigt werden
@@ -1005,6 +1016,7 @@ translations:
 
   Could not open a browser for the update: Browser für das Update konnte nicht geöffnet werden
   Could not parse tips database: Tipps-Datenbank konnte nicht ausgelesen werden
+  'Could not pause drying: {}': 'Trocknen konnte nicht pausiert werden: {}'
   Could not reach Spoolman at: 'Spoolman nicht erreichbar unter:'
   Could not read the printer's storage: 'Der Speicher des Druckers konnte nicht gelesen werden'
   Could not read the screw adjustments from the printer: Schraubeneinstellungen konnten nicht vom Drucker gelesen werden
@@ -1012,6 +1024,7 @@ translations:
   Could not reset the printer image tags: Bildmarkierungen konnten nicht zurückgesetzt werden
   Could not resolve printer RFCOMM channel: RFCOMM-Kanal des Druckers konnte nicht
     ermittelt werden
+  'Could not resume drying: {}': 'Trocknen konnte nicht fortgesetzt werden: {}'
   Could not save filament: Filament konnte nicht gespeichert werden
   Could not save the drying state: Trocknungsstatus konnte nicht gespeichert werden
 
@@ -1025,6 +1038,7 @@ translations:
   Could not start Bluetooth discovery: Bluetooth-Erkennung konnte nicht gestartet
     werden
   Could not update filaments: Filamente konnten nicht aktualisiert werden
+  'Could not update the dryer firmware: {}': 'Firmware des Trockners konnte nicht aktualisiert werden: {}'
   Could not verify Spoolman status. Moonraker may still be restarting.: Spoolman-Status
     konnte nicht überprüft werden. Moonraker startet möglicherweise noch neu.
   Couldn't assign the tool: Werkzeug konnte nicht zugewiesen werden
@@ -1189,6 +1203,7 @@ translations:
   Door Open: Tür offen
   'Door opened during print: {}': 'Tür während des Drucks geöffnet: {}'
   Door switches, buttons, and other on/off inputs: Türschalter, Taster und andere Ein/Aus-Eingänge
+  'Download and install the waiting firmware update? The row below the button reports progress.': 'Das wartende Firmware-Update herunterladen und installieren? Die Zeile unter der Schaltfläche zeigt den Fortschritt.'
   Download update?: Update herunterladen?
   Download v{}?: v{} herunterladen?
   Downloading...: Wird heruntergeladen...
@@ -1198,10 +1213,13 @@ translations:
   Drive Cal: Antriebs-Kal.
   Drop shadow strength (0 = disabled): Schattenstärke (0 = deaktiviert)
   Dry: Trocknen
+  'Dry Both Chambers': 'Beide Kammern trocknen'
+  'Dry Chamber {}': 'Kammer {} trocknen'
   Dry Filament: Filament trocknen
 
   Dry Filament on the Bed: Filament auf dem Heizbett trocknen
 
+  'Dry both': 'Beide trocknen'
   Dry spools on the heated bed: Spulen auf dem Heizbett trocknen
 
   Dryer already running: 'Trockner läuft bereits'
@@ -1312,8 +1330,10 @@ translations:
   Enter network name: Netzwerknamen eingeben
   Enter password: Passwort eingeben
   Enter printer IP address first: Zuerst Drucker-IP-Adresse eingeben
+  'Enter the 6-digit code Obico shows': 'Den 6-stelligen Code eingeben, den Obico anzeigt'
   Enter the IP address and port of your Spoolman server.: Geben Sie die IP-Adresse
     und den Port Ihres Spoolman-Servers ein.
+  'Enter the Obico server''s address, for example 192.168.1.20:3334': 'Adresse des Obico-Servers eingeben, zum Beispiel 192.168.1.20:3334'
   Entry: 'Eingang'
   Entry Sensor: Eingangssensor
   Entry to Extruder: 'Eingang zum Extruder'
@@ -1546,6 +1566,7 @@ translations:
   Fans: Lüfter
   Fans besides the part cooling fan. Control them on the Fans screen.: 'Lüfter außer dem Bauteillüfter. Steuere sie im Lüfter-Bildschirm.'
   Farther: Weiter
+  'Fault: {}': 'Fehler: {}'
   Favorites: 'Favoriten'
   Feature not available: Funktion nicht verfügbar
   'Features: ': 'Funktionen: '
@@ -1655,12 +1676,15 @@ translations:
   Finishing up...: Wird abgeschlossen...
   Fireflies: Glühwürmchen
   Fireworks: Feuerwerk
+  'Firmware': 'Firmware'
   Firmware Restart: Firmware-Neustart
+  'Firmware Update': 'Firmware-Update'
   Firmware reports no bypass. Enable if you feed filament straight to the extruder: Firmware meldet keinen Bypass. Aktivieren Sie dies, wenn Sie das Filament direkt zum Extruder führen
   Firmware restart: Firmware-Neustart
   'Firmware restart failed: {}': 'Firmware-Neustart fehlgeschlagen: {}'
   Firmware restarting...: Firmware wird neu gestartet...
   Firmware saved X = Y's value; the measured X result was discarded: Die Firmware hat X mit dem Wert von Y gespeichert; das gemessene X-Ergebnis wurde verworfen
+  'Firmware {}': 'Firmware {}'
   Fit how the part fan cools the nozzle: Ermitteln, wie der Bauteillüfter die Düse kühlt
   Fit the heater model with the part fan off: Heizungsmodell bei ausgeschaltetem Bauteillüfter ermitteln
   Fit the induction heater's safety model: Sicherheitsmodell der Induktionsheizung ermitteln
@@ -1918,6 +1942,7 @@ translations:
   : 'Wie lange gedrückt werden muss, damit es als langes Drücken zählt, in ms (erhöhen, wenn der Bearbeitungsmodus oder andere Aktionen versehentlich auslösen)'
   How many labels to print: Wie viele Etiketten drucken
   How much a load pushes through the nozzle: 'Wie viel ein Ladevorgang durch die Düse drückt'
+  'How much filament each nozzle primes before a print': 'Wie viel Filament jede Düse vor einem Druck vorspült'
   How the Jog tab arranges its buttons: 'Wie der Verfahren-Tab seine Tasten anordnet'
   ? How the printer's axes are driven, as its Klipper config declares it. HelixScreen uses it to decide how homing works and which belt and motion tools apply.
   : 'Wie die Achsen des Druckers angetrieben werden, so wie die Klipper-Konfiguration es angibt. HelixScreen entscheidet damit, wie das Homing funktioniert und welche Riemen- und Bewegungswerkzeuge passen.'
@@ -1928,6 +1953,7 @@ translations:
   Humidity: Feuchtigkeit
   Humidity inside the enclosure: Feuchtigkeit in der Kammer
   Humidity Sensors: Feuchtigkeitssensoren
+  'Humidity sensor': 'Feuchtigkeitssensor'
   Hyperlapse: Hyperlapse
   Hyperlapse captures frames at fixed time intervals. Good for very long prints.: Hyperlapse
     erfasst Bilder in festen Zeitintervallen. Gut für sehr lange Drucke.
@@ -2001,6 +2027,7 @@ translations:
   'Install the HelixPrint plugin to enable fast G-code modifications. Run this command via SSH on your printer:': 'Installieren
     Sie das HelixPrint-Plugin für schnelle G-Code-Modifikationen. Führen Sie diesen
     Befehl per SSH auf Ihrem Drucker aus:'
+  'Install the dryer firmware the printer holds? The dryer restarts and takes about 30 seconds.': 'Die im Drucker gespeicherte Trockner-Firmware installieren? Der Trockner startet neu, das dauert etwa 30 Sekunden.'
   ? "Install the timelapse plugin via SSH,\nthen tap \"Check Again\"."
   : "Zeitraffer-Plugin per SSH installieren,\ndann auf \"Erneut prüfen\" tippen."
   Install timelapse plugin: Zeitraffer-Plugin installieren
@@ -2014,6 +2041,7 @@ translations:
   Installation timed out. The script may be stuck.: Installation – Zeitüberschreitung.
     Das Skript hängt möglicherweise.
   Installed: 'Installiert'
+  'Installing {} of {}: {}': 'Installiere {} von {}: {}'
   Installing...: Installiere...
   Intensity: Intensität
   Interactive calibration for all lanes: 'Interaktive Kalibrierung für alle Spuren'
@@ -2077,6 +2105,7 @@ translations:
   Keep clear of the printer while the toolhead is moving: Abstand zum Drucker halten, während sich der Werkzeugkopf bewegt
   Keep current: Aktuelle behalten
   Keep current ({}): Aktuellen behalten ({})
+  'Keep dry': 'Trocken halten'
   Keep hands clear except when asked. The printer moves on its own.: Halte die Hände fern, außer wenn du dazu aufgefordert wirst. Der Drucker bewegt sich selbstständig.
   Keep hands clear. The printer moves on its own.: Hände fernhalten. Der Drucker bewegt sich von selbst.
 
@@ -2084,6 +2113,7 @@ translations:
   Keep the bypass spool visible when bypass is off: Bypass-Spule sichtbar halten, wenn Bypass deaktiviert ist
   Keep Tuning: "Weiter einstellen"
   Keep waiting: 'Weiter warten'
+  'Keeping dry': 'Trocken halten'
   Kick away: 'Wegschieben'
   Kinematics: Kinematik
   ? Klippain Shake&Tune macros are installed on the printer. HelixScreen detects them but does not use them; run them from Mainsail or Fluidd.
@@ -2198,8 +2228,13 @@ translations:
   Line {} calls {}, which this printer treats as an emergency stop. Re-slice the file with a profile made for this printer.: 'Zeile {} ruft {} auf, das dieser Drucker als Notaus behandelt. Slicen Sie die Datei mit einem Profil für diesen Drucker neu.'
   Linear rails: 'Linearschienen'
   Linear rails interval: 'Intervall Linearschienen'
+  'Link': 'Verbinden'
   Link Spools from Tags: 'Spulen über Tags verknüpfen'
   Link a slot to the Spoolman spool its tag names: 'Einen Slot mit der Spoolman-Spule verknüpfen, die sein Tag nennt'
+  'Link this printer to an Obico server': 'Diesen Drucker mit einem Obico-Server verbinden'
+  'Linked to {}': 'Verbunden mit {}'
+  'Linking to {}': 'Verbinde mit {}'
+  'Linking...': 'Verbinde...'
   List the shared screen with this printer's webcams: 'Den geteilten Bildschirm bei den Webcams dieses Druckers aufführen'
   Listen to all theme sounds: Alle Themensounds anhören
   Live Z-offset, with baby steps and Save: Live-Z-Offset mit Feinjustierung und Speichern
@@ -2221,6 +2256,8 @@ translations:
   Load filament to the toolhead, then tap Resume.: 'Laden Sie Filament bis zum Werkzeugkopf und tippen Sie dann auf Fortsetzen.'
   Load into which tool?: 'In welches Werkzeug laden?'
   Load it in the filament panel, then tap Resume.: 'Laden Sie es im Filament-Panel und tippen Sie dann auf Fortsetzen.'
+  'Load length (mm)': 'Ladelänge (mm)'
+  'Load length must be 1-500 mm': 'Ladelänge muss 1-500 mm sein'
   Load or unload filament.: Filament laden oder entladen.
   Load Profile: 'Profil laden'
   Load the required filaments or start anyway?: Benötigte Filamente laden oder trotzdem
@@ -2322,6 +2359,7 @@ translations:
   Macros installed. Restart Klipper after the print to activate them.: 'Makros installiert. Starten Sie Klipper nach dem Druck neu, um sie zu aktivieren.'
   Macros updated. Restart Klipper after the print to activate them.: 'Makros aktualisiert. Starten Sie Klipper nach dem Druck neu, um sie zu aktivieren.'
   'Macros, G-code console, calibration tools (PID, input shaper, z-offset), firmware updates, and developer utilities.': 'Makros, G-Code-Konsole, Kalibrierungswerkzeuge (PID, Input Shaper, Z-Offset), Firmware-Updates und Entwicklerwerkzeuge.'
+  'Made by': 'Hergestellt von'
   Main LED Strip: Haupt-LED-Streifen
   Maintaining: Wird gehalten
   Maintenance: 'Wartung'
@@ -2404,6 +2442,7 @@ translations:
   Memory: Speicher
   Memory (MB): Speicher (MB)
   Memory Snapshot: Speicher-Momentaufnahme
+  'Mention waiting updates in the console. Nothing installs on its own.': 'Wartende Updates in der Konsole melden. Nichts wird von selbst installiert.'
   Mesh saved as '{}': Netz gespeichert als '{}'
   Method: Methode
   Min: Min
@@ -2660,9 +2699,11 @@ translations:
   Not Now: Nicht jetzt
   Not Supported: 'Nicht unterstützt'
   Not added: Nicht hinzugefügt
+  'Not available': 'Nicht verfügbar'
   Not available here. Update from a terminal.: Hier nicht verfügbar. Update über ein Terminal.
   Not available now: Derzeit nicht verfügbar
   Not available on Android: Auf Android nicht verfügbar
+  'Not available while printing': 'Während des Drucks nicht verfügbar'
   Not calibrated: Nicht kalibriert
   Not configured: Nicht konfiguriert
   Not connected: Nicht verbunden
@@ -2675,6 +2716,7 @@ translations:
   Not enough frequency data from the sweeps. Try again.: 'Nicht genügend Frequenzdaten aus den Messungen. Versuchen Sie es erneut.'
   Not enough room for this widget. Rearrange or remove widgets to make space.: Nicht genug Platz für dieses Widget. Ordnen Sie Widgets neu an oder entfernen Sie welche, um Platz zu schaffen.
   Not in your spools? Set it up: Nicht in Ihren Spulen? Einrichten
+  'Not linked': 'Nicht verbunden'
   Not now: Nicht jetzt
   Not turned: 'Ungedreht'
   Not set: Nicht festgelegt
@@ -2732,6 +2774,7 @@ translations:
   'ON: {} | OFF: {}': 'EIN: {} | AUS: {}'
   OS: OS
   'OS: ': 'OS: '
+  'Obico': 'Obico'
   Object: 'Objekt'
   Object picks apply only to prints started now: 'Objektauswahl gilt nur für jetzt gestartete Drucke'
   Object positions unavailable: Objektpositionen nicht verfügbar
@@ -2750,6 +2793,7 @@ translations:
   'On': Ein
   On and Off macros must be different: Ein- und Aus-Makros müssen unterschiedlich
     sein
+  'On your Obico server choose Link New Printer, then enter the server''s address and the 6-digit code it shows.': 'Auf deinem Obico-Server Link New Printer wählen, dann die Adresse des Servers und den angezeigten 6-stelligen Code eingeben.'
   On-screen Alerts: 'Bildschirmhinweise'
   On/Off: Ein/Aus
   On/Off (state-aware): Ein/Aus (zustandsbewusst)
@@ -2983,6 +3027,10 @@ translations:
   Previous: Zurück
   Price: Preis
   Primary: Primär
+  'Prime': 'Vorspülen'
+  'Prime each nozzle and wipe it before a print. Saved in the printer and shared with every app.': 'Jede Düse vor einem Druck vorspülen und abwischen. Im Drucker gespeichert und mit jeder App geteilt.'
+  'Prime length (mm)': 'Vorspüllänge (mm)'
+  'Prime length must be 1-500 mm': 'Vorspüllänge muss 1-500 mm sein'
   Priming nozzle...: Düse primen...
   Priming...: Primen...
   Print: Drucken
@@ -3649,6 +3697,7 @@ translations:
   Sensors that measure the filament diameter as it feeds. Configure them in the sensor settings.: 'Sensoren, die den Filamentdurchmesser beim Einzug messen. Konfiguriere sie in den Sensoreinstellungen.'
   Separate on/off macros. HelixScreen tracks the state.: Separate Ein-/Aus-Makros.
     HelixScreen verfolgt den Status.
+  'Server': 'Server'
   Server Setup: Server-Einrichtung
   Server-side edits: 'Bearbeitung auf dem Server'
   Service hours for the filter, nozzle, and rails: 'Wartungsstunden für Filter, Düse und Schienen'
@@ -3996,6 +4045,7 @@ translations:
   Target Version: Zielversion
   Target humidity: Zielfeuchtigkeit
   Target temperature: Zieltemperatur
+  'Target {}°C': 'Ziel {}°C'
   Telemetry: Telemetrie
   Telemetry Data: Telemetriedaten
   Telemetry Disabled: Telemetrie deaktiviert
@@ -4011,6 +4061,7 @@ translations:
   Temperature Sensors: 'Temperatursensoren'
   Temperature and humidity sensor not responding: Temperatur- und Feuchtigkeitssensor antwortet nicht
   Temperature control optimized for {} at {}°C.: 'Temperaturregelung für {} bei {}°C optimiert.'
+  'Temperature sensor': 'Temperatursensor'
   Temperatures: Temperaturen
   Temperatures plotted over time: Temperaturverlauf über die Zeit
   Temperatures saved: Temperaturen gespeichert
@@ -4089,6 +4140,10 @@ translations:
   The controller boards Klipper runs on. See their load in the system settings.: 'Die Steuerplatinen, auf denen Klipper läuft. Ihre Auslastung siehst du in den Systemeinstellungen.'
   The cutter blade didn't return — check for filament wrapped around the cutting mechanism: Die Schneidklinge ist nicht zurückgefahren. Prüfen, ob Filament um den Schneidmechanismus gewickelt ist
   The cutter is out of alignment — recalibrate with CALIBRATE_CUT_POS: Der Schneider ist verstellt. Mit CALIBRATE_CUT_POS neu kalibrieren
+  'The dryer has not reported its presets yet.': 'Der Trockner hat seine Voreinstellungen noch nicht gemeldet.'
+  'The dryer is in its bootloader. Install its firmware to bring it back.': 'Der Trockner ist im Bootloader. Installiere seine Firmware, um ihn zurückzuholen.'
+  'The dryer preset {} cannot be started from here.': 'Die Trockner-Voreinstellung {} kann hier nicht gestartet werden.'
+  'The dryer reports a fault with its display.': 'Der Trockner meldet einen Fehler an seiner Anzeige.'
   ? The exact stopping point could not be found. The print resumes at the start of the next layer and skips the rest of this one.
   : Die genaue Stoppstelle wurde nicht gefunden. Der Druck wird am Anfang der nächsten Schicht fortgesetzt und überspringt den Rest dieser Schicht.
   The extruder cannot pull it smoothly. Check the spool for a tangle or knot, and the PTFE tube for a severe bend: Der Extruder kann es nicht gleichmäßig fördern. Spule auf Verheddern oder Knoten prüfen und den PTFE-Schlauch auf starke Biegungen
@@ -4097,6 +4152,7 @@ translations:
   The filament may not have fully retracted — try again or manually pull: Das Filament wurde möglicherweise nicht vollständig eingezogen. Erneut versuchen oder von Hand ziehen
   The filament system needs attention: 'Das Filamentsystem erfordert Aufmerksamkeit'
   The filament system reported an error: Das Filamentsystem meldete einen Fehler
+  'The firmware this screen runs on': 'Die Firmware, auf der dieser Bildschirm läuft'
   The gap didn't close (moved {:.1f} Hz). Try a bigger turn.: "Der Abstand hat sich nicht verringert ({:.1f} Hz bewegt). Stärker drehen."
   The gap grew after loosening {0}. Check you turned {0}'s tensioner.: "Der Abstand wuchs nach dem Lockern von {0}. Prüfe, ob du den Spanner von {0} gedreht hast."
   The gap grew after tightening {0}. Check you turned {0}'s tensioner.: "Der Abstand wuchs nach dem Spannen von {0}. Prüfe, ob du den Spanner von {0} gedreht hast."
@@ -4199,6 +4255,7 @@ translations:
     Drucker hat die Filamentkonfiguration abgelehnt. Der Druck wurde nicht gestartet.
   The printer reports measured fan speeds. HelixScreen shows them on the Fans screen.: 'Der Drucker meldet gemessene Lüfterdrehzahlen. HelixScreen zeigt sie im Lüfter-Bildschirm an.'
   The printer reports no lane record, so only clearing the extruder can unload it.: 'Der Drucker meldet keine Spuraufzeichnung, daher kann nur das Leeren des Extruders entladen.'
+  'The printer stops reporting to the Obico server until it is linked again with a new code.': 'Der Drucker meldet nichts mehr an den Obico-Server, bis er mit einem neuen Code erneut verbunden wird.'
   The printer swaps between several toolheads. Manage the tools on the filament system screen.: 'Der Drucker wechselt zwischen mehreren Werkzeugköpfen. Verwalte die Werkzeuge im Filamentsystem-Bildschirm.'
   The printer's firmware chooses where to switch on runout: Die Drucker-Firmware wählt selbst, wohin bei Filamentende gewechselt wird
   The requested position is outside the printer's bounds: 'Die angeforderte Position liegt außerhalb des Druckerbereichs'
@@ -4464,6 +4521,7 @@ translations:
   Tune: Abstimmen
   Tune Belts: "Einstellen"
   Tune the motors to remove fine vertical lines: 'Motoren abstimmen, um feine vertikale Linien zu entfernen'
+  'Tune when drying finishes': 'Melodie, wenn das Trocknen endet'
   Tuner: Tuner
   Tuning tower enabled - start a print to test: Tuning-Tower aktiviert - starten Sie
     einen Druck zum Testen
@@ -4565,6 +4623,7 @@ translations:
   Update: Aktualisieren
   Update Available: Update verfügbar
   Update Channel: Update-Kanal
+  'Update Dryer Firmware?': 'Trockner-Firmware aktualisieren?'
   Update Failed: Update fehlgeschlagen
   Update Helper Macros: 'Hilfsmakros aktualisieren'
   Update Helper Macros?: 'Hilfsmakros aktualisieren?'
@@ -4572,10 +4631,12 @@ translations:
   Update from a Terminal: Update über ein Terminal
   Update installed!: Update installiert!
   'Update the INDX heater model too? {} now holds {}: density {:.2f}, heat capacity {:.2f}.': 'Auch das INDX-Heizungsmodell aktualisieren? {} enthält jetzt {}: Dichte {:.2f}, Wärmekapazität {:.2f}.'
+  'Update the dryer from {} to {}? The dryer restarts and takes about 30 seconds.': 'Den Trockner von {} auf {} aktualisieren? Der Trockner startet neu, das dauert etwa 30 Sekunden.'
   Update your security PIN: Sicherheits-PIN aktualisieren
     nicht verfügbar.
   Updates: Updates
   Updating Configuration...: Konfiguration wird aktualisiert...
+  'Updating firmware {}%': 'Firmware wird aktualisiert {}%'
   Upgrade to AFC 1.2.0 or newer for multi-color spools. It also adds filament names, which otherwise need Spoolman.: Aktualisieren Sie auf AFC 1.2.0 oder neuer für mehrfarbige Spulen. Es fügt außerdem Filamentnamen hinzu, die ansonsten Spoolman erfordern.
   Upload: Hochladen
   Upload Debug Bundle: Debug-Paket hochladen
@@ -4670,6 +4731,7 @@ translations:
   Watch which motor turns: "Achte darauf, welcher Motor sich dreht"
   Weak battery: Schwache Batterie
   Webcam: Webcam
+  'Website': 'Website'
   Website (optional): Webseite (optional)
   Week: Woche
   ? Weight data is synced from Spoolman to display remaining filament. Changes are
@@ -4941,6 +5003,7 @@ translations:
   '{} Tools': '{} Werkzeuge'
   '{} and {}': '{} und {}'
   '{} and {} are both mapped here': '{} und {} sind beide hier zugewiesen'
+  '{} at {}°C': '{} bei {}°C'
   '{} available': '{} verfügbar'
   '{} axes homed': '{}-Achsen referenziert'
   '{} axis homed': '{}-Achse referenziert'
@@ -5012,6 +5075,7 @@ translations:
   '{} turn': "{} Umdr."
   '{} turns': "{} Umdr."
   '{} updated': '{} aktualisiert'
+  '{} updates are waiting. Tap to install.': '{} Updates warten. Zum Installieren tippen.'
   '{} widgets': '{} Widgets'
   '{} width sensor': 'Breitensensor {}'
   ? '{} will switch to a slot whose filament type AND color both match the active spool and whose own port sensor reads filament present.'
@@ -5035,6 +5099,8 @@ translations:
   'Reset to tag': 'Auf Tag zurücksetzen'
   'Save the changes to this spool?': 'Änderungen an dieser Spule speichern?'
   'This doesn''t match the linked Spoolman spool. Update it in Spoolman, or unlink and keep it on this slot?': 'Das passt nicht zur verknüpften Spoolman-Spule. In Spoolman aktualisieren oder Verknüpfung lösen und auf diesem Platz behalten?'
+  'Unlink': 'Trennen'
+  'Unlink Obico?': 'Obico trennen?'
   'Unlink, keep on this slot': 'Lösen, auf diesem Platz behalten'
   'Unsaved changes': 'Ungespeicherte Änderungen'
   Update heater model?: Heizungsmodell aktualisieren?

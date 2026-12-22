@@ -560,7 +560,7 @@ TEST_CASE("no root panel takes text input, so the keyboard never opens over a li
     // The lifted E-stop sits over a navbar button. That is only safe while the
     // navbar is inert under an overlay or modal backdrop.
     for (const char* stem : {"home_panel", "print_select_panel", "controls_panel", "filament_panel",
-                             "settings_panel", "advanced_panel"}) {
+                             "settings_panel", "advanced_panel", "drying_station_panel"}) {
         for (const char* dir : {"ui_xml/", "ui_xml/micro/", "ui_xml/portrait/"}) {
             const std::string path = std::string(dir) + stem + ".xml";
             if (!std::filesystem::exists(path)) {

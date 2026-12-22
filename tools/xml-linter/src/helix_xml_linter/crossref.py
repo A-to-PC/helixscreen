@@ -207,11 +207,7 @@ class CrossRefValidator:
             # Constant references: #name (but not hex color literals or template placeholders)
             if attr_value.startswith("#") and not _is_hex_color(attr_value) and not _is_hex_template(attr_value):
                 const_name = attr_value[1:]
-                if (
-                    const_name not in self._definitions.const_names
-                    and not self._is_project_const(const_name)
-                    and not self._schema.is_valid_constant(const_name)
-                ):
+                if not self._const_resolves(const_name):
                     diagnostics.append(
                         Diagnostic(
                             file=elem.source_file,
@@ -283,6 +279,29 @@ class CrossRefValidator:
                 )
 
         return diagnostics
+
+    def _const_resolves(self, name: str) -> bool:
+        """True when #name names a known constant.
+
+        A name built inside a <repeat> (e.g. #preset_${i}, #preset_${i + 2})
+        is only complete at runtime, so it resolves when at least one known
+        constant fits the pattern with each ${...} standing for a run of
+        characters. A templated name nothing fits is still an error.
+        """
+        if (
+            name in self._definitions.const_names
+            or self._is_project_const(name)
+            or self._schema.is_valid_constant(name)
+        ):
+            return True
+        if "${" not in name:
+            return False
+        parts = re.split(r"\$\{[^}]*\}", name)
+        pattern = re.compile("^" + "[^#\\s]+".join(re.escape(p) for p in parts) + "$")
+        known = self._definitions.const_names | self._schema.runtime_constants
+        if self._project_registry is not None:
+            known = known | self._project_registry.const_names
+        return any(pattern.match(k) for k in known)
 
     def _is_project_const(self, name: str) -> bool:
         """Check if a name is defined in the project-level constant registry."""

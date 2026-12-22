@@ -65,7 +65,8 @@
               <text_small bind_text="preset_material_${i + 2}_bed_temp">
                 <bind_flag_if_not_eq subject="filament_sheet_kind" flag="hidden" ref_value="1"/>
               </text_small>
-              <text_body width="100%" text="#filament_chamber_preset_${i + 2}" long_mode="wrap" style_text_align="center">
+              <text_body width="100%"
+                         text="#filament_chamber_preset_${i + 2}" long_mode="wrap" style_text_align="center">
                 <bind_flag_if_not_eq subject="filament_sheet_kind" flag="hidden" ref_value="2"/>
               </text_body>
               <text_small text="#filament_chamber_preset_temp_${i + 2}">

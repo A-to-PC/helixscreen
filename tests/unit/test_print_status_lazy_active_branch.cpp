@@ -29,7 +29,7 @@ lv_obj_t* make_print_status(lv_obj_t* parent) {
     return static_cast<lv_obj_t*>(lv_xml_create(parent, "panel_widget_print_status", nullptr));
 }
 
-std::string image_src(lv_obj_t* img) {
+std::string image_src_of(lv_obj_t* img) {
     const void* src = img ? lv_image_get_src(img) : nullptr;
     return src ? std::string(static_cast<const char*>(src)) : std::string();
 }
@@ -63,7 +63,7 @@ TEST_CASE_METHOD(LVGLUITestFixture,
         lv_obj_t* active_thumb = lv_obj_find_by_name(comp, "print_card_active_thumb");
         REQUIRE(active_thumb != nullptr);
         CHECK(Access::active_thumb(widget) == active_thumb);
-        CHECK(image_src(active_thumb) == kThumbA);
+        CHECK(image_src_of(active_thumb) == kThumbA);
         CHECK(lv_obj_find_by_name(comp, "detailed_progress_arc") != nullptr);
 
         // The print ends: the active views go, and late updates find nothing to touch.
@@ -102,7 +102,7 @@ TEST_CASE_METHOD(LVGLUITestFixture,
         lv_obj_t* rebuilt = lv_obj_find_by_name(comp, "print_card_active_thumb");
         REQUIRE(rebuilt != nullptr);
         CHECK(Access::active_thumb(widget) == rebuilt);
-        CHECK(image_src(rebuilt) == kThumbA);
+        CHECK(image_src_of(rebuilt) == kThumbA);
 
         set_print(PrintJobState::STANDBY);
         process_lvgl(30);
@@ -147,7 +147,7 @@ TEST_CASE_METHOD(LVGLUITestFixture,
         lv_obj_t* current = lv_obj_find_by_name(comp_a, "print_card_active_thumb");
         REQUIRE(current != nullptr);
         CHECK(Access::active_thumb(a) == current);
-        CHECK(image_src(current) == kThumbA);
+        CHECK(image_src_of(current) == kThumbA);
 
         set_print(PrintJobState::STANDBY);
         process_lvgl(30);

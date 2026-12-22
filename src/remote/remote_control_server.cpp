@@ -413,6 +413,10 @@ nlohmann::json RemoteControlServer::handle_navigate(const nlohmann::json& params
                 throw std::runtime_error("Navigation to '" + panel_id_to_name(*panel_id) +
                                          "' blocked: Klipper not ready");
             }
+            if (result == PanelRequest::BlockedUnavailable) {
+                throw std::runtime_error("Navigation to '" + panel_id_to_name(*panel_id) +
+                                         "' blocked: its hardware is not attached");
+            }
 
             return {{"navigated_to", panel_id_to_name(*panel_id)},
                     {"kind", "panel"},

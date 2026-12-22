@@ -8,7 +8,6 @@
 
 #include "ui_settings_printing.h"
 
-#include "ui/ui_widget_helpers.h"
 #include "ui_ams_device_operations_overlay.h"
 #include "ui_callback_helpers.h"
 #include "ui_emergency_stop.h"
@@ -29,13 +28,13 @@
 #include "post_op_cooldown_manager.h"
 #include "safety_settings_manager.h"
 #include "settings_manager.h"
+#include "ui/ui_widget_helpers.h"
 
+#include <spdlog/fmt/fmt.h>
 #include <spdlog/spdlog.h>
 
 #include <cstdio>
 #include <cstdlib>
-
-#include <spdlog/fmt/fmt.h>
 
 namespace helix::settings {
 

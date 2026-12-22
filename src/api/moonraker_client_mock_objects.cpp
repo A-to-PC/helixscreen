@@ -608,6 +608,12 @@ void register_object_handlers(std::unordered_map<std::string, MethodHandler>& re
                     status_obj["purifier"] = purifier;
                 }
             }
+            // An attached drying station (HELIX_MOCK_DRYING_STATION).
+            if (objects.contains("ff_vds")) {
+                if (auto vds = self->drying_station_status(); !vds.empty()) {
+                    status_obj["ff_vds"] = vds;
+                }
+            }
             for (auto it = objects.begin(); it != objects.end(); ++it) {
                 if (it.key() != "pin_watch" && it.key().rfind("pin_watch ", 0) != 0) {
                     continue;
@@ -920,6 +926,12 @@ void register_object_handlers(std::unordered_map<std::string, MethodHandler>& re
             if (objects.contains("purifier")) {
                 if (auto purifier = self->purifier_status(); !purifier.empty()) {
                     status_obj["purifier"] = purifier;
+                }
+            }
+            // An attached drying station (HELIX_MOCK_DRYING_STATION).
+            if (objects.contains("ff_vds")) {
+                if (auto vds = self->drying_station_status(); !vds.empty()) {
+                    status_obj["ff_vds"] = vds;
                 }
             }
             for (auto it = objects.begin(); it != objects.end(); ++it) {

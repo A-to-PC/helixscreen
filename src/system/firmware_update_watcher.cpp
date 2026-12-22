@@ -47,7 +47,8 @@ std::optional<int> parse_firmware_waiting_count(const std::string& raw) {
     if (line.rfind(kCheckPrefix, 0) != 0) {
         return std::nullopt;
     }
-    const std::string status(helix::text_io::trim(line.substr(std::char_traits<char>::length(kCheckPrefix))));
+    const std::string status(
+        helix::text_io::trim(line.substr(std::char_traits<char>::length(kCheckPrefix))));
     if (status.rfind(kUpToDate, 0) == 0) {
         return 0;
     }
@@ -89,14 +90,12 @@ void FirmwareUpdateWatcher::attach(IMoonrakerClient& client, IMoonrakerAPI& api)
     }
 
     // WS thread -> bg_cb copies the frame and runs the body on the main thread.
-    replace_method_callback(client, kConsoleMethod, kConsoleHandler,
-                            lifetime_.bg_cb("FirmwareUpdateWatcher::console",
-                                            [this](const nlohmann::json& msg) {
-                                                helix::for_each_gcode_response_line(
-                                                    msg, [this](const std::string& line) {
-                                                        on_console_line(line);
-                                                    });
-                                            }));
+    replace_method_callback(
+        client, kConsoleMethod, kConsoleHandler,
+        lifetime_.bg_cb("FirmwareUpdateWatcher::console", [this](const nlohmann::json& msg) {
+            helix::for_each_gcode_response_line(
+                msg, [this](const std::string& line) { on_console_line(line); });
+        }));
 
     // The twice-daily check may have found something before this screen was up
     // to hear it; the status command repeats its last result without touching
@@ -129,8 +128,9 @@ void FirmwareUpdateWatcher::on_console_line(const std::string& raw) {
     // Settings > Updates shows the waiting count without anyone pressing Check.
     const std::string line = strip_respond_prefix(raw);
     get_global_settings_panel().set_firmware_update_status(
-        false, std::string(helix::text_io::trim(line.substr(std::char_traits<char>::length(kCheckPrefix))))
-                   .c_str());
+        false,
+        std::string(helix::text_io::trim(line.substr(std::char_traits<char>::length(kCheckPrefix))))
+            .c_str());
     if (*count == last_notified_) {
         return; // already on the bell
     }
@@ -139,8 +139,7 @@ void FirmwareUpdateWatcher::on_console_line(const std::string& raw) {
     const std::string msg =
         *count == 1 ? std::string(lv_tr("1 update is waiting. Tap to install."))
                     : fmt::format(lv_tr("{} updates are waiting. Tap to install."), *count);
-    ui_notification_info_with_action(lv_tr("Firmware Update"), msg.c_str(),
-                                     kFirmwareUpdateAction);
+    ui_notification_info_with_action(lv_tr("Firmware Update"), msg.c_str(), kFirmwareUpdateAction);
 }
 
 } // namespace helix

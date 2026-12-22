@@ -46,6 +46,9 @@
         <settings_panel name="settings_panel"/>
         <!-- Panel 5: Advanced (hidden by default) -->
         <advanced_panel name="advanced_panel"/>
+        <!-- Panel 6: Drying station (hidden by default; its tab shows only
+             while a station is attached) -->
+        <drying_station_panel name="drying_station_panel"/>
       </lv_obj>
     </lv_obj>
   </view>

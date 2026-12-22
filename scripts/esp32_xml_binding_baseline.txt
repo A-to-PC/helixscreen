@@ -92,6 +92,7 @@ callback:on_cam_source_clicked
 callback:on_camera_clicked
 callback:on_camera_fullscreen_close
 callback:on_cancel_is_calibration
+callback:on_cancel_tool_offset
 callback:on_chamber_fan_dropdown_changed
 callback:on_crash_report_dismiss
 callback:on_crash_report_send
@@ -164,6 +165,7 @@ callback:on_spoolman_search_changed
 callback:on_spoolman_search_clear
 callback:on_spoolman_spool_row_clicked
 callback:on_start_is_calibration
+callback:on_start_tool_offset
 callback:on_telemetry_clear_queue
 callback:on_telemetry_view_data
 callback:on_timelapse_autorender_changed
@@ -542,6 +544,12 @@ subject:wizard_input_shaper_status
 subject:wizard_printer_match_count
 subject:wizard_printer_vendor_title
 subject:wizard_printer_view
+subject:wizard_tool_offset_active
+subject:wizard_tool_offset_complete
+subject:wizard_tool_offset_hint
+subject:wizard_tool_offset_log
+subject:wizard_tool_offset_started
+subject:wizard_tool_offset_status
 subject:wizard_welcome_text
 subject:zoffset_cal_state
 subject:zoffset_warm_bed

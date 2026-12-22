@@ -202,6 +202,7 @@ src/printer/wait_line_reader.cpp
 src/printer/chamber_heater_backend_generic.cpp
 src/printer/chamber_heater_backend_panda_breath.cpp
 src/printer/consumption_sink.cpp
+src/printer/drying_station.cpp
 src/printer/enclosure_top.cpp
 src/printer/filament_catalog.cpp
 src/printer/filament_chip_model.cpp
@@ -242,6 +243,7 @@ src/printer/printer_calibration_state.cpp
 src/printer/printer_capabilities_state.cpp
 src/printer/printer_composite_visibility_state.cpp
 src/printer/printer_detector.cpp
+src/printer/printer_drying_station_state.cpp
 src/printer/printer_excluded_objects_state.cpp
 src/printer/printer_fan_state.cpp
 src/printer/printer_hardware.cpp
@@ -371,7 +373,8 @@ src/system/system_power.cpp
 src/system/system_settings_manager.cpp
 src/core/text_io.cpp
 src/system/firmware_info.cpp  # About Firmware gate: HELIX_FIRMWARE_INFO_FILE is never set on ESP32, so the row stays hidden
-src/system/obico_link.cpp  # Obico console contract; the HELIX_OBICO_*_CMD accessors are stubbed empty on ESP32, so the row stays hidden
+# Obico console contract - the HELIX_OBICO_*_CMD accessors are stubbed empty on ESP32, so the row stays hidden
+src/system/obico_link.cpp
 src/system/helix_fs.cpp
 src/system/timezone_env.cpp
 src/system/tips_manager.cpp
@@ -621,6 +624,7 @@ src/ui/ui_overlay_printer_type.cpp
 src/ui/ui_overlay_retraction_settings.cpp
 src/ui/ui_overlay_temp_graph.cpp
 src/ui/ui_panel_advanced.cpp
+src/ui/ui_panel_drying_station.cpp
 src/ui/ui_plugin_overview_overlay.cpp
 src/ui/ui_plugin_feature_row.cpp
 src/ui/ui_panel_ams.cpp

@@ -23,6 +23,7 @@
 #include "ui_panel_calibration_zoffset.h"
 #include "ui_panel_console.h"
 #include "ui_panel_controls.h"
+#include "ui_panel_drying_station.h"
 #include "ui_panel_filament.h"
 #include "ui_panel_history_dashboard.h"
 #include "ui_panel_history_list.h"
@@ -268,6 +269,10 @@ void SubjectInitializer::init_panel_subjects(helix::IMoonrakerAPI* api) {
     init_global_advanced_panel(get_printer_state(), api);
     get_global_advanced_panel().init_subjects();
 
+    // Drying station tab (shown only while a station is attached)
+    helix::init_global_drying_station_panel(get_printer_state(), api);
+    helix::get_global_drying_station_panel().init_subjects();
+
     // SpoolmanPanel uses lazy initialization via get_global_spoolman_panel()
     // and is initialized on first access in AdvancedPanel::handle_spoolman_clicked()
 
@@ -502,6 +507,9 @@ void SubjectInitializer::init_observers(helix::IMoonrakerAPI* api) {
                         break;
                     case helix::PanelId::Advanced:
                         name = "advanced";
+                        break;
+                    case helix::PanelId::DryingStation:
+                        name = "drying_station";
                         break;
                     default:
                         name = "unknown";

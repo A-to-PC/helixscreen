@@ -351,8 +351,10 @@ bool NavigationManager::is_destroyed() {
 // ============================================================================
 
 const char* NavigationManager::panel_id_to_name(PanelId id) {
-    static const char* names[] = {"home_panel",     "print_select_panel", "controls_panel",
-                                  "filament_panel", "settings_panel",     "advanced_panel"};
+    static const char* names[] = {"home_panel",          "print_select_panel", "controls_panel",
+                                  "filament_panel",      "settings_panel",     "advanced_panel",
+                                  "drying_station_panel"};
+    static_assert(sizeof(names) / sizeof(names[0]) == kUiPanelCount);
     if (static_cast<int>(id) < kUiPanelCount) {
         return names[static_cast<int>(id)];
     }
@@ -360,7 +362,8 @@ const char* NavigationManager::panel_id_to_name(PanelId id) {
 }
 
 bool NavigationManager::panel_requires_connection(PanelId panel) {
-    return panel == PanelId::Controls || panel == PanelId::Filament;
+    return panel == PanelId::Controls || panel == PanelId::Filament ||
+           panel == PanelId::DryingStation;
 }
 
 bool NavigationManager::is_printer_connected() const {
@@ -658,6 +661,15 @@ void NavigationManager::handle_connection_state_change(int state) {
     previous_connection_state_ = state;
 }
 
+void NavigationManager::handle_drying_station_presence_change(int present) {
+    if (present == 0 && active_panel_ == PanelId::DryingStation) {
+        spdlog::info("[NavigationManager] Drying station detached on its panel - navigating to "
+                     "home");
+        clear_overlay_stack();
+        set_active(PanelId::Home);
+    }
+}
+
 void NavigationManager::mark_disconnect_expected() {
     // Arm a one-shot that the next CONNECTED→DISCONNECTED transition consumes,
     // so the disconnect queued by on_enter_background() doesn't clear the
@@ -703,9 +715,9 @@ lv_obj_t* NavigationManager::navbar_target_at(lv_obj_t* navbar, const lv_point_t
     if (!navbar) {
         return nullptr;
     }
-    static constexpr const char* kTargets[] = {"nav_btn_home",     "nav_btn_print_select",
-                                               "nav_btn_controls", "nav_btn_filament",
-                                               "nav_btn_settings", "nav_btn_advanced"};
+    static constexpr const char* kTargets[] = {
+        "nav_btn_home",     "nav_btn_print_select", "nav_btn_controls",      "nav_btn_filament",
+        "nav_btn_settings", "nav_btn_advanced",     "nav_btn_drying_station"};
     for (const char* name : kTargets) {
         lv_obj_t* btn = lv_obj_find_by_name(navbar, name);
         if (!btn || lv_obj_has_flag(btn, LV_OBJ_FLAG_HIDDEN)) {
@@ -839,6 +851,13 @@ NavigationManager::PanelRequest NavigationManager::request_panel(PanelId panel_i
                          id);
             return PanelRequest::BlockedKlippyNotReady;
         }
+    }
+
+    // The drying station tab exists only while a station is attached.
+    if (panel_id == PanelId::DryingStation &&
+        !get_printer_state().drying_station_state().present()) {
+        spdlog::info("[NavigationManager] Navigation to panel {} blocked - no drying station", id);
+        return PanelRequest::BlockedUnavailable;
     }
 
     if (dispatch == SwitchDispatch::Queued) {
@@ -1044,8 +1063,10 @@ void NavigationManager::wire_events(lv_obj_t* navbar) {
 
     lv_obj_remove_flag(navbar, LV_OBJ_FLAG_CLICKABLE);
 
-    const char* button_names[] = {"nav_btn_home",     "nav_btn_print_select", "nav_btn_controls",
-                                  "nav_btn_filament", "nav_btn_settings",     "nav_btn_advanced"};
+    const char* button_names[] = {
+        "nav_btn_home",     "nav_btn_print_select", "nav_btn_controls",      "nav_btn_filament",
+        "nav_btn_settings", "nav_btn_advanced",     "nav_btn_drying_station"};
+    static_assert(sizeof(button_names) / sizeof(button_names[0]) == kUiPanelCount);
 
     for (int i = 0; i < kUiPanelCount; i++) {
         lv_obj_t* btn = lv_obj_find_by_name(navbar, button_names[i]);
@@ -1072,6 +1093,14 @@ void NavigationManager::wire_events(lv_obj_t* navbar) {
     klippy_state_observer_ = observe<int>(
         get_printer_state().network_state().get_klippy_state_subject(), this,
         [](NavigationManager* mgr, int value) { mgr->handle_klippy_state_change(value); },
+        get_printer_state().get_subjects_lifetime());
+
+    // The drying station tab goes away with its station
+    drying_station_observer_ = observe<int>(
+        get_printer_state().drying_station_state().get_present_subject(), this,
+        [](NavigationManager* mgr, int value) {
+            mgr->handle_drying_station_presence_change(value);
+        },
         get_printer_state().get_subjects_lifetime());
 
     printer_badge_.wire(navbar);
@@ -2146,6 +2175,7 @@ void NavigationManager::deinit_subjects() {
     active_panel_observer_.reset();
     connection_state_observer_.reset();
     klippy_state_observer_.reset();
+    drying_station_observer_.reset();
 
     subjects_.deinit_all();
 
@@ -2236,7 +2266,8 @@ bool is_on_top(lv_obj_t* panel) {
 }
 
 bool is_in_stack(lv_obj_t* panel) {
-    return NavigationManager::instance().is_panel_in_stack(panel);
+    return !NavigationManager::is_destroyed() &&
+           NavigationManager::instance().is_panel_in_stack(panel);
 }
 
 void build_under_loading_pill(const std::function<void()>& build) {

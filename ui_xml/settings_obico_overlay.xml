@@ -28,8 +28,9 @@
                       width="100%" bind_text="obico_code" placeholder_text="123456" placeholder_tag="123456"
                       keyboard_hint="numeric"/>
           <lv_obj width="100%"
-                  height="content" style_pad_all="0" style_pad_gap="#space_md" flex_flow="row" style_flex_main_place="start"
-                  style_flex_cross_place="center" style_bg_opa="0" style_border_width="0" scrollable="false">
+                  height="content" style_pad_all="0" style_pad_gap="#space_md" flex_flow="row"
+                  style_flex_main_place="start" style_flex_cross_place="center" style_bg_opa="0" style_border_width="0"
+                  scrollable="false">
             <ui_button name="btn_obico_link" width="160" text="Link" variant="primary">
               <bind_state_if_eq subject="obico_busy" state="disabled" ref_value="1"/>
               <event_cb trigger="clicked" callback="on_obico_link_clicked"/>

@@ -414,8 +414,9 @@ void AmsContextMenu::on_created(lv_obj_t* menu_obj) {
     lv_subject_copy_string(&slot_eject_hint_subject_, eject_hint.c_str());
     lv_subject_set_int(&slot_eject_hint_visible_subject_, eject_hint.empty() ? 0 : 1);
 
-    // Strata: Load is never greyed (Jason, 20/12/2026: "load needs to be active at all times"). A Creator 5 head
-    // has no unload; you cut the filament, feed the new one in and press Load. A press that cannot run says why.
+    // Strata: Load is never greyed (Jason, 20/12/2026: "load needs to be active at all times"). A
+    // Creator 5 head has no unload; you cut the filament, feed the new one in and press Load. A
+    // press that cannot run says why.
     const bool can_load = true;
     lv_subject_set_int(&slot_can_load_subject_, can_load ? 1 : 0);
     if (!can_load) {

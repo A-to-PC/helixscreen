@@ -33,6 +33,44 @@ class TestCrossRefConstRefs:
         ]
         assert len(const_errors) == 0
 
+    def test_repeat_templated_const_resolves_when_a_constant_fits(
+        self, schema: Schema, tmp_path: Path
+    ) -> None:
+        """#name_${i} inside a <repeat> resolves against the constants it can expand to."""
+        xml = tmp_path / "templated.xml"
+        xml.write_text(
+            '<component><consts><str name="label_0" value="a"/><str name="label_1" value="b"/>'
+            '</consts><view extends="lv_obj"><repeat count="2">'
+            '<lv_label text="#label_${i}"/><lv_label text="#label_${i + 1}"/>'
+            '</repeat></view></component>',
+            encoding="utf-8",
+        )
+        linter = Linter(schema, LinterConfig(enable_xref=True))
+        result = linter.lint_file(xml)
+        const_errors = [
+            d for d in result.diagnostics if d.check == CheckType.UNKNOWN_CONST_REF
+        ]
+        assert const_errors == []
+
+    def test_repeat_templated_const_flagged_when_nothing_fits(
+        self, schema: Schema, tmp_path: Path
+    ) -> None:
+        """A templated #name that no constant can expand to is still an error."""
+        xml = tmp_path / "templated_bad.xml"
+        xml.write_text(
+            '<component><consts><str name="label_0" value="a"/></consts>'
+            '<view extends="lv_obj"><repeat count="2">'
+            '<lv_label text="#nolabel_${i}"/></repeat></view></component>',
+            encoding="utf-8",
+        )
+        linter = Linter(schema, LinterConfig(enable_xref=True))
+        result = linter.lint_file(xml)
+        const_errors = [
+            d for d in result.diagnostics if d.check == CheckType.UNKNOWN_CONST_REF
+        ]
+        assert len(const_errors) == 1
+        assert "nolabel_${i}" in const_errors[0].message
+
     def test_percentage_const_resolves_in_single_file(
         self, schema: Schema, tmp_path: Path
     ) -> None:

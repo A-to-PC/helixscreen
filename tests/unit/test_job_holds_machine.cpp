@@ -515,6 +515,10 @@ constexpr const char* kNoMachineControlFiles[] = {
     "ui_xml/create_vendor_modal.xml",
     "ui_xml/debug_bundle_modal.xml",
     "ui_xml/device_action_button.xml",
+    // The attached filament dryer: its commands run the dryer's own heaters and
+    // fans, never the toolhead, and drying beside a running print is the point.
+    "ui_xml/drying_station_panel.xml",
+    "ui_xml/drying_station_start_modal.xml",
     "ui_xml/estop_confirmation_dialog.xml",
     "ui_xml/exclude_object_modal.xml",
     "ui_xml/factory_reset_modal.xml",
@@ -622,6 +626,7 @@ constexpr const char* kNoMachineControlFiles[] = {
     "ui_xml/settings_hardware_overlay.xml",
     "ui_xml/settings_help_overlay.xml",
     "ui_xml/settings_language_time_overlay.xml",
+    "ui_xml/settings_obico_overlay.xml",
     "ui_xml/settings_panel.xml",
     "ui_xml/settings_printing_overlay.xml",
     "ui_xml/settings_safety_overlay.xml",

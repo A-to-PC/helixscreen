@@ -140,6 +140,7 @@ translations:
   1 print: '1 печать'
   1 profile: '1 профиль'
   '1 unit': '1 ед.'
+  '1 update is waiting. Tap to install.': 'Ожидает 1 обновление. Нажмите, чтобы установить.'
   1. Each nozzle is heated, wiped and parked at the front for you to brush clean: 1. Каждое сопло нагревается, протирается и паркуется спереди, чтобы вы его почистили щёткой
   1. Printer homes all axes (~1 minute): 1. Принтер ищет ноль по всем осям (~1 минута)
   1. Printer homes and probes the bed: 1. Принтер паркуется и зондирует стол
@@ -153,6 +154,7 @@ translations:
   170-300 °C: '170-300 °C'
   180°: 180°
   180° Upside Down: 180° вверх ногами
+  192.168.1.20:3334: 192.168.1.20:3334
   2 min: '2 мин'
   2 minutes: 2 минуты
   2. Jog Y until the nozzle is centered over the chute opening: 2. Двигайте Y, пока сопло не встанет по центру отверстия жёлоба
@@ -266,6 +268,8 @@ translations:
   Aborting AFC operation...: Прерывание операции AFC...
   Aborting...: Прерывание...
   About: О программе
+  'About Firmware': 'О прошивке'
+  'About HelixScreen': 'О HelixScreen'
   Above target: Выше цели
   Accel to Decel: Ускорение к торможению
   Acceleration to deceleration limit (mm/s²): Предел ускорения к торможению (мм/с²)
@@ -556,6 +560,7 @@ translations:
   Buffer: Буфер
   Buffer Status: Статус буфера
   Buffer tube problem: Проблема с буферной трубкой
+  'Build': 'Сборка'
   Build Volume: 'Область печати'
   'Build Volume: ': 'Область печати: '
   'Building preview: %d%%': 'Создание предпросмотра: %d%%'
@@ -593,6 +598,8 @@ translations:
   CONFIGURATION: КОНФИГУРАЦИЯ
   CONNECTION TYPE: ТИП ПОДКЛЮЧЕНИЯ
   CONTROLLABLE FANS: УПРАВЛЯЕМЫЕ ВЕНТИЛЯТОРЫ
+  'Could not start drying: {}': 'Не удалось начать сушку: {}'
+  'Could not stop drying: {}': 'Не удалось остановить сушку: {}'
   Could not turn the heaters off: 'Не удалось выключить нагреватели'
   CPU: CPU
   'CPU: ': 'CPU: '
@@ -733,6 +740,7 @@ translations:
   Chamber heating to %d°C...: Нагрев камеры до %d°C...
   Chamber target set to {}°C: Целевая температура камеры установлена на {}°C
   Chamber temp must be 0-%d°C: Температура камеры должна быть 0-%d°C
+  'Chamber {}': 'Камера {}'
   Change: Изменить
   Change Address: Изменить адрес
   Change Blade: 'Заменить лезвие'
@@ -760,6 +768,7 @@ translations:
   Check filament: Проверьте филамент
   Check for Updates: Проверить обновления
   Check Slot: Проверить слот
+  'Check for Updates Automatically': 'Проверять обновления автоматически'
   Check slot failed: Ошибка проверки слота
   Check Slots: Проверить
   Check slots failed: Ошибка проверки слотов
@@ -1030,7 +1039,9 @@ translations:
   Unload stopped: 'Выгрузка остановлена'
   "User Guide": "Руководство пользователя"
   '{} could not be checked from Home - review it and tap Print': 'Не удалось проверить {} с главного экрана – проверьте файл и нажмите «Печать»'
+  'Could not change keep dry: {}': 'Не удалось изменить поддержание сухости: {}'
   Could not change printer.cfg: Не удалось изменить printer.cfg
+  'Could not change the dryer sound: {}': 'Не удалось изменить звук сушилки: {}'
   ? "Could not check webcam status.\nCheck printer connection."
   : "Не удалось проверить статус веб-камеры.\nПроверьте подключение принтера."
   Could not confirm cancel: Не удалось подтвердить отмену
@@ -1046,12 +1057,14 @@ translations:
 
   Could not open a browser for the update: Не удалось открыть браузер для обновления
   Could not parse tips database: Не удалось разобрать базу данных советов
+  'Could not pause drying: {}': 'Не удалось приостановить сушку: {}'
   Could not reach Spoolman at: Не удалось связаться со Spoolman по адресу
   Could not read the printer's storage: 'Не удалось прочитать хранилище принтера'
   Could not read the screw adjustments from the printer: Не удалось получить данные регулировки винтов от принтера
   Could not remove the job from the queue: Не удалось удалить задание из очереди
   Could not reset the printer image tags: Не удалось сбросить отметки изображения
   Could not resolve printer RFCOMM channel: Не удалось определить RFCOMM-канал принтера
+  'Could not resume drying: {}': 'Не удалось продолжить сушку: {}'
   Could not save filament: Не удалось сохранить филамент
   Could not save the drying state: Не удалось сохранить состояние сушки
 
@@ -1064,6 +1077,7 @@ translations:
   Could not skip {}: 'Не удалось пропустить {}'
   Could not start Bluetooth discovery: Не удалось запустить поиск Bluetooth
   Could not update filaments: Не удалось обновить филаменты
+  'Could not update the dryer firmware: {}': 'Не удалось обновить прошивку сушилки: {}'
   Could not verify Spoolman status. Moonraker may still be restarting.: Не удалось
     проверить статус Spoolman. Moonraker может ещё перезапускаться.
   Couldn't assign the tool: Не удалось назначить инструмент
@@ -1227,6 +1241,7 @@ translations:
   Door Open: Дверь открыта
   'Door opened during print: {}': 'Дверь открыта во время печати: {}'
   Door switches, buttons, and other on/off inputs: Датчики дверей, кнопки и другие входы вкл/выкл
+  'Download and install the waiting firmware update? The row below the button reports progress.': 'Загрузить и установить ожидающее обновление прошивки? Строка под кнопкой показывает ход.'
   Download update?: Загрузить обновление?
   Download v{}?: Загрузить v{}?
   Downloading...: Загрузка...
@@ -1236,10 +1251,13 @@ translations:
   Drive Cal: Кал. привода
   Drop shadow strength (0 = disabled): Интенсивность тени (0 = отключено)
   Dry: Сушка
+  'Dry Both Chambers': 'Сушить обе камеры'
+  'Dry Chamber {}': 'Сушить камеру {}'
   Dry Filament: Сушка филамента
 
   Dry Filament on the Bed: Сушка филамента на столе
 
+  'Dry both': 'Сушить обе'
   Dry spools on the heated bed: Сушка катушек на нагреваемом столе
 
   Dryer already running: 'Сушилка уже работает'
@@ -1350,8 +1368,10 @@ translations:
   Enter network name: Введите имя сети
   Enter password: Введите пароль
   Enter printer IP address first: Сначала введите IP-адрес принтера
+  'Enter the 6-digit code Obico shows': 'Введите 6-значный код, который показывает Obico'
   Enter the IP address and port of your Spoolman server.: Введите IP-адрес и порт
     вашего сервера Spoolman.
+  'Enter the Obico server''s address, for example 192.168.1.20:3334': 'Введите адрес сервера Obico, например 192.168.1.20:3334'
   Entry: 'Вход'
   Entry Sensor: Датчик входа
   Entry to Extruder: 'Вход к экструдеру'
@@ -1576,6 +1596,7 @@ translations:
   Fans: Вентиляторы
   Fans besides the part cooling fan. Control them on the Fans screen.: 'Вентиляторы, кроме обдува модели. Управляются на экране «Вентиляторы».'
   Farther: Дальше
+  'Fault: {}': 'Неисправность: {}'
   Favorites: 'Избранное'
   Feature not available: Функция недоступна
   'Features: ': 'Функции: '
@@ -1685,12 +1706,15 @@ translations:
   Finishing up...: Завершение...
   Fireflies: Светлячки
   Fireworks: Фейерверк
+  'Firmware': 'Прошивка'
   Firmware Restart: Перезапуск прошивки
+  'Firmware Update': 'Обновление прошивки'
   Firmware reports no bypass. Enable if you feed filament straight to the extruder: Прошивка не сообщает о байпасе. Включите, если филамент подаётся прямо в экструдер.
   Firmware restart: Перезапуск прошивки
   'Firmware restart failed: {}': 'Ошибка перезапуска прошивки: {}'
   Firmware restarting...: Перезапуск прошивки...
   Firmware saved X = Y's value; the measured X result was discarded: Прошивка сохранила для X значение Y; результат измерения X был отброшен
+  'Firmware {}': 'Прошивка {}'
   Fit how the part fan cools the nozzle: Определить, как обдув охлаждает сопло
   Fit the heater model with the part fan off: Определить модель нагревателя при выключенном обдуве
   Fit the induction heater's safety model: Определить модель безопасности индукционного нагревателя
@@ -1950,6 +1974,7 @@ translations:
   : 'Сколько удерживать, чтобы нажатие считалось долгим, в мс (увеличьте, если режим редактирования срабатывает случайно)'
   How many labels to print: Сколько этикеток напечатать
   How much a load pushes through the nozzle: 'Сколько филамента загрузка выдавливает через сопло'
+  'How much filament each nozzle primes before a print': 'Сколько филамента прочищает каждое сопло перед печатью'
   How the Jog tab arranges its buttons: 'Как вкладка «Джог» располагает кнопки'
   ? How the printer's axes are driven, as its Klipper config declares it. HelixScreen uses it to decide how homing works and which belt and motion tools apply.
   : 'Как приводятся в движение оси принтера, согласно конфигурации Klipper. HelixScreen использует это, чтобы определить, как работает хоуминг и какие инструменты для ремней и движения применимы.'
@@ -1960,6 +1985,7 @@ translations:
   Humidity: Влажность
   Humidity inside the enclosure: Влажность внутри камеры
   Humidity Sensors: Датчики влажности
+  'Humidity sensor': 'Датчик влажности'
   Hyperlapse: Гиперлапс
   Hyperlapse captures frames at fixed time intervals. Good for very long prints.: Гиперлапс
     захватывает кадры через фиксированные интервалы времени. Подходит для очень долгих
@@ -2034,6 +2060,7 @@ translations:
   'Install the HelixPrint plugin to enable fast G-code modifications. Run this command via SSH on your printer:': 'Установите
     плагин HelixPrint для быстрой модификации G-code. Выполните эту команду через
     SSH на вашем принтере:'
+  'Install the dryer firmware the printer holds? The dryer restarts and takes about 30 seconds.': 'Установить прошивку сушилки, хранящуюся в принтере? Сушилка перезапустится, это займёт около 30 секунд.'
   ? "Install the timelapse plugin via SSH,\nthen tap \"Check Again\"."
   : "Установите плагин таймлапс через SSH,\nзатем нажмите \"Проверить снова\"."
   Install timelapse plugin: Установить плагин таймлапса
@@ -2047,6 +2074,7 @@ translations:
   Installation timed out. The script may be stuck.: Время установки истекло. Скрипт
     мог зависнуть.
   Installed: 'Установлено'
+  'Installing {} of {}: {}': 'Установка {} из {}: {}'
   Installing...: Установка...
   Intensity: Интенсивность
   Interactive calibration for all lanes: 'Интерактивная калибровка всех каналов'
@@ -2110,6 +2138,7 @@ translations:
   Keep clear of the printer while the toolhead is moving: Не приближайтесь к принтеру, пока перемещается печатающая головка
   Keep current: Оставить текущую
   Keep current ({}): Оставить текущее ({})
+  'Keep dry': 'Поддерживать сухость'
   Keep hands clear except when asked. The printer moves on its own.: Держите руки подальше, если не появится запрос. Принтер двигается сам.
   Keep hands clear. The printer moves on its own.: Держите руки подальше. Принтер двигается сам.
 
@@ -2117,6 +2146,7 @@ translations:
   Keep the bypass spool visible when bypass is off: Показывать катушку байпаса, даже когда байпас выключен
   Keep Tuning: Продолжить
   Keep waiting: 'Продолжить ожидание'
+  'Keeping dry': 'Поддержание сухости'
   Kick away: 'Сброс остатка'
   Kinematics: Кинематика
   ? Klippain Shake&Tune macros are installed on the printer. HelixScreen detects them but does not use them; run them from Mainsail or Fluidd.
@@ -2230,8 +2260,13 @@ translations:
   Line {} calls {}, which this printer treats as an emergency stop. Re-slice the file with a profile made for this printer.: 'Строка {} вызывает {}, что этот принтер считает аварийной остановкой. Нарежьте файл заново с профилем для этого принтера.'
   Linear rails: 'Линейные направляющие'
   Linear rails interval: 'Интервал линейных направляющих'
+  'Link': 'Связать'
   Link Spools from Tags: 'Привязывать катушки по меткам'
   Link a slot to the Spoolman spool its tag names: 'Привязывать слот к катушке Spoolman, указанной в его метке'
+  'Link this printer to an Obico server': 'Связать этот принтер с сервером Obico'
+  'Linked to {}': 'Связано с {}'
+  'Linking to {}': 'Связывание с {}'
+  'Linking...': 'Связывание...'
   List the shared screen with this printer's webcams: 'Показывать общий экран среди веб-камер этого принтера'
   Listen to all theme sounds: Прослушать все звуки темы
   Live Z-offset, with baby steps and Save: Z-смещение в реальном времени, с подстройкой и сохранением
@@ -2253,6 +2288,8 @@ translations:
   Load filament to the toolhead, then tap Resume.: 'Загрузите филамент в печатающую головку, затем нажмите «Продолжить».'
   Load into which tool?: 'В какой инструмент загрузить?'
   Load it in the filament panel, then tap Resume.: 'Загрузите его на панели филамента, затем нажмите «Продолжить».'
+  'Load length (mm)': 'Длина загрузки (мм)'
+  'Load length must be 1-500 mm': 'Длина загрузки должна быть 1-500 мм'
   Load or unload filament.: Загружайте или выгружайте филамент.
   Load Profile: 'Загрузить профиль'
   Load the required filaments or start anyway?: Загрузить нужные филаменты или начать
@@ -2354,6 +2391,7 @@ translations:
   Macros installed. Restart Klipper after the print to activate them.: 'Макросы установлены. Перезапустите Klipper после печати, чтобы активировать их.'
   Macros updated. Restart Klipper after the print to activate them.: 'Макросы обновлены. Перезапустите Klipper после печати, чтобы активировать их.'
   'Macros, G-code console, calibration tools (PID, input shaper, z-offset), firmware updates, and developer utilities.': 'Макросы, консоль G-code, инструменты калибровки (PID, Input Shaper, Z-смещение), обновления прошивки и утилиты для разработчиков.'
+  'Made by': 'Создатель'
   Main LED Strip: Основная LED-лента
   Maintaining: Поддержание
   Maintenance: 'Обслуживание'
@@ -2436,6 +2474,7 @@ translations:
   Memory: Память
   Memory (MB): Память (МБ)
   Memory Snapshot: Снимок памяти
+  'Mention waiting updates in the console. Nothing installs on its own.': 'Сообщать об ожидающих обновлениях в консоли. Ничего не устанавливается само.'
   Mesh saved as '{}': Сетка сохранена как '{}'
   Method: Метод
   Min: Мин
@@ -2691,9 +2730,11 @@ translations:
   Not Now: Не сейчас
   Not Supported: 'Не поддерживается'
   Not added: Не добавлено
+  'Not available': 'Недоступно'
   Not available here. Update from a terminal.: Здесь недоступно. Обновите через терминал.
   Not available now: Сейчас недоступно
   Not available on Android: Недоступно на Android
+  'Not available while printing': 'Недоступно во время печати'
   Not calibrated: Не откалиброван
   Not configured: Не настроено
   Not connected: Не подключен
@@ -2706,6 +2747,7 @@ translations:
   Not enough frequency data from the sweeps. Try again.: 'Недостаточно данных о частоте по результатам измерений. Попробуйте снова.'
   Not enough room for this widget. Rearrange or remove widgets to make space.: Недостаточно места для этого виджета. Измените раскладку или удалите виджеты, чтобы освободить место.
   Not in your spools? Set it up: Нет в ваших катушках? Настроить
+  'Not linked': 'Не связано'
   Not now: Не сейчас
   Not turned: 'Не повёрнут'
   Not set: Не задана
@@ -2763,6 +2805,7 @@ translations:
   'ON: {} | OFF: {}': 'ВКЛ: {} | ВЫКЛ: {}'
   OS: OS
   'OS: ': 'ОС: '
+  'Obico': 'Obico'
   Object: 'Объект'
   Object picks apply only to prints started now: 'Выбор объектов применяется только к печати, запущенной сейчас'
   Object positions unavailable: Позиции объектов недоступны
@@ -2780,6 +2823,7 @@ translations:
   "Old setting on today's data: {} residual - now: {}": 'Прежняя настройка на сегодняшних данных: остаточная вибрация {} — сейчас: {}'
   'On': Вкл
   On and Off macros must be different: Макросы включения и выключения должны отличаться
+  'On your Obico server choose Link New Printer, then enter the server''s address and the 6-digit code it shows.': 'На сервере Obico выберите Link New Printer, затем введите адрес сервера и показанный 6-значный код.'
   On-screen Alerts: 'Экранные оповещения'
   On/Off: Вкл/Выкл
   On/Off (state-aware): Вкл/Выкл (с отслеживанием)
@@ -3015,6 +3059,10 @@ translations:
   Previous: Прежняя
   Price: Цена
   Primary: Основной
+  'Prime': 'Прочистка'
+  'Prime each nozzle and wipe it before a print. Saved in the printer and shared with every app.': 'Прочищать и вытирать каждое сопло перед печатью. Хранится в принтере и общее для всех приложений.'
+  'Prime length (mm)': 'Длина прочистки (мм)'
+  'Prime length must be 1-500 mm': 'Длина прочистки должна быть 1-500 мм'
   Priming nozzle...: Подготовка сопла...
   Priming...: Грунтование...
   Print: Печать
@@ -3684,6 +3732,7 @@ translations:
   Sensors that measure the filament diameter as it feeds. Configure them in the sensor settings.: 'Датчики, измеряющие диаметр филамента при подаче. Настраиваются в настройках датчиков.'
   Separate on/off macros. HelixScreen tracks the state.: Отдельные макросы вкл/выкл.
     HelixScreen отслеживает состояние.
+  'Server': 'Сервер'
   Server Setup: Настройка сервера
   Server-side edits: 'Правка на сервере'
   Service hours for the filter, nozzle, and rails: 'Моточасы фильтра, сопла и направляющих'
@@ -4039,6 +4088,7 @@ translations:
   Target Version: Целевая версия
   Target humidity: Целевая влажность
   Target temperature: Целевая температура
+  'Target {}°C': 'Цель {}°C'
   Telemetry: Телеметрия
   Telemetry Data: Данные телеметрии
   Telemetry Disabled: Телеметрия отключена
@@ -4054,6 +4104,7 @@ translations:
   Temperature Sensors: 'Датчики температуры'
   Temperature and humidity sensor not responding: Датчик температуры и влажности не отвечает
   Temperature control optimized for {} at {}°C.: 'Управление температурой оптимизировано для {} при {}°C.'
+  'Temperature sensor': 'Датчик температуры'
   Temperatures: Температуры
   Temperatures plotted over time: Температуры во времени
   Temperatures saved: Температуры сохранены
@@ -4132,6 +4183,10 @@ translations:
   The controller boards Klipper runs on. See their load in the system settings.: 'Платы контроллеров, на которых работает Klipper. Их загрузку можно посмотреть в системных настройках.'
   The cutter blade didn't return — check for filament wrapped around the cutting mechanism: Лезвие не вернулось. Проверьте, не намотался ли филамент на режущий механизм
   The cutter is out of alignment — recalibrate with CALIBRATE_CUT_POS: Резак смещён. Выполните повторную калибровку командой CALIBRATE_CUT_POS
+  'The dryer has not reported its presets yet.': 'Сушилка ещё не сообщила свои пресеты.'
+  'The dryer is in its bootloader. Install its firmware to bring it back.': 'Сушилка находится в загрузчике. Установите её прошивку, чтобы вернуть её в работу.'
+  'The dryer preset {} cannot be started from here.': 'Пресет сушилки {} нельзя запустить отсюда.'
+  'The dryer reports a fault with its display.': 'Сушилка сообщает о неисправности дисплея.'
   ? The exact stopping point could not be found. The print resumes at the start of the next layer and skips the rest of this one.
   : Точное место остановки не найдено. Печать продолжится с начала следующего слоя, остаток этого слоя будет пропущен.
   The extruder cannot pull it smoothly. Check the spool for a tangle or knot, and the PTFE tube for a severe bend: Экструдер не может тянуть равномерно. Проверьте катушку на запутывание или узел, а трубку PTFE на резкий изгиб
@@ -4140,6 +4195,7 @@ translations:
   The filament may not have fully retracted — try again or manually pull: Возможно, филамент втянут не полностью. Повторите или вытяните вручную
   The filament system needs attention: 'Системе подачи филамента требуется внимание'
   The filament system reported an error: Система филамента сообщила об ошибке
+  'The firmware this screen runs on': 'Прошивка, на которой работает этот экран'
   The gap didn't close (moved {:.1f} Hz). Try a bigger turn.: "Разница не сократилась (сдвиг {:.1f} Гц). Поверните сильнее."
   The gap grew after loosening {0}. Check you turned {0}'s tensioner.: "Разница выросла после ослабления ({0}). Проверьте, что крутили натяжитель: {0}."
   The gap grew after tightening {0}. Check you turned {0}'s tensioner.: "Разница выросла после натяжения ({0}). Проверьте, что крутили натяжитель: {0}."
@@ -4236,6 +4292,7 @@ translations:
     отклонил конфигурацию филамента. Печать не была запущена.
   The printer reports measured fan speeds. HelixScreen shows them on the Fans screen.: 'Принтер сообщает измеренные скорости вентиляторов. HelixScreen показывает их на экране «Вентиляторы».'
   The printer reports no lane record, so only clearing the extruder can unload it.: 'Принтер не сообщает запись канала, поэтому выгрузить можно только очисткой экструдера.'
+  'The printer stops reporting to the Obico server until it is linked again with a new code.': 'Принтер перестанет отправлять данные на сервер Obico, пока его снова не свяжут с новым кодом.'
   The printer swaps between several toolheads. Manage the tools on the filament system screen.: 'Принтер переключается между несколькими печатающими головками. Инструментами можно управлять на экране системы филамента.'
   The printer's firmware chooses where to switch on runout: Прошивка принтера сама выбирает, на что переключиться при обрыве
   The requested position is outside the printer's bounds: 'Запрошенная позиция находится за пределами рабочей области принтера'
@@ -4496,6 +4553,7 @@ translations:
   Tune: Настройка
   Tune Belts: "Настроить"
   Tune the motors to remove fine vertical lines: 'Настроить моторы, чтобы убрать тонкие вертикальные полосы'
+  'Tune when drying finishes': 'Мелодия по окончании сушки'
   Tuner: Настройка
   Tuning tower enabled - start a print to test: Башня настройки включена — начните
     печать для теста
@@ -4597,6 +4655,7 @@ translations:
   Update: Обновить
   Update Available: Доступно обновление
   Update Channel: Канал обновлений
+  'Update Dryer Firmware?': 'Обновить прошивку сушилки?'
   Update Failed: Ошибка обновления
   Update Helper Macros: 'Обновить вспомогательные макросы'
   Update Helper Macros?: 'Обновить вспомогательные макросы?'
@@ -4604,9 +4663,11 @@ translations:
   Update from a Terminal: Обновление через терминал
   Update installed!: Обновление установлено!
   'Update the INDX heater model too? {} now holds {}: density {:.2f}, heat capacity {:.2f}.': 'Обновить и модель нагревателя INDX? В {} теперь {}: плотность {:.2f}, теплоёмкость {:.2f}.'
+  'Update the dryer from {} to {}? The dryer restarts and takes about 30 seconds.': 'Обновить сушилку с {} до {}? Сушилка перезапустится, это займёт около 30 секунд.'
   Update your security PIN: Обновите ваш PIN-код
   Updates: Обновления
   Updating Configuration...: Обновление конфигурации...
+  'Updating firmware {}%': 'Обновление прошивки {}%'
   Upgrade to AFC 1.2.0 or newer for multi-color spools. It also adds filament names, which otherwise need Spoolman.: Обновите AFC до 1.2.0 или новее для многоцветных катушек. Также добавляются названия филаментов, для которых иначе требуется Spoolman.
   Upload: Отправить
   Upload Debug Bundle: Отправить пакет диагностики
@@ -4701,6 +4762,7 @@ translations:
   Watch which motor turns: "Смотрите, какой двигатель вращается"
   Weak battery: Слабый заряд
   Webcam: Веб-камера
+  'Website': 'Сайт'
   Website (optional): Веб-сайт (необязательно)
   Week: Неделя
   ? Weight data is synced from Spoolman to display remaining filament. Changes are
@@ -4973,6 +5035,7 @@ translations:
   '{} Tools': 'Инструментов: {}'
   '{} and {}': '{} и {}'
   '{} and {} are both mapped here': '{} и {} оба назначены сюда'
+  '{} at {}°C': '{} при {}°C'
   '{} available': Доступна версия {}
   '{} axes homed': 'Оси {} запаркованы'
   '{} axis homed': Ось {} запаркована
@@ -5067,6 +5130,7 @@ translations:
   '{} turn': "{} об."
   '{} turns': "{} об."
   '{} updated': '{}: обновлено'
+  '{} updates are waiting. Tap to install.': 'Ожидают обновления: {}. Нажмите, чтобы установить.'
   '{} widgets': 'Виджетов: {}'
   '{} width sensor': 'Датчик диаметра {}'
   ? '{} will switch to a slot whose filament type AND color both match the active spool and whose own port sensor reads filament present.'
@@ -5090,6 +5154,8 @@ translations:
   'Reset to tag': 'Восстановить по метке'
   'Save the changes to this spool?': 'Сохранить изменения этой катушки?'
   'This doesn''t match the linked Spoolman spool. Update it in Spoolman, or unlink and keep it on this slot?': 'Не совпадает со связанной катушкой Spoolman. Обновить в Spoolman или отвязать и оставить на этом слоте?'
+  'Unlink': 'Отвязать'
+  'Unlink Obico?': 'Отвязать Obico?'
   'Unlink, keep on this slot': 'Отвязать, оставить на этом слоте'
   'Unsaved changes': 'Несохранённые изменения'
   Update heater model?: Обновить модель нагревателя?

@@ -17,6 +17,7 @@
 #include "app_globals.h"
 #include "core/observer_factory.h"
 #include "core/static_panel_registry.h"
+#include "display_numbering.h"
 
 #include <spdlog/spdlog.h>
 
@@ -206,9 +207,15 @@ void MaterialsOverlay::refresh() {
         const SlotInfo slot = backend->get_slot_info(i);
         const bool toolchanger = is_tool_changer(info.type);
         const int display_tool = slot.mapped_tool >= 0 ? slot.mapped_tool : i;
-        char position[24];
-        std::snprintf(position, sizeof(position), toolchanger ? "T%d" : lv_tr("Slot %d"),
-                      toolchanger ? display_tool : i + 1);
+        std::string position;
+        if (toolchanger) {
+            position = helix::ui::tool_label(display_tool);
+        } else {
+            char slot_label[24];
+            std::snprintf(slot_label, sizeof(slot_label), lv_tr("Slot %d"),
+                          helix::ui::lane_number(i));
+            position = slot_label;
+        }
         const std::string identity = identity_for(slot);
         const std::string detail = detail_for(slot);
         const std::string remaining = remaining_for(slot);
@@ -216,7 +223,7 @@ void MaterialsOverlay::refresh() {
         // Pass separate source storage to LVGL. Mutating a subject's backing
         // buffer before lv_subject_copy_string() makes its equality check see
         // the new value as the old one, so observers never repaint the row.
-        lv_subject_copy_string(&position_subjects_[i], position);
+        lv_subject_copy_string(&position_subjects_[i], position.c_str());
         lv_subject_copy_string(&identity_subjects_[i], identity.c_str());
         lv_subject_copy_string(&detail_subjects_[i], detail.c_str());
         lv_subject_copy_string(&remaining_subjects_[i], remaining.c_str());

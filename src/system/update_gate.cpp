@@ -88,9 +88,13 @@ bool compute_update_install_suppressed(bool externally_managed, bool self_update
     return externally_managed || !self_update_ok;
 }
 
+namespace helix {
+
 std::string normalize_firmware_update_cmd(const char* value) {
     if (value == nullptr) {
         return {};
     }
     return std::string(helix::text_io::trim(value));
 }
+
+} // namespace helix

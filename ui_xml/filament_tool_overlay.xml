@@ -185,7 +185,7 @@
           <lv_obj name="load_length_row"
                   width="100%" height="content" style_pad_all="0" scrollable="false" flex_flow="row"
                   style_flex_main_place="space_between" style_flex_cross_place="center" style_pad_gap="#space_sm">
-            <text_body text="Load length (mm)" width="0" flex_grow="1"/>
+            <text_body width="0" text="Load length (mm)" flex_grow="1"/>
             <text_input name="load_length_input"
                         width="40%" one_line="true" max_length="3" keyboard_hint="numeric" placeholder_text="mm">
               <event_cb trigger="ready" callback="on_filament_load_length_changed"/>

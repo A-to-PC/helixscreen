@@ -166,6 +166,7 @@ class NavigationManager {
         HomeRetapped,          ///< Already on Home — the carousel reset instead
         BlockedDisconnected,   ///< Panel needs a printer connection
         BlockedKlippyNotReady, ///< Panel needs Klipper ready
+        BlockedUnavailable,    ///< Panel's hardware is not attached right now
     };
 
     /**
@@ -667,6 +668,7 @@ class NavigationManager {
     void handle_active_panel_change(int32_t new_active_panel);
     void handle_connection_state_change(int state);
     void handle_klippy_state_change(int state);
+    void handle_drying_station_presence_change(int present);
 
     // Resolve overlay lifecycle instance, checking persistent map as fallback.
     // Restores persistent overlay registrations that survived panel switches.
@@ -808,6 +810,7 @@ class NavigationManager {
     ObserverGuard active_panel_observer_;
     ObserverGuard connection_state_observer_;
     ObserverGuard klippy_state_observer_;
+    ObserverGuard drying_station_observer_;
     ObserverGuard printer_switcher_observer_;
     ObserverGuard theme_observer_;
 

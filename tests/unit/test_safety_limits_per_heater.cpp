@@ -417,7 +417,7 @@ TEST_CASE_METHOD(KeypadCeilingFixture,
     // updates queueable) but its subjects were never initialized, and a
     // subject change queues update_filament_op_buttons() onto the UpdateQueue.
     // The guard makes that a no-op instead of a walk over indeterminate
-    // lv_subject_t memory (0xbe-filled load_disabled_subject_ in the crash
+    // lv_subject_t memory (0xbe-filled load_disabled_subject_, since removed, in the crash
     // dumps). Driving it through the queue is the point - the direct call is
     // synchronous and cannot express the race.
     REQUIRE(panel != nullptr);
